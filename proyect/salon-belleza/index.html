@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,60 +17,9 @@
     <title>Sistema de Gestión para Salón de Belleza | LyM Desarrollo Web</title>
     <link
       rel="shortcut icon"
-      href="../assets/img/MyL.png"
+      href="../../assets/img/MyL.png"
       type="image/x-icon"
     />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-      as="style"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Outfit", "sans-serif"],
-            },
-            colors: {
-              // New Palette
-              "cloud-burst": "#203553",
-              raffia: "#ecdbbd",
-              gunsmoke: "#898e8d",
-              alabaster: "#f9f9f9",
-              nomad: "#bfb9a9",
-              "river-bed": "#4d5d6b",
-              rhino: "#273f56",
-
-              // Semantic Mappings (Updated)
-              primary: "#273f56", // rhino
-              secondary: "#898e8d", // gunsmoke
-              dark: "#ecdbbd", // raffia
-              textlight: "#203553", // cloud-burst
-              textdark: "#ecdbbd", // raffia
-              textred: "#B22C2C", // Kept as is
-              bglight: "#ecdbbd", // raffia
-              bgdark: "#203553", // cloud-burst
-              bgopaco: "#bfb9a9", // nomad
-              borderblack: "#203553", // cloud-burst
-              borderlight: "#bfb9a9", // nomad
-            },
-          },
-        },
-      };
-    </script>
 
     <script>
       // Check for dark mode preference immediately
@@ -85,75 +34,49 @@
       }
     </script>
 
-    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=20261204" />
   </head>
 
-  <body class="font-sans antialiased m-0 p-0 overflow-hidden">
-    <main id="main-content" class="w-full h-screen flex flex-col">
-      <!-- Window Header -->
-      <div
-        class="bg-rhino dark:bg-cloud-burst px-6 py-4 flex items-center justify-between"
-      >
-        <div class="flex items-center gap-3">
-          <div class="flex gap-2">
-            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
-            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
-            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+  <body>
+    <main id="main-content" class="window">
+      <!-- Barra estilo ventana -->
+      <div class="window__bar">
+        <div class="window__left">
+          <div class="window__dots" aria-hidden="true">
+            <span></span><span></span><span></span>
           </div>
-          <a
-            href="/"
-            class="text-[#ecdbbd] text-sm bg-white/20 hover:bg-white/30 px-3 py-1 rounded-lg transition-colors duration-200 flex items-center gap-2"
-          >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              ></path>
+          <a class="window__back" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Volver
           </a>
         </div>
-        
-        <!-- Theme Switch -->
-        <button id="theme-toggle" type="button" class="theme-switch" aria-label="Toggle dark mode">
-          <span class="theme-switch__track">
+
+        <!-- Switch de tema -->
+        <button class="theme-switch" type="button" aria-pressed="false" aria-label="Modo oscuro">
+          <span class="theme-switch__track" aria-hidden="true">
             <span class="theme-switch__thumb">
-              <!-- Moon -->
-              <svg class="theme-icon theme-icon--moon" fill="currentColor"
-                  viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-              </svg>
-              <!-- Sun -->
-              <svg class="theme-icon theme-icon--sun" fill="currentColor"
-                  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.591a.75.75 0 101.06 1.06l1.591-1.591zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.591-1.591a.75.75 0 10-1.06 1.06l1.591 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.591a.75.75 0 001.06 1.06l1.591-1.591zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06L6.166 5.106a.75.75 0 00-1.06 1.06l1.591 1.591z"/>
-              </svg>
+              <svg class="theme-icon theme-icon--moon" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+              <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
             </span>
           </span>
         </button>
       </div>
 
-      <!-- Iframe Container -->
-      <div class="flex-1 relative">
+      <!-- Demo embebida -->
+      <div class="window__frame">
         <iframe
           src="https://salon-management-platform-frontend.vercel.app/"
-          class="absolute inset-0 w-full h-full border-0"
           title="Sistema de Gestión para Salón de Belleza"
-          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          referrerpolicy="no-referrer"
           allowfullscreen
-        >
-        </iframe>
+        ></iframe>
       </div>
     </main>
 
     <!-- Scripts -->
-    <script src="../assets/js/theme.js"></script>
+    <script src="../../assets/js/theme.js?v=20261204"></script>
   </body>
 </html>
