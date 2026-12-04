@@ -771,6 +771,19 @@ main {
     );
 }
 
+/* Tema oscuro: velo casi negro, como el diseño original (negro al 70 %), para
+   que los rombos azules se lean como piezas sólidas y el carrusel se vea detrás. */
+.dark .hero::before {
+  background:
+    radial-gradient(
+      ellipse 60% 62% at 50% 52%,
+      rgba(6, 11, 20, 0.8) 0%,
+      rgba(6, 11, 20, 0.74) 60%,
+      rgba(6, 11, 20, 0.66) 100%
+    ),
+    linear-gradient(180deg, rgba(6, 11, 20, 0) 78%, var(--bg));
+}
+
 .hero__content {
   text-align: center;
   display: grid;
