@@ -330,11 +330,12 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
 .footer__cols .link-btn { text-decoration: none; }
 .footer__copy { max-width: 1240px; margin: 56px auto 0; font-size: 13px; color: var(--muted-light); }
 .footer__mark {
-  margin: 20px 0 -0.22em; text-align: center; font-family: 'Space Grotesk', var(--sans); font-weight: 700;
-  font-size: 34vw; line-height: .8; letter-spacing: -0.06em; color: transparent;
+  margin: 20px 0 0; padding-bottom: .1em; text-align: center; font-family: 'Space Grotesk', var(--sans); font-weight: 700;
+  font-size: 34vw; line-height: 1; letter-spacing: -0.06em; color: transparent;
   -webkit-text-stroke: 2px rgba(236, 230, 220, .35); user-select: none;
 }
 .footer__mark span { -webkit-text-stroke-color: var(--accent); }
+.footer__mark .amp { font-family: var(--mono); font-style: italic; font-weight: 400; letter-spacing: 0; margin: 0 .04em 0 .06em; -webkit-text-stroke-color: var(--accent); }
 
 /* Aviso de cookies */
 .cookie-banner {
