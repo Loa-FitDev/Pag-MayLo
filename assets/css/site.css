@@ -76,7 +76,7 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
   transition: opacity .6s var(--ease), visibility .6s;
 }
 #preloader.is-done { opacity: 0; visibility: hidden; }
-.preloader__logo { font-family: 'Space Grotesk', var(--sans); font-weight: 700; font-size: 56px; letter-spacing: -0.04em; }
+.preloader__logo { width: 150px; height: auto; animation: logo-in .7s var(--ease) both; }
 .preloader__count { color: var(--muted-light); }
 
 /* Navegación */
@@ -88,7 +88,9 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
   box-shadow: 0 14px 40px rgba(5, 12, 30, .35);
   backdrop-filter: blur(8px);
 }
-.logo { font-family: 'Space Grotesk', var(--sans); font-weight: 700; font-size: 22px; letter-spacing: -0.04em; text-decoration: none; }
+.logo { display: block; margin-left: -14px; text-decoration: none; border-radius: 50%; }
+.logo img { display: block; width: 48px; height: 48px; transition: transform .4s var(--ease); }
+.logo:hover img { transform: rotate(-8deg) scale(1.06); }
 .nav__link { text-decoration: none; position: relative; }
 .nav__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); scale: 0 1; transform-origin: left; transition: scale .3s var(--ease); }
 .nav__link:hover::after { scale: 1 1; }
@@ -121,7 +123,14 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
   100% { transform: translateZ(760px); opacity: 0; }
 }
 .hero__veil { position: absolute; inset: 0; background: radial-gradient(ellipse 34% 26% at 50% 50%, rgba(10, 22, 51, .92), rgba(10, 22, 51, 0) 100%); }
-.hero__center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 24px; }
+.hero__center { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: clamp(18px, 2.6vw, 34px); text-align: center; padding: 0 24px; }
+.hero__logo {
+  width: clamp(120px, 13vw, 200px); height: auto;
+  filter: drop-shadow(0 0 28px rgba(255, 90, 18, .35)) drop-shadow(0 18px 40px rgba(0, 0, 0, .45));
+  animation: logo-in 1s var(--ease) .3s both, logo-float 6s ease-in-out 1.3s infinite;
+}
+@keyframes logo-in { from { opacity: 0; transform: scale(.7) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes logo-float { 50% { transform: translateY(-8px); } }
 .hero__title { font-family: var(--mono); font-weight: 700; font-size: clamp(26px, 4.2vw, 62px); line-height: 1.15; letter-spacing: .01em; text-transform: uppercase; }
 .type > span { display: block; margin: 0 auto; white-space: nowrap; overflow: hidden; }
 .type em { color: var(--accent); text-transform: none; font-weight: 400; }
@@ -309,6 +318,7 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
 .footer { position: relative; background: var(--navy); color: var(--perla); padding: 110px 40px 0; overflow: hidden; }
 .footer__inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
 .footer__brand { flex: 1 1 420px; }
+.footer__logo { display: block; width: clamp(110px, 10vw, 150px); height: auto; margin-bottom: 28px; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .35)); }
 .footer__claim { font-weight: 700; font-size: clamp(36px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -0.035em; }
 .footer__brand .pill-btn { margin-top: 30px; }
 .footer__place { margin-top: 40px; line-height: 1.6; }
@@ -398,6 +408,7 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
 }
 @media (max-width: 520px) {
   .hero__title { font-size: 22px; }
+  .hero__logo { width: 120px; }
   .cookie-banner__actions { width: 100%; }
   .cookie-banner__actions .pill-btn { flex: 1; text-align: center; }
 }
