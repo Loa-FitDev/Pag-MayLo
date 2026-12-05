@@ -186,6 +186,10 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
 @keyframes sway { 0%, 100% { rotate: var(--r); } 50% { rotate: calc(var(--r) * -0.4); } }
 @keyframes hs { to { transform: translateX(calc(-100% + 100vw)); } }
 
+/* La fila de servicios se desliza sin mostrar la barra de scroll */
+.services__track { scrollbar-width: none; -ms-overflow-style: none; }
+.services__track::-webkit-scrollbar { display: none; }
+
 /* Proyectos: marquesinas */
 .projects { padding: 140px 0 150px; }
 .marquee { margin-top: 64px; overflow: hidden; }
@@ -224,7 +228,9 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
 .pile .c2 { background: var(--b2); transform: rotate(5deg); }
 .pile .c3 { background: var(--perla); color: var(--navy); border-color: var(--deep); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
 .pile .c3 .cap { font-size: 12px; }
-.pile .c3 .ty { font-size: 15px; line-height: 1.55; }
+.pile .c3 { gap: 12px; padding: 18px; }
+.pile .c3 .ty { font-size: 14px; line-height: 1.5; }
+.pile__img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; border-radius: 12px; border: 2px solid var(--deep); display: block; }
 .pile:hover .c1 { transform: rotate(-14deg) translate(-26px, 6px); }
 .pile:hover .c2 { transform: rotate(12deg) translate(26px, 4px); }
 .pile:hover .c3 { transform: translateY(-10px); }
@@ -251,6 +257,9 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
 .pol figcaption { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
 .pol b { font-size: 20px; }
 .pol .ty { font-size: 14px; color: var(--muted-dark); }
+.polaroids:has(.pol--duo) { height: auto; display: flex; justify-content: center; padding: 20px 0 12px; }
+.pol--duo { position: relative; left: auto; top: auto; width: min(520px, 100%); --r: -3deg; }
+.pol--duo img { aspect-ratio: 4 / 3; object-position: center; }
 .steps__title { text-align: center; font-size: clamp(32px, 3.4vw, 48px); margin-top: 120px; }
 .steps { list-style: none; padding: 0; max-width: 1180px; margin: 56px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
 .flower { position: relative; aspect-ratio: 1; display: grid; place-items: center; text-align: center; rotate: var(--r); transition: rotate .5s var(--ease); }
@@ -376,6 +385,7 @@ h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
   .ttile b { font-size: 24px; }
   .polaroids { height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding-top: 20px; }
   .pol { position: relative; left: auto; top: auto; width: min(260px, 80vw); }
+  .pol--duo { width: min(440px, 100%); }
   .big-pill { padding: 14px 36px 20px; }
   .footer { padding: 90px 20px 0; }
   .hero__place { left: 20px; bottom: 28px; }
