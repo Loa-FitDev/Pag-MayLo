@@ -32,7 +32,7 @@
         "name": "LyM Desarrollo Web Profesional",
         "description": "Creamos sitios web profesionales que venden, informan y automatizan tu negocio. Diseño moderno, responsive y optimizado para resultados reales.",
         "url": "https://lymdesarrolloweb.com.ar/",
-        "logo": "https://lymdesarrolloweb.com.ar/assets/img/MyL.png",
+        "logo": "https://lymdesarrolloweb.com.ar/assets/img/logo/logo-512.png",
         "image": "https://lymdesarrolloweb.com.ar/assets/img/og-image.jpg",
         "address": {
           "@type": "PostalAddress",
@@ -52,11 +52,14 @@
       }
     </script>
 
-    <link rel="shortcut icon" href="assets/img/MyL.png?v=20250124" type="image/x-icon">
+    <link rel="icon" href="assets/img/logo/logo-32.png?v=20261205" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/img/logo/logo-96.png?v=20261205" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="assets/img/logo/logo-180.png?v=20261205">
     <link rel="canonical" href="https://lymdesarrolloweb.com.ar/">
+    <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/courier-prime-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261208">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261209">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/js/site.js?v=20261205" defer></script>
@@ -67,13 +70,13 @@
 
     <!-- Preloader: site.js lo oculta al cargar -->
     <div id="preloader" aria-hidden="true">
-      <span class="preloader__logo">L&amp;M<span class="dot">.</span></span>
+      <img class="preloader__logo" src="assets/img/logo/logo-360.png" alt="" width="360" height="360">
       <span class="preloader__count cap" data-count>0</span>
     </div>
 
     <nav class="nav" aria-label="Principal">
       <div class="nav__pill">
-        <a class="logo" href="#inicio" aria-label="LyM, ir al inicio">L&amp;M<span class="dot">.</span></a>
+        <a class="logo" href="#inicio" aria-label="LyM, ir al inicio"><img src="assets/img/logo/logo-96.png" alt="" width="96" height="96"></a>
         <a class="cap nav__link" href="#proyectos">Proyectos</a>
         <a class="cap nav__link" href="#servicios">Servicios</a>
         <a class="cap nav__link" href="#rubros">Rubros</a>
@@ -107,6 +110,7 @@
         </div>
         <div class="hero__veil" aria-hidden="true"></div>
         <div class="hero__center">
+          <img class="hero__logo" src="assets/img/logo/logo-360.png" alt="Logo de LyM Desarrollo Web" width="360" height="360">
           <h1 class="hero__title">
             <span class="sr-only">LyM Desarrollo Web: tu negocio, abierto las 24 horas. Una web que responde por vos.</span>
             <span class="type" aria-hidden="true" data-typewriter><span class="type__l1">Tu negocio, <em>abierto</em></span><span class="type__l2">las 24 horas.</span></span>
@@ -246,6 +250,7 @@
     <footer class="footer">
       <div class="footer__inner">
         <div class="footer__brand">
+          <img class="footer__logo" src="assets/img/logo/logo-360.png" alt="LyM Desarrollo Web" width="360" height="360" loading="lazy">
           <p class="footer__claim">Webs que trabajan<br>por tu negocio.</p>
           <a class="pill-btn pill-btn--accent cap" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web">Hablemos</a>
           <p class="footer__place">San Justo, Santa Fe<br>Argentina</p>
@@ -257,7 +262,7 @@
         </div>
       </div>
       <p class="footer__copy">© 2026 LyM Desarrollo Web. Todos los derechos reservados.</p>
-      <p class="footer__mark" aria-hidden="true">L&amp;M<span>.</span></p>
+      <p class="footer__mark" aria-hidden="true">LyM<span>.</span></p>
     </footer>
 
     <!-- Aviso de cookies: consent.js lo muestra si no hay elección guardada -->
