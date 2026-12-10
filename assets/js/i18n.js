@@ -103,7 +103,7 @@
     "proc.19": `→ shop photos · logo · opening hours`,
     "proc.20": `Your business`,
     "proc.21": `Services · Booking · Contact`,
-    "proc.22": `Book your appointment online.`,
+    "proc.22": `Book your visit online.`,
     "proc.23": `Pick a day and time. We confirm right away.`,
     "proc.24": `Book now`,
     "proc.25": `<b class="mono">01</b>Services`,
