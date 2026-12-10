@@ -1,180 +1,637 @@
-/* LyM Desarrollo Web: comportamiento de la portada (preloader, tipeo, manifiesto, horario, diálogos) */
+/* LyM Desarrollo Web: coreografía del recorrido.
+   Sin GSAP (o si algo falla) cada sección queda como un bloque normal y todo el contenido se lee. */
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var html = document.documentElement;
+  html.classList.add("js");
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function mq(q) { return window.matchMedia(q).matches; }
 
-  /* ---------- Preloader: cuenta corta y se desvanece ---------- */
-  function initPreloader() {
-    var preloader = document.getElementById("preloader");
-    if (!preloader) return;
-    var count = preloader.querySelector("[data-count]");
-    var done = false;
+  var RM = mq("(prefers-reduced-motion: reduce)");   // versión suave: los pasos avanzan igual, sin empujones
+  var FINE = mq("(hover: hover) and (pointer: fine)");
+  var DESK = mq("(min-width: 900px)");   // se vuelve a leer cuando cambia el tamaño de la ventana
+  var gsap = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
+  var FX = !!(gsap && ST);
+  // Pantallas muy bajas (celular acostado): las escenas no se fijan, todo queda como bloques que se leen de corrido
+  var LOW = "(max-height: 540px)";
+  var PIN = FX && !mq(LOW), broken = false;
+  var lenis = null, menuOpen = false, hero3d = null, noche = null, capaFig = null;
+  var SCRUB = RM ? true : 0.6;
 
-    function finish() {
-      if (done) return;
-      done = true;
-      if (count) count.textContent = "100";
-      preloader.classList.add("is-done");
-      setTimeout(function () { preloader.hidden = true; }, 700);
+  if (FINE) html.classList.add("fine");
+  if (FX) {
+    gsap.registerPlugin(ST);
+    if (Split) gsap.registerPlugin(Split);
+    ST.config({ ignoreMobileResize: true });
+    html.classList.toggle("fx", PIN);
+  }
+  function safe(name, fn) {
+    try { fn(); } catch (e) {
+      if (window.console) console.error("[LyM] " + name, e);
+      // Si una escena falla se vuelve a bloques normales, para no dejar nada oculto
+      broken = true; PIN = false;
+      html.classList.remove("fx");
+      if (ST) ST.getAll().forEach(function (t) { t.kill(true); });
     }
-
-    if (reduceMotion || !count) { finish(); return; }
-    var start = performance.now();
-    var duration = 700;
-    (function tick(now) {
-      var p = Math.min(1, (now - start) / duration);
-      count.textContent = String(Math.round(p * 100));
-      if (p < 1) requestAnimationFrame(tick);
-      else finish();
-    })(start);
-    setTimeout(finish, 2500); // por si requestAnimationFrame queda en pausa (pestaña oculta)
   }
 
-  /* ---------- Hero: frases que se tipean ---------- */
-  var PHRASES = [
-    { a: "Tu negocio,", em: "abierto", b: "las 24 horas." },
-    { a: "Una web que", em: "responde", b: "por vos." },
-    { a: "Toda gran web", em: "empieza", b: "con una charla." }
-  ];
-  var STEP = 0.06; // segundos por letra
-
-  function initTypewriter() {
-    var box = document.querySelector("[data-typewriter]");
-    if (!box) return;
-    var l1 = box.querySelector(".type__l1");
-    var l2 = box.querySelector(".type__l2");
-    var index = 0;
-
-    function render(p) {
-      var n1 = (p.a + " " + p.em).length;
-      var n2 = p.b.length;
-      l1.textContent = p.a + " ";
-      var em = document.createElement("em");
-      em.textContent = p.em;
-      l1.appendChild(em);
-      l2.textContent = p.b;
-      l1.style.width = (n1 + 0.4) + "ch"; // margen para la cursiva
-      l2.style.width = n2 + "ch";
-      box.style.setProperty("--n1", n1);
-      box.style.setProperty("--n2", n2);
-      box.style.setProperty("--d1", (n1 * STEP).toFixed(2) + "s");
-      box.style.setProperty("--d2", (n2 * STEP).toFixed(2) + "s");
-      // Reinicia la animación de tipeo
-      box.classList.remove("is-typing");
-      void box.offsetWidth;
-      box.classList.add("is-typing");
-    }
-
-    render(PHRASES[0]);
-    if (reduceMotion) return;
-    setInterval(function () {
-      if (document.hidden) return;
-      index = (index + 1) % PHRASES.length;
-      render(PHRASES[index]);
-    }, 5200);
+  /* ---------- Scroll suave (sólo con mouse) y anclas ---------- */
+  function goTo(el) {
+    var y = el.id === "inicio" ? 0 : el.getBoundingClientRect().top + window.pageYOffset + 1;
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+    else window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" });
   }
-
-  /* ---------- Manifiesto: cada palabra se ilumina al hacer scroll ---------- */
-  function initManifesto() {
-    var el = document.querySelector("[data-words]");
-    if (!el) return;
-    var words = el.textContent.trim().split(/\s+/);
-    var label = el.textContent.trim();
-    el.textContent = "";
-    el.setAttribute("aria-label", label);
-    var n = words.length;
-    words.forEach(function (word, i) {
-      var span = document.createElement("span");
-      span.className = "w";
-      span.setAttribute("aria-hidden", "true");
-      var a = 12 + (i / n) * 36;
-      span.style.setProperty("--a", a.toFixed(1) + "%");
-      span.style.setProperty("--b", (a + 8).toFixed(1) + "%");
-      span.textContent = word;
-      el.appendChild(span);
-      if (i < n - 1) el.appendChild(document.createTextNode(" "));
+  function initScroll() {
+    if (PIN && FINE && !RM && window.Lenis) {
+      lenis = new window.Lenis({ lerp: 0.1 });
+      lenis.on("scroll", ST.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href");
+      var el = id.length > 1 ? document.getElementById(id.slice(1)) : null;
+      if (!el) return;
+      e.preventDefault();
+      if (menuOpen) closeMenu(true);
+      goTo(el);
+      if (el.id !== "inicio") { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
     });
   }
 
-  /* ---------- Horario de atención (hora de Argentina) ---------- */
-  function initStatus() {
-    var text = document.querySelector("[data-status]");
-    var dot = document.querySelector("[data-status-dot]");
-    if (!text || !dot) return;
-
-    function argentinaNow() {
-      try {
-        var parts = new Intl.DateTimeFormat("en-US", {
-          timeZone: "America/Argentina/Buenos_Aires",
-          weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-        }).formatToParts(new Date());
-        var get = function (type) {
-          for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
-          return "";
-        };
-        var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-        return { day: days[get("weekday")], minutes: parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10) };
-      } catch (e) {
-        // Argentina usa UTC-3 todo el año
-        var d = new Date(Date.now() - 3 * 3600 * 1000);
-        return { day: d.getUTCDay(), minutes: d.getUTCHours() * 60 + d.getUTCMinutes() };
-      }
-    }
-
-    function isOpen(now) {
-      var m = now.minutes;
-      if (now.day >= 1 && now.day <= 5) return m >= 480 && m < 1260;
-      if (now.day === 6) return (m >= 480 && m < 690) || (m >= 960 && m < 1260);
-      return false;
-    }
-
+  /* ---------- Navegación: sección activa, avance y menú ---------- */
+  var menuBtn, menuEl;
+  function closeMenu(silent) {
+    if (!menuOpen) return;
+    menuOpen = false;
+    menuEl.hidden = true;
+    menuBtn.setAttribute("aria-expanded", "false");
+    $("[data-menu-label]").textContent = "Menú";
+    $("#contenido").inert = false;
+    html.classList.remove("menu-open");
+    html.style.overflow = "";
+    if (lenis) lenis.start();
+    if (!silent) menuBtn.focus();
+  }
+  function initNav() {
+    var nav = $("[data-nav]"), links = $$("[data-nav-link]"), secs = $$("[data-sec]"), prog = $("[data-prog]");
+    var last = "", tick = false, lastY = window.pageYOffset;
     function update() {
-      var open = isOpen(argentinaNow());
-      text.textContent = open ? "Abierto ahora · respondemos en 30–60 min" : "Cerrado ahora · te respondemos apenas abramos";
-      dot.classList.toggle("is-open", open);
-      dot.classList.toggle("is-closed", !open);
+      tick = false;
+      var y = window.pageYOffset, mid = window.innerHeight * 0.45, cur = secs[0];
+      for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= mid) cur = secs[i];
+      var id = cur ? cur.getAttribute("data-sec") : "";
+      if (id !== last) {
+        last = id;
+        links.forEach(function (a) { if (a.getAttribute("data-nav-link") === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      }
+      var max = html.scrollHeight - window.innerHeight;
+      if (prog) prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+      // En celular la barra se corre al bajar y vuelve apenas subís: más pantalla para el contenido
+      if (nav && !DESK && !menuOpen) {
+        if (y > lastY + 6 && y > 300) nav.classList.add("is-away");
+        else if (y < lastY - 6 || y < 300) nav.classList.remove("is-away");
+      }
+      lastY = y;
     }
-
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
     update();
-    setInterval(update, 60000);
+
+    menuBtn = $("[data-menu-toggle]"); menuEl = $("#menu");
+    if (!menuBtn || !menuEl) return;
+    menuBtn.addEventListener("click", function () {
+      if (menuOpen) { closeMenu(); return; }
+      menuOpen = true;
+      menuEl.hidden = false;
+      nav.classList.remove("is-away");
+      menuBtn.setAttribute("aria-expanded", "true");
+      $("[data-menu-label]").textContent = "Cerrar";
+      $("#contenido").inert = true;
+      html.classList.add("menu-open");
+      html.style.overflow = "hidden";
+      if (lenis) lenis.stop();
+      if (FX) gsap.fromTo($$(".menu__list li", menuEl), { opacity: 0, y: RM ? 0 : 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.04, ease: "power3.out", overwrite: true });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) closeMenu(); });
   }
 
   /* ---------- Diálogos legales ---------- */
   function initDialogs() {
-    var triggers = document.querySelectorAll("[data-dialog-open]");
-    Array.prototype.forEach.call(triggers, function (trigger) {
-      trigger.addEventListener("click", function () {
-        var dialog = document.getElementById(trigger.getAttribute("data-dialog-open"));
-        if (!dialog || typeof dialog.showModal !== "function") return;
-        dialog.returnFocusTo = trigger;
-        if (!dialog.open) dialog.showModal();
+    $$("[data-dialog-open]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = document.getElementById(b.getAttribute("data-dialog-open"));
+        if (d && d.showModal && !d.open) { d.returnTo = b; d.showModal(); if (lenis) lenis.stop(); }
       });
     });
+    $$("dialog").forEach(function (d) {
+      $$("[data-dialog-close]", d).forEach(function (c) { c.addEventListener("click", function () { d.close(); }); });
+      d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+      d.addEventListener("close", function () { if (lenis) lenis.start(); if (d.returnTo && d.returnTo.focus) d.returnTo.focus(); d.returnTo = null; });
+    });
+  }
 
-    Array.prototype.forEach.call(document.querySelectorAll("dialog"), function (dialog) {
-      Array.prototype.forEach.call(dialog.querySelectorAll("[data-dialog-close]"), function (closer) {
-        closer.addEventListener("click", function () { dialog.close(); });
+  /* ---------- Cursor de precisión y botones magnéticos (sólo mouse) ---------- */
+  function initPointer() {
+    if (!FINE) return;
+    var cur = $("[data-cur]"), lab = $("[data-cur-l]");
+    if (cur) {
+      window.addEventListener("mousemove", function (e) {
+        cur.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+        cur.classList.add("is-live");
+        var t = e.target.closest && e.target.closest("[data-cursor], a, button");
+        cur.classList.toggle("is-on", !!t);
+        lab.textContent = (t && t.getAttribute("data-cursor")) || "";
+      }, { passive: true });
+    }
+    if (!FX || RM) return;
+    $$("[data-mag]").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.34, duration: 0.35, ease: "power3.out" });
       });
-      dialog.addEventListener("click", function (event) {
-        if (event.target === dialog) dialog.close();
+      el.addEventListener("mouseleave", function () { gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)" }); });
+    });
+  }
+
+  /* ---------- Contacto: una hoja acotada para dibujar, con lápiz y goma ----------
+     Sólo se dibuja adentro de la hoja y con una herramienta elegida; sin herramienta, la página se desliza normal. */
+  function initPad() {
+    var pad = $("[data-pad]");
+    if (!pad) return;
+    var cv = $("[data-pad-cv]", pad), ctx = null;
+    try { ctx = cv.getContext("2d"); } catch (e) { ctx = null; }
+    if (!ctx) { pad.hidden = true; return; }
+    var tools = $$("[data-tool]", pad), clear = $("[data-pad-clear]", pad), hint = $("[data-pad-hint]", pad), note = $("[data-pad-note]", pad);
+    var tool = null, strokes = [], cur = null, down = false, dpr = 1, W = 1, H = 1, NOTE = note ? note.textContent : "";
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = "#13285A"; ctx.fillStyle = "#13285A"; ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      strokes.forEach(function (s) {
+        ctx.beginPath();
+        if (s.length === 1) { ctx.arc(s[0][0] * W, s[0][1] * W, 1.6, 0, Math.PI * 2); ctx.fill(); return; }
+        for (var i = 0; i < s.length; i++) { if (i) ctx.lineTo(s[i][0] * W, s[i][1] * W); else ctx.moveTo(s[i][0] * W, s[i][1] * W); }
+        ctx.stroke();
       });
-      dialog.addEventListener("close", function () {
-        var trigger = dialog.returnFocusTo;
-        dialog.returnFocusTo = null;
-        if (trigger && typeof trigger.focus === "function") trigger.focus();
+    }
+    function size() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      draw();
+    }
+    // Los puntos se guardan en proporción al ancho: el dibujo sobrevive a un cambio de tamaño
+    function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / W, (e.clientY - r.top) / W]; }
+    function sync() {
+      if (clear) clear.disabled = !strokes.length;
+      if (hint) hint.classList.toggle("is-off", strokes.length > 0);
+    }
+    function erase(p) {
+      var R = (FINE ? 14 : 22) / W, n = strokes.length;
+      strokes = strokes.filter(function (s) {
+        for (var i = 0; i < s.length; i++) if (Math.hypot(s[i][0] - p[0], s[i][1] - p[1]) < R) return false;
+        return true;
+      });
+      if (strokes.length !== n) { draw(); sync(); }
+    }
+    function setTool(t) {
+      tool = tool === t ? null : t;   // tocar de nuevo la herramienta activa la suelta
+      tools.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool ? "true" : "false"); });
+      pad.classList.toggle("is-pen", tool === "pen");
+      pad.classList.toggle("is-eraser", tool === "eraser");
+      if (!note) return;
+      note.textContent = tool === "pen" ? (FINE ? "Lápiz listo: mantené apretado y dibujá adentro de la hoja." : "Lápiz listo. Para seguir bajando, deslizá fuera de la hoja o soltá el lápiz.")
+        : tool === "eraser" ? "Goma lista: pasala por encima de un trazo para borrarlo." : NOTE;
+    }
+    tools.forEach(function (b) { b.addEventListener("click", function () { setTool(b.getAttribute("data-tool")); }); });
+    if (clear) clear.addEventListener("click", function () { strokes = []; cur = null; draw(); sync(); });
+    cv.addEventListener("pointerdown", function (e) {
+      if (!tool || (e.pointerType === "mouse" && e.button !== 0)) return;
+      e.preventDefault();
+      down = true;
+      try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+      var p = pos(e);
+      if (tool === "pen") { cur = [p]; strokes.push(cur); draw(); sync(); } else erase(p);
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var p = pos(e);
+      if (tool === "pen" && cur) { cur.push(p); draw(); } else if (tool === "eraser") erase(p);
+    });
+    function end() { down = false; cur = null; }
+    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    size();
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(cv); else window.addEventListener("resize", size);
+  }
+
+  /* ---------- Preguntas ---------- */
+  function initFaq() {
+    var box = $("[data-faq]");
+    if (!box) return;
+    var qs = $$(".faq__q", box), big = $("[data-faq-a]", box), n = $("[data-faq-n]", box), m = $("[data-faq-m]", box), list = $(".faq__list", box), cur = -1;
+    function show(i, instant) {
+      if (i === cur) return;
+      cur = i;
+      qs.forEach(function (q, k) { q.setAttribute("aria-expanded", k === i ? "true" : "false"); });
+      var txt = qs[i].parentNode.querySelector(".faq__a").textContent;
+      if (n) n.textContent = pad(i + 1);
+      if (!big) return;
+      if (FX && !instant) {
+        gsap.killTweensOf(big);
+        gsap.to(big, { opacity: 0, y: RM ? 0 : -10, duration: 0.16, ease: "power1.in", onComplete: function () {
+          big.textContent = txt;
+          gsap.fromTo(big, { opacity: 0, y: RM ? 0 : 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" });
+        } });
+      } else big.textContent = txt;
+    }
+    qs.forEach(function (q, i) {
+      q.addEventListener("click", function () { show(i); });
+      q.addEventListener("focus", function () { show(i); });
+      if (FINE) q.addEventListener("mouseenter", function () { show(i); });
+    });
+    show(0, true);
+    // En celular son tarjetas que se deslizan: el contador sigue a la que está en el centro
+    if (list && m) {
+      var t = false;
+      list.addEventListener("scroll", function () {
+        if (t) return; t = true;
+        requestAnimationFrame(function () {
+          t = false;
+          var c = list.scrollLeft + list.clientWidth / 2, best = 0, bd = 1e9;
+          $$("li", list).forEach(function (li, i) { var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
+          m.textContent = pad(best + 1);
+        });
+      }, { passive: true });
+    }
+  }
+
+  /* ---------- Preloader ---------- */
+  var preDone = false, scenesReady = false, lifted = false;
+  function lift() {
+    if (lifted || !preDone || !scenesReady) return;
+    lifted = true;
+    var el = $("#pre");
+    if (el) { el.classList.add("is-done"); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 800); }
+    heroIntro();
+  }
+  function preloader() {
+    var el = $("#pre");
+    if (!el || !FX || RM) { preDone = true; lift(); return; }
+    var n = $("[data-pre]", el), bar = $(".pre__rule i", el), o = { v: 0 };
+    gsap.to(o, { v: 100, duration: 0.85, ease: "power2.inOut", onUpdate: function () { n.textContent = Math.round(o.v); bar.style.transform = "scaleX(" + o.v / 100 + ")"; }, onComplete: function () { preDone = true; lift(); } });
+    setTimeout(function () { preDone = true; scenesReady = true; lift(); }, 1500);
+  }
+
+  /* ---------- Inicio ---------- */
+  var heroTl = null;
+  function hero() {
+    var lines = $$(".hero__l:first-child, .hero__l em");
+    var parts = [];
+    // Terminada la entrada el título vuelve a ser texto común: así se acomoda solo si cambia el ancho
+    heroTl = gsap.timeline({ paused: true, onComplete: function () { parts.forEach(function (s) { s.revert(); }); } });
+    var done = false;
+    if (Split && !RM) {
+      try {
+        lines.forEach(function (l, i) {
+          var s = new Split(l, { type: "lines,chars", mask: "lines", linesClass: "ln", charsClass: "ch" });
+          parts.push(s);
+          heroTl.from(s.chars, { yPercent: 115, duration: 0.9, ease: "power4.out", stagger: 0.028 }, 0.05 + i * 0.22);
+        });
+        done = true;
+      } catch (e) { done = false; }
+    }
+    if (!done) heroTl.from(lines, { opacity: 0, duration: 0.8, stagger: 0.2 }, 0.05);
+    heroTl.fromTo(".mk--under path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.75);
+    heroTl.from("[data-rv0]", { opacity: 0, y: RM ? 0 : 18, duration: 0.8, ease: "power3.out", stagger: 0.1 }, 0.55);
+  }
+  function heroPin() {
+    ST.create({
+      trigger: ".hero", start: "top top", end: PIN ? "+=70%" : "bottom top", pin: PIN ? ".hero__pin" : false, scrub: true,
+      onUpdate: function (self) {
+        if (hero3d) hero3d.set(self.progress);
+      }
+    });
+  }
+  function heroIntro() {
+    if (hero3d) hero3d.start();
+    if (heroTl) heroTl.play();
+  }
+
+  /* ---------- Manifiesto: tres frases, de a una ---------- */
+  function mani() {
+    var ls = $$(".mani__l"), dot = $(".mani__dot"), stx = $("[data-mani-st]"), cur = -1;
+    gsap.set(ls, { opacity: 0, y: RM ? 0 : 34 });
+    gsap.set(".mk--mani path", { strokeDashoffset: 1 });
+    var tl = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: {
+        trigger: ".mani", start: "top top", end: "+=" + (DESK ? 190 : 170) + "%", pin: ".mani__pin", scrub: SCRUB,
+        onUpdate: function () {
+          var t = tl.time(), i = t < 1 ? 0 : t < 2 ? 1 : 2;
+          if (noche) noche.set(t);
+          if (i !== cur) {
+            cur = i;
+            ls.forEach(function (l, k) { l.classList.toggle("is-past", k < i); });
+            if (dot) dot.classList.toggle("is-on", i === 2);
+            if (stx) stx.textContent = i === 2 ? "Web abierta" : "Local cerrado";
+          }
+        }
+      }
+    });
+    // La primera frase entra antes de que la escena quede fija: nunca hay una pantalla vacía
+    gsap.to(ls[0], { opacity: 1, y: 0, duration: RM ? 0.3 : 0.9, ease: "power3.out", scrollTrigger: { trigger: ".mani", start: "top 62%", once: true } });
+    tl.to({}, { duration: 0.6 }, 0.05)
+      .to(ls[1], { opacity: 1, y: 0, duration: 0.6 }, 1)
+      .to(ls[2], { opacity: 1, y: 0, duration: 0.6 }, 2)
+      .to(".mk--mani path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 2.35)
+      .set({}, {}, 3.2);
+  }
+
+  /* ---------- Cómo trabajamos ---------- */
+  function swap(items, i) { items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); }); }
+  function proceso() {
+    var steps = $$(".proc__steps li"), week = $("[data-week]"), ruler = $("[data-ruler]"), cur = -1;
+    var wires = $$(".wire [pathLength]");
+    gsap.set(wires, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(ruler, { scaleX: 0 });
+    var tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: ".proc", start: "top top", end: "+=" + (DESK ? 300 : 270) + "%", pin: ".proc__pin", scrub: SCRUB,
+        onUpdate: function (self) {
+          var i = Math.min(3, Math.floor(tl.time() + 0.06));
+          if (i !== cur) { cur = i; swap(steps, i); week.textContent = i + 1; }
+          gsap.set(ruler, { scaleX: self.progress });
+        }
+      }
+    });
+    // Semana 1: notas de la charla
+    $$(".note").forEach(function (n, i) { tl.fromTo(n, { opacity: 0, y: RM ? 0 : 10 }, { opacity: 1, y: 0, duration: 0.14 }, 0.06 + i * 0.15); });
+    tl.fromTo(".mk--ring path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.2 }, 0.7);
+    // Semana 2: boceto
+    tl.to(".notes", { opacity: 0, duration: 0.16 }, 1.0);
+    tl.to(wires, { strokeDashoffset: 0, duration: 0.42, stagger: 0.045 }, 1.08);
+    // Semana 3: el diseño pasa por encima del boceto
+    tl.fromTo(".design", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.82 }, 2.04);
+    tl.set(".scan", { opacity: 1 }, 2.04).fromTo(".scan", { left: "0%" }, { left: "100%", duration: 0.82 }, 2.04).set(".scan", { opacity: 0 }, 2.87);
+    // Semana 4: sitio publicado. Alguien reserva y llega el aviso.
+    tl.fromTo("[data-url-a]", { opacity: 1 }, { opacity: 0, duration: 0.08 }, 3.02)
+      .fromTo("[data-url-b]", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.1)
+      .fromTo("[data-chip]", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.16)
+      .fromTo(".ptr", { opacity: 0, left: "84%", top: "92%" }, { opacity: 1, left: "15%", top: "68%", duration: 0.26, ease: "power1.inOut" }, 3.12)
+      .to("[data-dbtn]", { scale: 0.9, duration: 0.04 }, 3.38).to("[data-dbtn]", { scale: 1, duration: 0.04 }, 3.42)
+      .fromTo(".noti", { opacity: 0, yPercent: RM ? 0 : -130, rotation: RM ? 0 : -3 }, { opacity: 1, yPercent: 0, rotation: 0, duration: 0.2, ease: "back.out(1.6)" }, 3.46)
+      .fromTo(".noti__ok", { strokeDasharray: 12, strokeDashoffset: 12 }, { strokeDashoffset: 0, duration: 0.1 }, 3.64)
+      .fromTo(".noti__bar", { scaleX: 0 }, { scaleX: 1, duration: 0.2 }, 3.64)
+      .set({}, {}, 4.25);
+  }
+
+  /* ---------- Servicios: seis capas con espesor que arman un solo bloque ---------- */
+  function capas() {
+    var iso = $(".iso__z"), plates = $$(".plate"), list = $(".capas__list"), items = $$(".capas__list > li"), count = $("[data-capa]"), cur = -1;
+    // El alto del texto es el de la capa más larga: sin aire de más entre el texto y la pieza
+    function fit() { var m = 0; items.forEach(function (li) { m = Math.max(m, li.offsetHeight); }); if (m) list.style.minHeight = m + "px"; }
+    list.style.minHeight = ""; fit();
+    // Separación entre capas en proporción al tamaño de la pieza
+    var iw = $(".iso").offsetWidth || 240, gap = iw * 0.074, tight = iw * 0.046, drop = RM ? 0 : iw * 0.8;
+    plates.forEach(function (p, i) { gsap.set(p, { z: i * gap }); });
+    gsap.set(iso, { rotation: -42 });
+    var tl = gsap.timeline({
+      defaults: { ease: "power2.out" },
+      scrollTrigger: {
+        trigger: ".capas", start: "top top", end: "+=" + (DESK ? 340 : 300) + "%", pin: ".capas__pin", scrub: SCRUB,
+        onUpdate: function () {
+          var i = Math.min(5, Math.floor(tl.time() + 0.06));
+          if (i !== cur) { cur = i; swap(items, i); count.textContent = pad(i + 1); plates.forEach(function (p, k) { p.classList.toggle("is-top", k === i); }); if (capaFig) capaFig.show("capa" + i); }
+        }
+      }
+    });
+    plates.forEach(function (p, i) {
+      if (i) tl.fromTo(p, { z: i * gap + drop, opacity: 0 }, { z: i * gap, opacity: 1, duration: 0.7 }, i - 0.05);
+      // Cada capa nueva hace girar un poco la pieza: se ve cómo va tomando cuerpo
+      tl.to(iso, { rotation: -42 + i * 2.4, duration: 0.9, ease: "power1.inOut" }, i);
+    });
+    // Al final las seis capas se aprietan en un bloque único
+    plates.forEach(function (p, i) { tl.to(p, { z: i * tight, duration: 0.5, ease: "power3.inOut" }, 6.05); });
+    tl.to(iso, { rotation: -22, duration: 0.6, ease: "power2.inOut" }, 6.05).set({}, {}, 6.9);
+  }
+
+  /* ---------- Proyectos: el celular se navega solo mientras bajás ---------- */
+  function casos() {
+    $$("[data-caso]").forEach(function (art) {
+      var pin = $(".caso__pin", art), imgs = $$(".tel__img", art), feats = $$(".feat li", art), n = $("[data-caso-n]", art);
+      var tel = $(".tel", art), compu = $(".compu", art), stage = $(".caso__stage", art), N = imgs.length, cur = -1;
+      gsap.set(imgs.slice(1), { yPercent: 100 });
+      var shift = 0;
+      if (DESK && compu) {
+        var sw = stage.offsetWidth, tw = tel.offsetWidth, cw = compu.offsetWidth;
+        shift = -Math.max(0, Math.min(sw / 2 - tw / 2, (sw - tw) / 2 - Math.max(0, (sw - tw - cw - 24) / 2)));
+      }
+      var tl = gsap.timeline({
+        defaults: { ease: "power2.inOut" },
+        scrollTrigger: {
+          trigger: art, start: "top top", end: "+=" + (N * (DESK ? 62 : 56)) + "%", pin: pin, scrub: SCRUB,
+          onUpdate: function () {
+            var i = Math.max(0, Math.min(N - 1, Math.floor(tl.time() + 0.42)));
+            if (i !== cur) { cur = i; swap(feats, i); if (n) n.textContent = pad(i + 1); }
+          }
+        }
+      });
+      if (!RM) tl.fromTo(tel, { rotation: -2.5 }, { rotation: 2.5, duration: N, ease: "none" }, 0);
+      imgs.forEach(function (im, i) {
+        if (!i) return;
+        if (RM) tl.fromTo(im, { yPercent: 0, opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, i - 0.5);
+        else tl.to(im, { yPercent: 0, duration: 0.62 }, i - 0.62).to(imgs[i - 1], { yPercent: -18, duration: 0.62 }, i - 0.62);
+      });
+      if (compu && DESK) {
+        tl.fromTo(compu, { opacity: 0, x: RM ? 0 : 90 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, N - 1.05)
+          .to(tel, { x: shift, duration: 0.6, ease: "power3.out" }, N - 1.05);
+      }
+      tl.set({}, {}, N);
+    });
+  }
+
+  /* ---------- Rubros: scroll horizontal ---------- */
+  function rubros() {
+    var track = $("[data-track]");
+    function dist() { return Math.max(0, track.scrollWidth - window.innerWidth); }
+    var tween = gsap.to(track, {
+      x: function () { return -dist(); }, ease: "none",
+      scrollTrigger: { trigger: ".rubros", start: "top top", end: function () { return "+=" + dist(); }, pin: ".rubros__pin", scrub: RM ? true : 0.5, invalidateOnRefresh: true }
+    });
+    $$(".sheet__img img").forEach(function (img) {
+      gsap.fromTo(img, { clipPath: "inset(0% 100% 0% 0%)" }, {
+        clipPath: "inset(0% 0% 0% 0%)", ease: "none",
+        scrollTrigger: { trigger: img.parentNode, containerAnimation: tween, start: "left 96%", end: "left 58%", scrub: true }
       });
     });
   }
 
-  function init() {
-    initPreloader();
-    initTypewriter();
-    initManifesto();
-    initStatus();
-    initDialogs();
+  /* ---------- Nosotros: la foto se arma entre llaves ---------- */
+  function duo() {
+    var fig = $("[data-duo]");
+    if (!fig) return;
+    var strips = $$(".duo__s", fig);
+    var tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: fig, start: "top 92%", end: "top 22%", scrub: RM ? true : 0.7 } });
+    strips.forEach(function (s, i) {
+      tl.fromTo(s, { yPercent: RM ? 0 : (i % 2 ? 46 : -46) * (1 + (i % 3) * 0.25), opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, i * 0.06);
+    });
+    tl.fromTo(".duo__br--l", { xPercent: RM ? 0 : -90, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.8 }, 0.1)
+      .fromTo(".duo__br--r", { xPercent: RM ? 0 : 90, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.8 }, 0.1)
+      .fromTo(".duo__tint", { opacity: 1 }, { opacity: 0, duration: 0.5 }, 0.55)
+      .fromTo(".duo__y", { opacity: 0, scale: RM ? 1 : 0.4, rotation: RM ? 0 : -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 0.8);
+    // Con el mouse, las tiras se desfasan como una persiana
+    if (FINE && !RM) {
+      var ph = $(".duo__ph", fig);
+      ph.addEventListener("mousemove", function (e) {
+        var r = ph.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width;
+        strips.forEach(function (s, i) {
+          var d = (i + 0.5) / strips.length - mx;
+          gsap.to(s, { y: Math.max(-1, Math.min(1, d * 3)) * -16 * (1 - Math.min(1, Math.abs(d) * 1.6)), duration: 0.5, ease: "power3.out", overwrite: "auto" });
+        });
+      });
+      ph.addEventListener("mouseleave", function () { gsap.to(strips, { y: 0, duration: 0.8, ease: "elastic.out(1, 0.5)", overwrite: "auto" }); });
+    }
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  /* ---------- Bloques que se revelan al entrar ---------- */
+  function reveals() {
+    $$("[data-rv]").forEach(function (el) {
+      gsap.from(el, { opacity: 0, y: RM ? 0 : 26, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+    });
+    $$("[data-split]").forEach(function (el) {
+      var ok = false;
+      if (Split && !RM) {
+        try {
+          var s = new Split(el, { type: "lines", mask: "lines", linesClass: "ln" });
+          gsap.from(s.lines, { yPercent: 108, duration: 0.95, ease: "power4.out", stagger: 0.1, onComplete: function () { s.revert(); }, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+          ok = true;
+        } catch (e) { ok = false; }
+      }
+      if (!ok) gsap.from(el, { opacity: 0, duration: 0.8, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    });
+    // Cifras reales, contadas al entrar; el ícono de cada una se dibuja
+    if (!RM) $$("[data-count]").forEach(function (b) {
+      var to = parseInt(b.getAttribute("data-count"), 10), o = { v: 0 };
+      gsap.to(o, { v: to, duration: 1.1, ease: "power2.out", onUpdate: function () { b.textContent = Math.round(o.v); }, scrollTrigger: { trigger: b, start: "top 92%", once: true } });
+    });
+    if (!RM) $$(".dato__ico [pathLength]").forEach(function (p) {
+      gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: p, start: "top 90%", once: true } });
+    });
+    // Más proyectos: la captura se descubre
+    $$(".web__img img").forEach(function (img) {
+      gsap.fromTo(img, { clipPath: RM ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)", opacity: RM ? 0 : 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1, ease: "power3.inOut", scrollTrigger: { trigger: img, start: "top 88%", once: true } });
+    });
+  }
+
+  /* ---------- Arranque ---------- */
+  /* Las escenas que dependen del tamaño de pantalla viven en un contexto aparte:
+     al girar el celular o cambiar el tamaño de la ventana se desarman y se vuelven a armar, sin recargar. */
+  var pins = null;
+  function clean() {
+    // Cada lista vuelve a su primer paso; la escena, al armarse, marca el que corresponde
+    $$(".proc__steps, .capas__list, .feat").forEach(function (l) { $$(":scope > li", l).forEach(function (e, i) { e.classList.toggle("is-on", !i); }); });
+    $$(".plate").forEach(function (e) { e.classList.remove("is-top"); });
+    $$(".mani__l").forEach(function (e) { e.classList.remove("is-past"); });
+    var list = $(".capas__list"); if (list) list.style.minHeight = "";
+  }
+  function build() {
+    DESK = mq("(min-width: 900px)");
+    PIN = FX && !broken && !mq(LOW);
+    html.classList.toggle("fx", PIN);
+    clean();
+    pins = gsap.context(function () {
+      safe("inicio", heroPin);
+      if (PIN) { safe("mani", mani); safe("proceso", proceso); safe("capas", capas); safe("casos", casos); safe("rubros", rubros); }
+    });
+    if (!PIN) {
+      // Sin escenas fijas: el dibujo del manifiesto queda completo y su estado, en "web abierta"
+      if (noche) noche.set(3);
+      var dot = $(".mani__dot"), stx = $("[data-mani-st]");
+      if (dot) dot.classList.add("is-on");
+      if (stx) stx.textContent = "Web abierta";
+    }
+  }
+  // En qué bloque estás y cuánto avanzaste, para volver al mismo lugar después de rearmar
+  function mark() {
+    var at = null, frac = 0;
+    $$("main > section, main > div, [data-caso]").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top <= 1 && r.height > 0) { at = el; frac = Math.min(1, -r.top / r.height); } });
+    return at ? { el: at, frac: frac } : null;
+  }
+  function back(m) {
+    if (!m) return;
+    var r = m.el.getBoundingClientRect(), y = Math.max(0, Math.round(r.top + window.pageYOffset + m.frac * r.height));
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+    ST.update();
+  }
+  function rebuild(m) {
+    if (!FX || broken || !pins) return;
+    pins.revert();
+    build();
+    ST.refresh();
+    back(m);
+  }
+  function watch() {
+    var w = window.innerWidth, low = mq(LOW), t = 0, m = null;
+    function check() {
+      t = 0;
+      var nw = window.innerWidth, nl = mq(LOW), here = m;
+      m = null;
+      // Un cambio sólo de alto (la barra del navegador en el celular) no rearma nada
+      if (nw === w && nl === low) return;
+      w = nw; low = nl;
+      rebuild(here);
+      // ScrollTrigger también reacomoda por su cuenta al cambiar el tamaño: se vuelve a ubicar después
+      setTimeout(function () { back(here); }, 320);
+    }
+    function on(ms) { if (!t) m = mark(); clearTimeout(t); t = setTimeout(check, ms); }
+    window.addEventListener("resize", function () { on(220); });
+    window.addEventListener("orientationchange", function () { on(320); });
+  }
+  function scenes() {
+    if (FX) {
+      safe("hero", hero); build(); safe("duo", duo); safe("reveals", reveals);
+      ST.refresh();
+      watch();
+    }
+    scenesReady = true; lift();
+  }
+  function boot() {
+    var L3 = window.Lym3D;
+    var cv = $("#lym3d");
+    hero3d = L3 && cv ? L3.create(cv, {}) : null;
+    if (!hero3d) html.classList.add("no-lym3d");
+    var ncv = $("[data-noche]");
+    noche = window.Noche && ncv ? window.Noche.create(ncv) : null;
+    if (!noche) html.classList.add("no-noche"); else if (!PIN) noche.set(3);   // sin escenas, la imagen completa
+    // Dibujos de las cifras y de las capas de Servicios
+    var D = window.Datos, dn = 0;
+    $$("[data-dato]").forEach(function (c) { if (D && D.create(c, c.getAttribute("data-dato"))) dn++; });
+    if (!dn) html.classList.add("no-datos");
+    var ccv = $("[data-capa-cv]");
+    capaFig = D && ccv ? D.create(ccv, "capa0") : null;
+    if (!capaFig) html.classList.add("no-capafig");
+    var pcv = $("[data-pie-3d]");
+    if (L3 && pcv) L3.create(pcv, { mode: "pie", dark: true, autostart: true });
+    var fit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
+    fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    initScroll(); initNav(); initDialogs(); initPointer(); initPad(); initFaq();
+    // El botón flotante se corre cuando llegan los enlaces del pie (ahí ya está el de WhatsApp)
+    var pg = $(".pie__grid");
+    if (pg && "IntersectionObserver" in window) new IntersectionObserver(function (es) { html.classList.toggle("fab-off", es[0].isIntersecting); }, { rootMargin: "0px 0px -90px 0px" }).observe(pg);
+    preloader();
+    var started = false;
+    function go() { if (started) return; started = true; scenes(); }
+    // Las líneas de texto se parten con la tipografía ya cargada
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); setTimeout(go, 1100); } else go();
+    window.addEventListener("load", function () { if (FX && !broken) ST.refresh(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

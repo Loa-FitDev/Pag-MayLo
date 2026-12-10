@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>LyM Desarrollo Web Profesional | Sitios que convierten</title>
     <meta name="description" content="Desarrollo web profesional para negocios que buscan resultados. Diseñamos sitios modernos, rápidos y optimizados que trabajan por vos 24/7.">
     <meta name="keywords" content="desarrollo web, diseño web, sitio web, diseño responsivo, optimización web, consultoría digital">
     <meta name="author" content="LyM | Desarrollo Web">
-    <meta name="theme-color" content="#13285A">
+    <meta name="theme-color" content="#ECE6DC">
 
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:type" content="website">
@@ -48,7 +48,7 @@
         "areaServed": "Argentina",
         "openingHours": "Mo-Fr 08:00-21:00 Sa 08:00-11:30 Sa 16:00-21:00",
         "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "availableLanguage": "Spanish" },
-        "sameAs": ["https://lymdesarrolloweb.com.ar/"]
+        "sameAs": ["https://lymdesarrolloweb.com.ar/", "https://www.instagram.com/lym_desarrollo_web"]
       }
     </script>
 
@@ -57,213 +57,515 @@
     <link rel="apple-touch-icon" href="assets/img/logo/logo-180.png?v=20261205">
     <link rel="canonical" href="https://lymdesarrolloweb.com.ar/">
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
-    <link rel="preload" href="assets/fonts/courier-prime-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261210">
+    <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261212">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
-    <script src="assets/js/site.js?v=20261205" defer></script>
-    <noscript><style>#preloader { display: none !important; }</style></noscript>
+    <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js?v=20261212" defer></script>
+    <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
+    <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
+    <script src="assets/js/lym3d.js?v=20261212" defer></script>
+    <script src="assets/js/noche.js?v=20261212" defer></script>
+    <script src="assets/js/datos.js?v=20261212" defer></script>
+    <script src="assets/js/site.js?v=20261212" defer></script>
+    <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
 
-    <!-- Preloader: site.js lo oculta al cargar -->
-    <div id="preloader" aria-hidden="true">
-      <img class="preloader__logo" src="assets/img/logo/logo-360.png" alt="" width="360" height="360">
-      <span class="preloader__count cap" data-count>0</span>
+    <!-- Preloader corto: nunca bloquea el contenido (se va solo aunque no cargue el JS) -->
+    <div class="pre" id="pre" aria-hidden="true">
+      <img class="pre__logo" src="assets/img/logo/logo-360.png" alt="" width="360" height="360">
+      <span class="pre__rule"><i></i></span>
+      <span class="pre__txt mono">LyM Desarrollo Web · <b data-pre>0</b>%</span>
     </div>
 
-    <nav class="nav" aria-label="Principal">
-      <div class="nav__pill">
-        <a class="logo" href="#inicio" aria-label="LyM, ir al inicio"><img src="assets/img/logo/logo-96.png" alt="" width="96" height="96"></a>
-        <a class="cap nav__link" href="#proyectos">Proyectos</a>
-        <a class="cap nav__link" href="#servicios">Servicios</a>
-        <a class="cap nav__link" href="#rubros">Rubros</a>
-        <a class="cap nav__link" href="#nosotros">Nosotros</a>
-        <a class="cap nav__cta" href="#contacto">Hablemos</a>
-      </div>
+    <!-- Navegación flotante: todas las secciones a un clic -->
+    <header class="nav" data-nav>
+      <a class="nav__brand" href="#inicio" aria-label="LyM Desarrollo Web, ir al inicio">
+        <img src="assets/img/logo/logo-96.png" alt="" width="96" height="96">
+        <span class="nav__name mono">Desarrollo web</span>
+      </a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#inicio" data-nav-link="inicio">Inicio</a>
+        <a href="#proceso" data-nav-link="proceso">Cómo trabajamos</a>
+        <a href="#servicios" data-nav-link="servicios">Servicios</a>
+        <a href="#proyectos" data-nav-link="proyectos">Proyectos</a>
+        <a href="#rubros" data-nav-link="rubros">Rubros</a>
+        <a href="#nosotros" data-nav-link="nosotros">Nosotros</a>
+        <a href="#preguntas" data-nav-link="preguntas">Preguntas</a>
+        <a href="#contacto" data-nav-link="contacto">Contacto</a>
+      </nav>
+      <button class="nav__toggle mono" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span data-menu-label>Menú</span><i aria-hidden="true"></i>
+      </button>
+      <span class="nav__prog" aria-hidden="true"><i data-prog></i></span>
+    </header>
+
+    <nav id="menu" class="menu" aria-label="Secciones" hidden>
+      <ol class="menu__list">
+        <li><a href="#inicio"><span class="mono">01</span>Inicio</a></li>
+        <li><a href="#proceso"><span class="mono">02</span>Cómo trabajamos</a></li>
+        <li><a href="#servicios"><span class="mono">03</span>Servicios</a></li>
+        <li><a href="#proyectos"><span class="mono">04</span>Proyectos</a></li>
+        <li><a href="#rubros"><span class="mono">05</span>Rubros</a></li>
+        <li><a href="#nosotros"><span class="mono">06</span>Nosotros</a></li>
+        <li><a href="#preguntas"><span class="mono">07</span>Preguntas</a></li>
+        <li><a href="#contacto"><span class="mono">08</span>Contacto</a></li>
+      </ol>
+      <p class="mono menu__foot">San Justo · Santa Fe · Argentina — 100% online</p>
     </nav>
 
     <main id="contenido">
-      <!-- Hero: túnel 3D de proyectos y texto que se tipea -->
-      <section id="inicio" class="hero">
-        <div class="tunnel" aria-hidden="true">
-          <img class="tc" style="--x:16%;--y:22%;--i:0" src="assets/img/web/salon.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--light" style="--x:84%;--y:26%;--i:1"><span class="cap">Gastronomía</span><b>Menú QR</b></div>
-          <img class="tc" style="--x:22%;--y:78%;--i:2" src="assets/img/web/mascotas.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--accent" style="--x:78%;--y:74%;--i:3"><span class="cap">Salud</span><b>Turnos online</b></div>
-          <img class="tc" style="--x:8%;--y:50%;--i:4" src="assets/img/web/concesionario.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--blue" style="--x:92%;--y:50%;--i:5"><span class="cap">Turismo</span><b>Reservas</b></div>
-          <img class="tc" style="--x:34%;--y:12%;--i:6" src="assets/img/web/salon.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--light" style="--x:66%;--y:88%;--i:7"><span class="cap">Comercios</span><b>E-commerce</b></div>
-          <img class="tc" style="--x:30%;--y:88%;--i:8" src="assets/img/web/mascotas.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--accent" style="--x:70%;--y:12%;--i:9"><span class="cap">Empresas</span><b>Catálogo digital</b></div>
-          <img class="tc" style="--x:12%;--y:86%;--i:10" src="assets/img/web/concesionario.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--blue" style="--x:88%;--y:14%;--i:11"><span class="cap">Medios</span><b>Portal de noticias</b></div>
-          <img class="tc" style="--x:50%;--y:8%;--i:12" src="assets/img/web/salon.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--light" style="--x:50%;--y:92%;--i:13"><span class="cap">Belleza</span><b>Estética</b></div>
-          <img class="tc" style="--x:18%;--y:36%;--i:14" src="assets/img/web/mascotas.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--accent" style="--x:82%;--y:64%;--i:15"><span class="cap">Gastronomía</span><b>Delivery</b></div>
-          <img class="tc" style="--x:40%;--y:84%;--i:16" src="assets/img/web/concesionario.jpg" alt="" width="300" height="190">
-          <div class="tc tc--txt tc--blue" style="--x:60%;--y:16%;--i:17"><span class="cap">Turismo</span><b>Cabañas</b></div>
+      <!-- Inicio -->
+      <section id="inicio" class="hero" data-sec="inicio">
+        <div class="hero__pin">
+          <canvas id="lym3d" class="hero__canvas" aria-hidden="true"></canvas>
+          <p class="hero__fallback" aria-hidden="true">LyM</p>
+          <dl class="hero__meta mono" data-rv0>
+            <div><dt>Estudio</dt><dd>LyM Desarrollo Web</dd></div>
+            <div><dt>Hacemos</dt><dd>Webs · Apps · Sistemas</dd></div>
+            <div><dt>Desde</dt><dd>San Justo, Santa Fe</dd></div>
+          </dl>
+          <div class="hero__copy">
+            <h1 class="hero__title">
+              <span class="hero__l" data-hero-line>Hacemos webs.</span>
+              <span class="hero__l hero__l--b" data-hero-line><em>Mirá cómo.</em>
+                <svg class="mk mk--under" aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="1" d="M3 13 C 60 4, 120 17, 180 9 S 270 6, 297 12"></path></svg>
+              </span>
+            </h1>
+            <div class="hero__foot" data-rv0>
+              <p class="hero__sub">Somos Loana y Marcos. Diseñamos y programamos <strong>páginas web, apps instalables (PWA), sistemas a medida, bots, tiendas online, automatizaciones</strong> y todo lo que tu negocio necesite.</p>
+              <div class="hero__cta">
+                <a class="btn btn--mark" data-mag data-cursor="WhatsApp" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web" target="_blank" rel="noopener">Contanos tu idea <span aria-hidden="true">↗</span></a>
+                <a class="lnk mono" href="#proceso">Mirá cómo trabajamos <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="hero__veil" aria-hidden="true"></div>
-        <div class="hero__center">
-          <img class="hero__logo" src="assets/img/logo/logo-360.png" alt="Logo de LyM Desarrollo Web" width="360" height="360">
-          <h1 class="hero__title">
-            <span class="sr-only">LyM Desarrollo Web: tu negocio, abierto las 24 horas. Una web que responde por vos.</span>
-            <span class="type" aria-hidden="true" data-typewriter><span class="type__l1">Tu negocio, <em>abierto</em></span><span class="type__l2">las 24 horas.</span></span>
-          </h1>
-        </div>
-        <p class="hero__place cap">Desarrollo web<br>San Justo · Santa Fe</p>
-        <a class="hero__down" href="#lym" aria-label="Bajar a Acerca de LyM">↓</a>
       </section>
 
-      <!-- Acerca: manifiesto con stickers -->
-      <section id="lym" class="about">
-        <p class="cap">Acerca de LyM</p>
-        <p class="about__text" data-words>LyM es el lugar donde tu negocio se vuelve web. Diseñamos, programamos y la mantenemos funcionando, para que vos te ocupes de crecer.</p>
-        <span class="sticker sticker--white" style="--sx:8%;--sy:24%;--r:-8deg;--d:0s">Diseño a medida</span>
-        <span class="sticker sticker--accent" style="--sx:68%;--sy:16%;--r:6deg;--d:1.2s">Respondemos en 30–60 min</span>
-        <span class="sticker sticker--navy" style="--sx:10%;--sy:76%;--r:5deg;--d:.6s">100% online</span>
-        <span class="sticker sticker--white" style="--sx:68%;--sy:80%;--r:-6deg;--d:1.8s">Entrega en ~4 semanas</span>
+      <!-- Manifiesto: tres frases, de a una -->
+      <section class="mani" aria-label="Por qué una web" data-sec="inicio">
+        <div class="mani__pin">
+          <p class="mani__clock mono" aria-hidden="true"><span class="tag">03:00 AM</span><span class="mani__st"><i class="mani__dot"></i><span data-mani-st>Local cerrado</span></span></p>
+          <div class="mani__scene" aria-hidden="true"><canvas class="mani__cv" data-noche></canvas></div>
+          <p class="mani__text">
+            <span class="mani__l">A las tres de la mañana, alguien busca lo que vos vendés.</span>
+            <span class="mani__l">Tu local está cerrado.</span>
+            <span class="mani__l mani__l--k"><em>Tu web, no.</em>
+              <svg class="mk mk--mani" aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="1" d="M3 12 C 70 3, 130 18, 190 9 S 270 5, 297 13"></path></svg>
+            </span>
+          </p>
+        </div>
       </section>
 
-      <!-- Servicios: tarjetas colgadas que avanzan en horizontal -->
-      <section id="servicios" class="services">
-        <div class="services__pin">
-          <header class="sec-head sec-head--light">
-            <h2>Servicios</h2>
-            <p>Al contratar nuestros servicios, obtenés estos beneficios.</p>
+      <!-- Los cuatro datos reales, para leer de un vistazo -->
+      <section class="datos" aria-labelledby="datos-t" data-sec="inicio">
+        <header class="datos__head">
+          <p class="tag mono" data-rv>Trabajar con nosotros</p>
+          <h2 id="datos-t" data-split>Cuatro cosas que vas a notar <em>desde el primer día.</em></h2>
+        </header>
+        <ul class="datos__grid">
+          <li class="dato" data-rv>
+            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="abierto"></canvas></div>
+            <svg class="dato__ico ico-reloj" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" pathLength="1"></circle><path class="ico__a" d="M32 32V16"></path><path class="ico__b" d="M32 32l10 6"></path><circle class="ico__f" cx="32" cy="32" r="3"></circle></svg>
+            <p class="dato__n"><b data-count="24">24</b><span>hs</span></p>
+            <h3>Tu web atiende sola</h3>
+            <p class="dato__t">De día, de noche y los feriados. Muestra lo que hacés, responde lo de siempre y toma pedidos mientras vos descansás.</p>
+          </li>
+          <li class="dato" data-rv>
+            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="respuesta"></canvas></div>
+            <svg class="dato__ico ico-chat" aria-hidden="true" viewBox="0 0 64 64"><path pathLength="1" d="M10 14h44v30H30l-12 9v-9h-8z"></path><circle class="ico__f ico__d1" cx="22" cy="29" r="3"></circle><circle class="ico__f ico__d2" cx="32" cy="29" r="3"></circle><circle class="ico__f ico__d3" cx="42" cy="29" r="3"></circle></svg>
+            <p class="dato__n">30–<b data-count="60">60</b><span>min</span></p>
+            <h3>Te respondemos rápido</h3>
+            <p class="dato__t">Nos escribís por WhatsApp y, en horario de atención, en menos de una hora tenés respuesta de una persona.</p>
+          </li>
+          <li class="dato" data-rv>
+            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="semanas"></canvas></div>
+            <svg class="dato__ico ico-cal" aria-hidden="true" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" pathLength="1"></rect><path d="M10 25h44M21 9v9M43 9v9"></path><rect class="ico__f ico__w1" x="16" y="31" width="7" height="7"></rect><rect class="ico__f ico__w2" x="27" y="31" width="7" height="7"></rect><rect class="ico__f ico__w3" x="38" y="31" width="7" height="7"></rect><rect class="ico__f ico__w4" x="16" y="42" width="7" height="7"></rect></svg>
+            <p class="dato__n">~<b data-count="4">4</b><span>semanas</span></p>
+            <h3>Lista en un mes</h3>
+            <p class="dato__t">Ese es el tiempo habitual entre la primera charla y tu web publicada. Y vas viendo el avance en cada paso.</p>
+          </li>
+          <li class="dato" data-rv>
+            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="online"></canvas></div>
+            <svg class="dato__ico ico-pin" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" pathLength="1"></circle><path d="M8 32h48M32 8c-9 7-9 41 0 48M32 8c9 7 9 41 0 48"></path><circle class="ico__f" cx="41" cy="24" r="4"></circle><circle class="ico__ring" cx="41" cy="24" r="4"></circle></svg>
+            <p class="dato__n"><b data-count="100">100</b><span>% online</span></p>
+            <h3>Estés donde estés</h3>
+            <p class="dato__t">Trabajamos por WhatsApp y videollamada con negocios de todo el país y del exterior. No hace falta que vengas.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Cómo trabajamos: una pantalla fija que pasa de charla a sitio publicado -->
+      <section id="proceso" class="proc" data-sec="proceso">
+        <div class="proc__pin">
+          <div class="proc__text">
+            <p class="tag mono">Cómo trabajamos</p>
+            <h2 class="proc__h">Así se hace tu web, <em>semana a semana.</em></h2>
+            <p class="proc__week" aria-hidden="true"><span class="mono">Semana</span><b data-week>1</b><span class="mono">de ~4</span></p>
+            <ol class="proc__steps">
+              <li class="is-on"><h3><span class="mono">Semana 1</span>Charla</h3><p>Nos contás tu idea y tu negocio. Preguntamos mucho, anotamos todo y definimos qué tiene que lograr tu web.</p></li>
+              <li><h3><span class="mono">Semana 2</span>Boceto</h3><p>Te mostramos un primer boceto para que veas cómo quedaría antes de escribir una sola línea de código.</p></li>
+              <li><h3><span class="mono">Semana 3</span>Desarrollo</h3><p>El boceto se vuelve diseño y el diseño, código: tu web completa, rápida y lista para cualquier pantalla.</p></li>
+              <li><h3><span class="mono">Semana 4</span>Revisión y publicación</h3><p>Repasamos juntos cada detalle, ajustamos lo que haga falta y la publicamos. Desde ahí, atiende sola.</p></li>
+            </ol>
+          </div>
+          <div class="board">
+            <div class="board__chrome">
+              <span class="board__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="board__url mono"><span data-url-a>boceto-sin-título</span><span data-url-b>tunegocio.com.ar</span></span>
+              <span class="board__chip mono" data-chip><i></i>En línea</span>
+            </div>
+            <div class="board__body">
+              <!-- Semana 1: notas de la charla -->
+              <div class="notes" aria-hidden="true">
+                <p class="note" style="--nx:8%;--ny:12%">¿Qué hace tu negocio?</p>
+                <p class="note" style="--nx:50%;--ny:26%">¿Quién te busca?</p>
+                <p class="note note--pick" style="--nx:14%;--ny:48%">Turnos online
+                  <svg class="mk mk--ring" viewBox="0 0 200 80" preserveAspectRatio="none"><path pathLength="1" d="M18 42 C 16 14, 80 6, 130 8 S 196 22, 186 46 S 120 76, 70 72 S 10 64, 22 34"></path></svg>
+                </p>
+                <p class="note" style="--nx:36%;--ny:66%">Que se vea bien en el celu</p>
+                <p class="note note--s mono" style="--nx:9%;--ny:82%">→ fotos del local · logo · horarios</p>
+              </div>
+              <!-- Semana 2: boceto -->
+              <svg class="wire" aria-hidden="true" viewBox="0 0 400 280" preserveAspectRatio="none">
+                <g>
+                  <rect pathLength="1" x="20" y="12" width="60" height="20"></rect>
+                  <path pathLength="1" d="M250 22h30M295 22h30M340 22h40"></path>
+                  <rect pathLength="1" x="20" y="60" width="190" height="24"></rect>
+                  <rect pathLength="1" x="20" y="92" width="150" height="24"></rect>
+                  <path pathLength="1" d="M20 134h160M20 148h120"></path>
+                  <rect pathLength="1" x="20" y="174" width="88" height="32" rx="16"></rect>
+                  <rect pathLength="1" x="232" y="56" width="148" height="156"></rect>
+                  <path pathLength="1" d="M232 56l148 156M380 56L232 212"></path>
+                  <rect pathLength="1" x="20" y="230" width="112" height="38"></rect>
+                  <rect pathLength="1" x="144" y="230" width="112" height="38"></rect>
+                  <rect pathLength="1" x="268" y="230" width="112" height="38"></rect>
+                </g>
+              </svg>
+              <!-- Semana 3: diseño, que pasa por encima del boceto -->
+              <div class="design" aria-hidden="true">
+                <span class="d d--logo">Tu negocio</span>
+                <span class="d d--nav mono">Servicios · Turnos · Contacto</span>
+                <p class="d d--h">Reservá tu turno online.</p>
+                <p class="d d--p">Elegí día y horario. Te confirmamos al instante.</p>
+                <span class="d d--btn" data-dbtn>Reservar</span>
+                <span class="d d--img"><img src="assets/img/rubros/belleza.jpg" alt="" width="760" height="480" loading="lazy"></span>
+                <span class="d d--card" style="--cx:5%"><b class="mono">01</b>Servicios</span>
+                <span class="d d--card" style="--cx:36%"><b class="mono">02</b>Horarios</span>
+                <span class="d d--card" style="--cx:67%"><b class="mono">03</b>Cómo llegar</span>
+              </div>
+              <span class="scan" aria-hidden="true"></span>
+              <!-- Semana 4: sitio publicado; entra una reserva -->
+              <svg class="ptr" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"></path></svg>
+              <div class="noti" aria-hidden="true">
+                <span class="noti__ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14"></rect><path d="M4 10h16M8 3v5M16 3v5"></path><path class="noti__ok" d="M9 15l2.2 2.2L15.5 13"></path></svg></span>
+                <span class="noti__b"><b>Nueva reserva</b><span>Sáb 10:30 · confirmada</span></span>
+                <span class="noti__t mono">ahora</span>
+                <i class="noti__bar"></i>
+              </div>
+            </div>
+          </div>
+          <div class="ruler" aria-hidden="true">
+            <span class="ruler__fill" data-ruler></span>
+            <span class="mono">S1 · Charla</span><span class="mono">S2 · Boceto</span><span class="mono">S3 · Desarrollo</span><span class="mono">S4 · Publicación</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Servicios: seis capas que arman una sola pieza -->
+      <section id="servicios" class="capas" data-sec="servicios">
+        <div class="capas__pin">
+          <div class="capas__text">
+            <p class="tag mono">Servicios</p>
+            <h2>Seis capas. <em>Una sola web.</em></h2>
+            <p class="capas__count mono" aria-hidden="true">Capa <b data-capa>01</b> / 06</p>
+            <ol class="capas__list">
+              <li class="is-on"><h3>Desarrollo a medida</h3><p>Armamos tu web o tu app desde cero, pensada para cómo trabajás vos. No usamos plantillas que te obligan a adaptarte: si tu negocio hace algo a su manera, la web lo hace igual.</p><ul class="pts"><li>Solo lo que necesitás, sin relleno</li><li>Turnos, pedidos, pagos o catálogos: lo que haga falta</li><li>Si mañana crecés, se le suma sin empezar de nuevo</li></ul></li>
+              <li><h3>Diseño adaptable</h3><p>Tu web se acomoda sola a cada pantalla: celular, tablet o compu. La mayoría te va a buscar desde el celu, así que empezamos por ahí.</p><ul class="pts"><li>Letras y botones cómodos para el dedo</li><li>Nada de hacer zoom ni mover la pantalla de costado</li><li>Se ve igual de bien en un celu viejo que en uno nuevo</li></ul></li>
+              <li><h3>Diseño creativo</h3><p>Es cómo se ve tu web y qué tan fácil es usarla. Una web prolija da confianza; una web clara hace que te escriban, reserven o compren.</p><ul class="pts"><li>Colores, letras y fotos que se parecen a tu marca</li><li>Lo importante siempre a la vista, sin tener que buscar</li><li>Un camino corto para que el cliente llegue a vos</li></ul></li>
+              <li><h3>Optimización y velocidad</h3><p>Que abra rápido. Si una página tarda, la gente se va antes de verla. La dejamos liviana para que cargue al toque, incluso con poca señal.</p><ul class="pts"><li>Fotos que se ven bien y pesan poco</li><li>No les gasta los datos a tus clientes</li><li>Google también tiene en cuenta la velocidad al mostrar resultados</li></ul></li>
+              <li><h3>Mantenimiento</h3><p>Después de publicarla seguimos estando. Tu web no queda abandonada: la actualizamos, la cuidamos y la arreglamos si algo falla.</p><ul class="pts"><li>Cambian tus precios, horarios o fotos: nos escribís y lo hacemos</li><li>La mantenemos segura y al día</li><li>Si algo deja de andar, lo resolvemos nosotros</li></ul></li>
+              <li><h3>Consultoría digital</h3><p>Si no sabés por dónde empezar, te orientamos. Vemos juntos qué le conviene a tu negocio y en qué orden, sin venderte cosas que no necesitás.</p><ul class="pts"><li>Qué conviene hacer primero y qué puede esperar</li><li>Cómo aparecer cuando te buscan en Google</li><li>Te lo explicamos sin palabras raras</li></ul></li>
+            </ol>
+          </div>
+          <div class="capas__stage" aria-hidden="true">
+            <div class="capas__fig"><canvas class="capas__cv" data-capa-cv></canvas></div>
+            <div class="iso"><div class="iso__z">
+              <div class="plate"><i class="plate__l"></i><span class="plate__f mono">01 · A medida</span><b class="plate__n mono">01</b></div>
+              <div class="plate"><i class="plate__l"></i><span class="plate__f mono">02 · Adaptable</span><b class="plate__n mono">02</b></div>
+              <div class="plate"><i class="plate__l"></i><span class="plate__f mono">03 · Creativo</span><b class="plate__n mono">03</b></div>
+              <div class="plate"><i class="plate__l"></i><span class="plate__f mono">04 · Velocidad</span><b class="plate__n mono">04</b></div>
+              <div class="plate"><i class="plate__l"></i><span class="plate__f mono">05 · Mantenimiento</span><b class="plate__n mono">05</b></div>
+              <div class="plate"><i class="plate__l"></i><span class="plate__f mono">06 · Consultoría</span><b class="plate__n mono">06</b></div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proyectos. Para sumar uno: copiar un <article class="caso"> completo, cambiar textos e imágenes (img/), y listo: app.js lo anima solo. -->
+      <div id="proyectos" class="proyectos" data-sec="proyectos">
+        <header class="proy__head">
+          <p class="tag mono" data-rv>Proyectos</p>
+          <h2 data-split>Mirá lo que ya <em>está funcionando.</em></h2>
+        </header>
+
+        <article class="caso" data-caso>
+          <div class="caso__pin">
+            <div class="caso__text">
+              <p class="tag mono">Caso 01 — MVP GYM · San Justo</p>
+              <h3 class="caso__h">Un gimnasio entero, <em>en el bolsillo.</em></h3>
+              <p class="caso__p">Una app instalable (PWA) para el gimnasio MVP GYM: se abre como cualquier app, no ocupa lugar y funciona en cualquier celular. Los socios ven su rutina y pagan la cuota; el dueño maneja todo desde su panel.</p>
+              <div class="caso__bar">
+                <a class="btn btn--sm caso__go" data-cursor="Abrir" href="https://mvpgym-sanjusto-8f72.azurewebsites.net/" target="_blank" rel="noopener">Abrir MVP GYM <span aria-hidden="true">↗</span></a>
+                <p class="caso__count mono" aria-hidden="true"><b data-caso-n>01</b> / 06</p>
+              </div>
+              <ol class="feat">
+                <li class="is-on"><h4><span class="mono">01</span>Todo el gimnasio en una app</h4><p>Abrís y ya sabés si está abierto y qué hay de nuevo. Se instala en el celu con un toque.</p></li>
+                <li><h4><span class="mono">02</span>Horarios y feriados al día</h4><p>Cuándo abre, qué profe está en cada turno y qué pasa los feriados.</p></li>
+                <li><h4><span class="mono">03</span>Planes y precios claros</h4><p>Cada plan con lo que incluye, cómo se paga y hasta cuándo.</p></li>
+                <li><h4><span class="mono">04</span>Tienda de suplementos</h4><p>Pedís desde la app y retirás en el gimnasio.</p></li>
+                <li><h4><span class="mono">05</span>Novedades y avisos</h4><p>Máquinas nuevas, eventos y cambios de horario, con aviso al celular.</p></li>
+                <li><h4><span class="mono">06</span>Zona de socios y panel del dueño</h4><p>Cada socio entra a su rutina con guías animadas y sube el comprobante de la cuota. El dueño controla socios, pagos, ventas y caja.</p></li>
+              </ol>
+            </div>
+            <div class="caso__stage">
+              <div class="tel">
+                <span class="tel__notch" aria-hidden="true"></span>
+                <div class="tel__screen">
+                  <img class="tel__img" src="assets/img/proyectos/mvp-1-inicio.webp" alt="Pantalla de inicio de la app de MVP GYM" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/mvp-2-horarios.webp" alt="Horarios del gimnasio en la app" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/mvp-3-planes.webp" alt="Planes y precios en la app" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/mvp-4-tienda.webp" alt="Tienda de suplementos en la app" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/mvp-5-novedades.webp" alt="Novedades del gimnasio en la app" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/mvp-6-ingreso.webp" alt="Ingreso de socios en la app" width="585" height="1266" loading="lazy">
+                </div>
+              </div>
+              <figure class="compu" aria-hidden="true">
+                <span class="compu__bar"><i></i><i></i><i></i><span class="mono">mvpgym · en la compu</span></span>
+                <img src="assets/img/proyectos/mvp-compu.webp" alt="" width="1280" height="800" loading="lazy">
+              </figure>
+              <p class="caso__note mono">Capturas reales de la app</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="caso caso--alt" data-caso>
+          <div class="caso__pin">
+            <div class="caso__text">
+              <p class="tag mono">Caso 02 — Cantina ISP Nº20 · Demostración</p>
+              <h3 class="caso__h">La cantina del instituto, <em>sin hacer fila.</em></h3>
+              <p class="caso__p">Una app instalable para pedir con anticipación en la cantina del Instituto Superior N.º 20: elegís, pedís y pasás a retirar. Hoy está publicada como demostración.</p>
+              <div class="caso__bar">
+                <a class="btn btn--sm caso__go" data-cursor="Abrir" href="https://cantina-isp20-web.azurewebsites.net/" target="_blank" rel="noopener">Abrir la Cantina <span aria-hidden="true">↗</span></a>
+                <p class="caso__count mono" aria-hidden="true"><b data-caso-n>01</b> / 05</p>
+              </div>
+              <ol class="feat">
+                <li class="is-on"><h4><span class="mono">01</span>El menú completo, con buscador</h4><p>Más de cien productos con foto y precio, para encontrar rápido lo que querés.</p></li>
+                <li><h4><span class="mono">02</span>Categorías y filtros</h4><p>Sándwiches, bebidas, panadería… y filtros como sin TACC o vegetariano.</p></li>
+                <li><h4><span class="mono">03</span>Agregás con un toque</h4><p>Sumás, cambiás cantidades y ves el total sin salir del menú.</p></li>
+                <li><h4><span class="mono">04</span>Tu carrito, antes de pedir</h4><p>Revisás todo y elegís cómo pagar: efectivo o transferencia. La app no cobra en línea.</p></li>
+                <li><h4><span class="mono">05</span>Tu cuenta y tus pedidos</h4><p>Con tu cuenta seguís cada pedido paso a paso, y la cantina los gestiona desde su panel.</p></li>
+              </ol>
+            </div>
+            <div class="caso__stage">
+              <div class="tel">
+                <span class="tel__notch" aria-hidden="true"></span>
+                <div class="tel__screen">
+                  <img class="tel__img" src="assets/img/proyectos/cantina-1-menu.webp" alt="Menú de la app de la Cantina ISP Nº20" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/cantina-2-categoria.webp" alt="Categoría Sándwiches en la app" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/cantina-3-agregar.webp" alt="Productos agregados al pedido" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/cantina-4-carrito.webp" alt="Carrito de la app" width="585" height="1266" loading="lazy">
+                  <img class="tel__img" src="assets/img/proyectos/cantina-6-ingreso.webp" alt="Ingreso a la cuenta en la app" width="585" height="1266" loading="lazy">
+                </div>
+              </div>
+              <figure class="compu" aria-hidden="true">
+                <span class="compu__bar"><i></i><i></i><i></i><span class="mono">cantina · en la compu</span></span>
+                <img src="assets/img/proyectos/cantina-compu.webp" alt="" width="1280" height="800" loading="lazy">
+              </figure>
+              <p class="caso__note mono">Capturas reales de la app</p>
+            </div>
+          </div>
+        </article>
+
+        <section class="mas" aria-labelledby="mas-t">
+          <h3 id="mas-t" class="mas__h" data-split>También <em>hicimos.</em></h3>
+          <ul class="mas__grid">
+            <li data-rv><a class="web" href="proyect/salon-belleza/" data-cursor="Abrir demo">
+              <span class="web__bar"><i></i><i></i><i></i></span>
+              <span class="web__img"><img src="assets/img/web/salon.jpg" alt="Sistema web para gestión de salones de belleza" width="1400" height="678" loading="lazy"></span>
+              <span class="web__t"><b>Gestión de salones de belleza</b><span class="mono">Demo conceptual · abrir →</span></span>
+            </a></li>
+            <li data-rv><div class="web">
+              <span class="web__bar"><i></i><i></i><i></i></span>
+              <span class="web__img"><img src="assets/img/web/mascotas.jpg" alt="Sitio web de Mascotas SJ" width="1400" height="713" loading="lazy"></span>
+              <span class="web__t"><b>Mascotas SJ</b><span class="mono">Sitio web</span></span>
+            </div></li>
+            <li data-rv><div class="web">
+              <span class="web__bar"><i></i><i></i><i></i></span>
+              <span class="web__img"><img src="assets/img/web/concesionario.jpg" alt="Sitio web de un concesionario" width="1400" height="717" loading="lazy"></span>
+              <span class="web__t"><b>Concesionario</b><span class="mono">Sitio web</span></span>
+            </div></li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Rubros: ejemplos, no un límite -->
+      <section id="rubros" class="rubros" data-sec="rubros">
+        <div class="rubros__pin">
+          <header class="rubros__head">
+            <p class="tag mono">Rubros</p>
+            <h2>Tu rubro, <em>sea cual sea.</em></h2>
+            <p class="rubros__p">Trabajamos para todos los rubros. Estos son ejemplos, no un límite: si tu negocio existe, se puede hacer su web, su app o su sistema.</p>
           </header>
-          <div class="services__track">
-            <svg class="services__wire" aria-hidden="true" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C 200 140, 400 -20, 600 60 S 1000 140, 1200 60 S 1600 -20, 1800 60 S 2200 140, 2400 60"></path></svg>
-            <article class="hang hang--light" style="--r:-5deg;--top:30px;--d:0s"><p class="cap">01</p><div><h3>Diseño adaptable</h3><p>Tu web se verá correctamente en cualquier dispositivo: computadoras, tablets y celulares.</p></div></article>
-            <article class="hang hang--accent" style="--r:4deg;--top:70px;--d:-.9s"><p class="cap">02</p><div><h3>Diseño creativo</h3><p>Tu sitio es la cara digital de tu negocio: una UI/UX atractiva da la mejor impresión y trae más clientes.</p></div></article>
-            <article class="hang hang--white" style="--r:-3deg;--top:10px;--d:-1.8s"><p class="cap">03</p><div><h3>Desarrollo a medida</h3><p>Sitios y aplicaciones web personalizadas según lo que tu negocio necesita.</p></div></article>
-            <article class="hang hang--blue" style="--r:5deg;--top:60px;--d:-2.7s"><p class="cap">04</p><div><h3>Optimización</h3><p>Webs rápidas y eficientes, cuidando la arquitectura y el rendimiento.</p></div></article>
-            <article class="hang hang--light" style="--r:-4deg;--top:25px;--d:-3.6s"><p class="cap">05</p><div><h3>Mantenimiento</h3><p>Realizamos las modificaciones que quieras y mantenemos tu web funcionando sin errores.</p></div></article>
-            <article class="hang hang--accent" style="--r:3deg;--top:75px;--d:-4.5s"><p class="cap">06</p><div><h3>Consultoría digital</h3><p>Te asesoramos en la estrategia para tu presencia online.</p></div></article>
+          <div class="rubros__track" data-track>
+            <article class="sheet"><p class="sheet__tab mono">01</p><div class="sheet__img"><img src="assets/img/rubros/gastronomia.jpg" alt="Mesas de un restaurante" width="760" height="480" loading="lazy"></div><h3>Gastronomía</h3><ul><li>Menús digitales y menú QR</li><li>Delivery con carrito</li><li>Restaurantes, cafeterías y bares</li></ul></article>
+            <article class="sheet"><p class="sheet__tab mono">02</p><div class="sheet__img"><img src="assets/img/rubros/belleza.jpg" alt="Peluquería moderna" width="760" height="480" loading="lazy"></div><h3>Belleza y bienestar</h3><ul><li>Reservas online</li><li>Peluquerías y barberías</li><li>Estética y salones de uñas</li></ul></article>
+            <article class="sheet"><p class="sheet__tab mono">03</p><div class="sheet__img"><img src="assets/img/rubros/turismo.jpg" alt="Cabaña de montaña" width="760" height="480" loading="lazy"></div><h3>Alojamiento y turismo</h3><ul><li>Reservas y disponibilidad online</li><li>Hoteles y cabañas</li><li>Complejos turísticos</li></ul></article>
+            <article class="sheet"><p class="sheet__tab mono">04</p><div class="sheet__img"><img src="assets/img/rubros/salud.jpg" alt="Recepción de una clínica" width="760" height="480" loading="lazy"></div><h3>Salud y clínicas</h3><ul><li>Turnos online</li><li>Consultorios y clínicas privadas</li><li>Laboratorios</li></ul></article>
+            <article class="sheet"><p class="sheet__tab mono">05</p><div class="sheet__img"><img src="assets/img/rubros/comercios.jpg" alt="Tienda de ropa" width="760" height="480" loading="lazy"></div><h3>Comercios y empresas</h3><ul><li>Catálogos digitales</li><li>Tiendas online</li><li>Empresas y emprendimientos</li></ul></article>
+            <article class="sheet"><p class="sheet__tab mono">06</p><div class="sheet__img"><img src="assets/img/rubros/medios.jpg" alt="Diarios apilados" width="760" height="480" loading="lazy"></div><h3>Medios y comunicación</h3><ul><li>Portales de noticias</li><li>Revistas digitales</li><li>Blogs profesionales</li></ul></article>
+            <article class="sheet sheet--blank"><p class="sheet__tab mono">+</p><div class="sheet__empty"><span class="mono">Acá va el tuyo</span></div><h3>¿El tuyo no está?</h3><p>Lo hacemos igual. Gimnasio, taller, club, estudio contable o algo que todavía no tiene nombre: lo armamos 100% a medida.</p><a class="lnk mono" href="#contacto">Contanos de tu negocio <span aria-hidden="true">→</span></a></article>
           </div>
         </div>
       </section>
 
-      <!-- Proyectos: marquesinas -->
-      <section id="proyectos" class="projects">
-        <header class="sec-head">
-          <h2>Proyectos destacados</h2>
-          <a class="pill-btn cap" href="#contacto">Empezar el tuyo</a>
+      <!-- Nosotros: la foto se arma entre llaves, como en nuestro logo -->
+      <section id="nosotros" class="equipo" data-sec="nosotros">
+        <div class="equipo__text">
+          <p class="tag mono" data-rv>Nosotros</p>
+          <h2 data-split>Somos Loana <em>y Marcos.</em></h2>
+          <p class="equipo__p" data-rv>Dos personas, un solo equipo. Trabajamos desde San Justo, Santa Fe, 100% online y sin roles fijos: el diseño, la experiencia y el código los decidimos juntos, de la primera charla a la entrega.</p>
+          <dl class="equipo__dl mono" data-rv>
+            <div><dt>Quiénes</dt><dd>Loana Vera · Marcos Lescano</dd></div>
+            <div><dt>Qué</dt><dd>Diseño, experiencia y desarrollo</dd></div>
+            <div><dt>Dónde</dt><dd>San Justo, Santa Fe · online</dd></div>
+          </dl>
+        </div>
+        <figure class="duo" data-duo>
+          <span class="duo__br duo__br--l" aria-hidden="true">{</span>
+          <div class="duo__ph">
+            <span class="duo__s" style="--i:0"><img src="assets/img/web/equipo-lym.webp" alt="Loana Vera y Marcos Lescano, el equipo de LyM" width="1195" height="896" loading="lazy"></span>
+            <span class="duo__s" style="--i:1" aria-hidden="true"><img src="assets/img/web/equipo-lym.webp" alt="" width="1195" height="896" loading="lazy"></span>
+            <span class="duo__s" style="--i:2" aria-hidden="true"><img src="assets/img/web/equipo-lym.webp" alt="" width="1195" height="896" loading="lazy"></span>
+            <span class="duo__s" style="--i:3" aria-hidden="true"><img src="assets/img/web/equipo-lym.webp" alt="" width="1195" height="896" loading="lazy"></span>
+            <span class="duo__s" style="--i:4" aria-hidden="true"><img src="assets/img/web/equipo-lym.webp" alt="" width="1195" height="896" loading="lazy"></span>
+            <span class="duo__s" style="--i:5" aria-hidden="true"><img src="assets/img/web/equipo-lym.webp" alt="" width="1195" height="896" loading="lazy"></span>
+            <span class="duo__tint" aria-hidden="true"></span>
+            <span class="duo__y" aria-hidden="true">y</span>
+          </div>
+          <span class="duo__br duo__br--r" aria-hidden="true">}</span>
+          <figcaption class="mono"><span>{ Loana y Marcos }</span><span>Sin roles fijos: todo se decide de a dos</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Preguntas: la lista a un lado, una respuesta grande al otro -->
+      <section id="preguntas" class="faq" data-sec="preguntas">
+        <header class="faq__head">
+          <p class="tag mono" data-rv>Preguntas</p>
+          <h2 data-split>Lo que siempre <em>nos preguntan.</em></h2>
         </header>
-        <div class="marquee">
-          <div class="marquee__track">
-            <a class="ptile" href="proyect/salon-belleza/"><img src="assets/img/web/salon.jpg" alt="Sistema web para gestión de salones de belleza" width="1400" height="678" loading="lazy"><span>Gestión de salones de belleza <i>— Demo conceptual</i></span></a>
-            <div class="ptile"><img src="assets/img/web/mascotas.jpg" alt="Sitio web de Mascotas SJ" width="1400" height="713" loading="lazy"><span>Mascotas SJ <i>— Sitio web</i></span></div>
-            <div class="ptile"><img src="assets/img/web/concesionario.jpg" alt="Sitio web de un concesionario" width="1400" height="717" loading="lazy"><span>Concesionario <i>— Sitio web</i></span></div>
-            <a class="ptile" href="proyect/salon-belleza/" aria-hidden="true" tabindex="-1"><img src="assets/img/web/salon.jpg" alt="" loading="lazy"><span>Gestión de salones de belleza <i>— Demo conceptual</i></span></a>
-            <div class="ptile" aria-hidden="true"><img src="assets/img/web/mascotas.jpg" alt="" loading="lazy"><span>Mascotas SJ <i>— Sitio web</i></span></div>
-            <div class="ptile" aria-hidden="true"><img src="assets/img/web/concesionario.jpg" alt="" loading="lazy"><span>Concesionario <i>— Sitio web</i></span></div>
+        <div class="faq__body" data-faq>
+          <ol class="faq__list">
+            <li><button type="button" class="faq__q" aria-expanded="true">¿Qué hacen exactamente?</button><p class="faq__a">Páginas web, tiendas online, apps instalables, sistemas de turnos y reservas, menús digitales, portales de noticias, bots y proyectos 100% a medida.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Y si mi rubro no está en la lista?</button><p class="faq__a">Lo hacemos igual. Trabajamos para cualquier negocio: si tu idea no se parece a ningún ejemplo, la armamos desde cero.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Cómo es el proceso?</button><p class="faq__a">Charlamos tu idea, te mostramos un boceto, desarrollamos el proyecto completo y revisamos juntos los detalles finales.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Una web hace crecer mi negocio?</button><p class="faq__a">Sí. Responde consultas sola, mejora tu presencia, atrae clientes y te ahorra repetir lo mismo todos los días.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Trabajan con clientes de cualquier lugar?</button><p class="faq__a">Sí. Somos 100% online: trabajamos con todo el país y también con el exterior.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Qué les mando para empezar?</button><p class="faq__a">Contanos de tu negocio, qué querés que haga la web y qué estilos te gustan. Si tenés logo, fotos o textos, mejor; si no, lo resolvemos igual.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Cuánto tarda?</button><p class="faq__a">En general, unas 4 semanas. Depende del proyecto y de lo que tengamos en curso.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Cuánto tardan en responder?</button><p class="faq__a">Entre 30 y 60 minutos en horario de atención. Los cambios complejos llevan más, pero siempre sabés en qué punto está tu proyecto.</p></li>
+            <li><button type="button" class="faq__q" aria-expanded="false">¿Atienden llamadas o reuniones?</button><p class="faq__a">Solo coordinadas: presencial en San Justo, por Google Meet o por llamada en el horario que acordemos.</p></li>
+          </ol>
+          <div class="faq__panel" aria-live="polite">
+            <p class="faq__n mono"><b data-faq-n>01</b> / 09</p>
+            <p class="faq__big" data-faq-a></p>
           </div>
-        </div>
-        <div class="marquee marquee--rev" aria-hidden="true">
-          <div class="marquee__track">
-            <div class="ttile tc--accent"><span class="cap">Tu proyecto</span><b>Este espacio es para vos</b></div>
-            <div class="ttile tc--navy"><span class="cap">Gastronomía</span><b>Menús digitales</b></div>
-            <div class="ttile tc--white"><span class="cap">Belleza</span><b>Reservas online</b></div>
-            <div class="ttile tc--blue"><span class="cap">Salud</span><b>Turnos online</b></div>
-            <div class="ttile tc--light"><span class="cap">Comercios</span><b>Tiendas online</b></div>
-            <div class="ttile tc--navy"><span class="cap">Medios</span><b>Blogs y portales</b></div>
-            <div class="ttile tc--accent"><span class="cap">Tu proyecto</span><b>Este espacio es para vos</b></div>
-            <div class="ttile tc--navy"><span class="cap">Gastronomía</span><b>Menús digitales</b></div>
-            <div class="ttile tc--white"><span class="cap">Belleza</span><b>Reservas online</b></div>
-            <div class="ttile tc--blue"><span class="cap">Salud</span><b>Turnos online</b></div>
-            <div class="ttile tc--light"><span class="cap">Comercios</span><b>Tiendas online</b></div>
-            <div class="ttile tc--navy"><span class="cap">Medios</span><b>Blogs y portales</b></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Rubros: pilas de tarjetas -->
-      <section id="rubros" class="rubros">
-        <header class="sec-head sec-head--light">
-          <h2>Rubros</h2>
-          <p>Ideas de proyectos para cada negocio.</p>
-        </header>
-        <div class="piles">
-          <div class="pile" style="--b1:var(--accent);--b2:var(--blue)"><i class="c c1"></i><i class="c c2"></i><div class="c c3"><p class="cap">01</p><img class="pile__img" src="assets/img/rubros/gastronomia.jpg" alt="Mesas de un restaurante" width="760" height="480" loading="lazy"><p class="ty">Menús digitales · Restaurantes · Cafeterías y bares · Delivery con carrito · Menús QR</p></div><h3>Gastronomía <span class="cap">5 ideas</span></h3></div>
-          <div class="pile" style="--b1:var(--blue);--b2:var(--accent)"><i class="c c1"></i><i class="c c2"></i><div class="c c3"><p class="cap">02</p><img class="pile__img" src="assets/img/rubros/belleza.jpg" alt="Peluquería moderna" width="760" height="480" loading="lazy"><p class="ty">Peluquerías · Centros de estética · Barberías · Salones de uñas · Reservas online</p></div><h3>Belleza y bienestar <span class="cap">5 ideas</span></h3></div>
-          <div class="pile" style="--b1:var(--accent);--b2:#fff"><i class="c c1"></i><i class="c c2"></i><div class="c c3"><p class="cap">03</p><img class="pile__img" src="assets/img/rubros/turismo.jpg" alt="Cabaña de montaña" width="760" height="480" loading="lazy"><p class="ty">Hoteles · Complejos turísticos · Cabañas · Reservas y disponibilidad online</p></div><h3>Alojamiento y turismo <span class="cap">4 ideas</span></h3></div>
-          <div class="pile" style="--b1:#fff;--b2:var(--blue)"><i class="c c1"></i><i class="c c2"></i><div class="c c3"><p class="cap">04</p><img class="pile__img" src="assets/img/rubros/salud.jpg" alt="Recepción de una clínica" width="760" height="480" loading="lazy"><p class="ty">Consultorios · Clínicas privadas · Laboratorios · Turnos online · Especialidades</p></div><h3>Salud y clínicas <span class="cap">5 ideas</span></h3></div>
-          <div class="pile" style="--b1:var(--blue);--b2:var(--accent)"><i class="c c1"></i><i class="c c2"></i><div class="c c3"><p class="cap">05</p><img class="pile__img" src="assets/img/rubros/comercios.jpg" alt="Tienda de ropa" width="760" height="480" loading="lazy"><p class="ty">Empresas de servicios · Emprendimientos · Catálogos digitales · E-commerce</p></div><h3>Comercios y empresas <span class="cap">4 ideas</span></h3></div>
-          <div class="pile" style="--b1:var(--accent);--b2:var(--blue)"><i class="c c1"></i><i class="c c2"></i><div class="c c3"><p class="cap">06</p><img class="pile__img" src="assets/img/rubros/medios.jpg" alt="Diarios apilados" width="760" height="480" loading="lazy"><p class="ty">Portales de noticias · Revistas digitales · Blogs profesionales</p></div><h3>Medios y comunicación <span class="cap">3 ideas</span></h3></div>
-        </div>
-        <p class="rubros__more">¿No está tu rubro? <a href="#contacto">También desarrollamos proyectos 100% a medida →</a></p>
-      </section>
-
-      <!-- Nosotros + proceso -->
-      <section id="nosotros" class="team">
-        <div class="team__intro">
-          <div class="team__text">
-            <p class="cap">Quiénes somos</p>
-            <h2>Somos Loana y Marcos.</h2>
-            <p>Un equipo de desarrollo de San Justo, Santa Fe, enfocado en crear soluciones digitales que combinan diseño, tecnología y rendimiento. Trabajamos de forma remota, sin roles fijos: compartimos cada decisión técnica y creativa, desde el inicio hasta la entrega final.</p>
-          </div>
-          <div class="polaroids">
-            <figure class="pol pol--duo"><img src="assets/img/web/loana-marcos.webp" alt="Loana Vera y Marcos Lescano, el equipo de LyM" width="1195" height="896" loading="lazy"><figcaption><b>Loana y Marcos</b><span class="ty">Diseño, UX y desarrollo, siempre en equipo</span></figcaption></figure>
-          </div>
-        </div>
-        <h3 class="steps__title">Cómo trabajamos</h3>
-        <ol class="steps">
-          <li class="flower flower--white" style="--r:-6deg"><svg aria-hidden="true" viewBox="0 0 200 200"><path d="M178.0 100.0 A21 21 0 0 0 167.5 139.0 A21 21 0 0 0 139.0 167.5 A21 21 0 0 0 100.0 178.0 A21 21 0 0 0 61.0 167.5 A21 21 0 0 0 32.5 139.0 A21 21 0 0 0 22.0 100.0 A21 21 0 0 0 32.5 61.0 A21 21 0 0 0 61.0 32.5 A21 21 0 0 0 100.0 22.0 A21 21 0 0 0 139.0 32.5 A21 21 0 0 0 167.5 61.0 A21 21 0 0 0 178.0 100.0 Z"></path></svg><div><span class="cap">Paso 01</span><b>Conversamos sobre tu idea</b></div></li>
-          <li class="flower flower--accent" style="--r:4deg"><svg aria-hidden="true" viewBox="0 0 200 200"><path d="M178.0 100.0 A21 21 0 0 0 167.5 139.0 A21 21 0 0 0 139.0 167.5 A21 21 0 0 0 100.0 178.0 A21 21 0 0 0 61.0 167.5 A21 21 0 0 0 32.5 139.0 A21 21 0 0 0 22.0 100.0 A21 21 0 0 0 32.5 61.0 A21 21 0 0 0 61.0 32.5 A21 21 0 0 0 100.0 22.0 A21 21 0 0 0 139.0 32.5 A21 21 0 0 0 167.5 61.0 A21 21 0 0 0 178.0 100.0 Z"></path></svg><div><span class="cap">Paso 02</span><b>Boceto inicial para que veas cómo quedaría</b></div></li>
-          <li class="flower flower--blue" style="--r:-3deg"><svg aria-hidden="true" viewBox="0 0 200 200"><path d="M178.0 100.0 A21 21 0 0 0 167.5 139.0 A21 21 0 0 0 139.0 167.5 A21 21 0 0 0 100.0 178.0 A21 21 0 0 0 61.0 167.5 A21 21 0 0 0 32.5 139.0 A21 21 0 0 0 22.0 100.0 A21 21 0 0 0 32.5 61.0 A21 21 0 0 0 61.0 32.5 A21 21 0 0 0 100.0 22.0 A21 21 0 0 0 139.0 32.5 A21 21 0 0 0 167.5 61.0 A21 21 0 0 0 178.0 100.0 Z"></path></svg><div><span class="cap">Paso 03</span><b>Desarrollamos el proyecto completo</b></div></li>
-          <li class="flower flower--navy" style="--r:6deg"><svg aria-hidden="true" viewBox="0 0 200 200"><path d="M178.0 100.0 A21 21 0 0 0 167.5 139.0 A21 21 0 0 0 139.0 167.5 A21 21 0 0 0 100.0 178.0 A21 21 0 0 0 61.0 167.5 A21 21 0 0 0 32.5 139.0 A21 21 0 0 0 22.0 100.0 A21 21 0 0 0 32.5 61.0 A21 21 0 0 0 61.0 32.5 A21 21 0 0 0 100.0 22.0 A21 21 0 0 0 139.0 32.5 A21 21 0 0 0 167.5 61.0 A21 21 0 0 0 178.0 100.0 Z"></path></svg><div><span class="cap">Paso 04</span><b>Revisamos juntos los detalles finales</b></div></li>
-        </ol>
-      </section>
-
-      <!-- Preguntas frecuentes -->
-      <section id="preguntas" class="faq">
-        <h2>Preguntas frecuentes</h2>
-        <div class="faq__list">
-          <details><summary><span>¿Qué servicios ofrecen?</span><i aria-hidden="true">+</i></summary><p class="ty">Nos especializamos en sitios web modernos y soluciones digitales a medida: landing pages, tiendas online, portfolios profesionales, menús digitales para restaurantes, webs para peluquerías, hoteles, clínicas, cafeterías, medios de noticias y proyectos totalmente personalizados.</p></details>
-          <details><summary><span>¿Pueden crear algo que no aparece en la lista de rubros?</span><i aria-hidden="true">+</i></summary><p class="ty">Sí. Si tu idea no está dentro de los rubros mencionados, también desarrollamos soluciones 100% a medida según lo que necesites.</p></details>
-          <details><summary><span>¿Cómo es el proceso de trabajo?</span><i aria-hidden="true">+</i></summary><p class="ty">Conversamos sobre tu idea, nos das o creamos un boceto inicial para que veas cómo quedaría, desarrollamos el proyecto completo y revisamos juntos los detalles finales.</p></details>
-          <details><summary><span>¿La web puede ayudar a que mi negocio crezca?</span><i aria-hidden="true">+</i></summary><p class="ty">Sí. Un sitio bien hecho automatiza consultas, mejora tu presencia, atrae clientes y te permite ofrecer información clara sin responder lo mismo todos los días.</p></details>
-          <details><summary><span>¿Atienden clientes de cualquier parte?</span><i aria-hidden="true">+</i></summary><p class="ty">Sí. Trabajamos desde Argentina y ofrecemos servicio 100% online en todo el país y también para clientes del exterior.</p></details>
-          <details><summary><span>¿Qué información necesito enviar para empezar?</span><i aria-hidden="true">+</i></summary><p class="ty">Una descripción de tu negocio, qué funciones querés en la web, colores o estilos que te gusten, y fotos, textos o logo si los tenés (si no, lo resolvemos igual).</p></details>
-          <details><summary><span>¿En cuánto tiempo estará lista mi web?</span><i aria-hidden="true">+</i></summary><p class="ty">Depende del tipo de proyecto y de los desarrollos que tengamos en curso. En general, los sitios se entregan en un plazo aproximado de 4 semanas.</p></details>
-          <details><summary><span>¿Cuál es su tiempo de respuesta?</span><i aria-hidden="true">+</i></summary><p class="ty">Para dudas o consultas solemos responder dentro de los primeros 30 minutos a 1 hora. Los desarrollos o modificaciones más complejas pueden llevar un poco más, pero siempre vas a saber en qué punto está tu proyecto.</p></details>
-          <details><summary><span>¿Atienden llamadas o reuniones?</span><i aria-hidden="true">+</i></summary><p class="ty">No atendemos llamadas sin coordinación previa. Podemos reunirnos de forma presencial si estás en San Justo, Santa Fe, o coordinar una reunión por Google Meet o una llamada en el horario acordado.</p></details>
+          <p class="faq__swipe mono" aria-hidden="true"><b data-faq-m>01</b> / 09 · deslizá <span>→</span></p>
         </div>
       </section>
 
       <!-- Contacto -->
-      <section id="contacto" class="contact">
-        <p class="ty contact__kicker">¿Tenés una idea?</p>
-        <a class="big-pill" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web">HABLEMOS</a>
-        <p class="contact__lead">Contanos qué tenés en mente y lo convertimos en tu web.</p>
-        <p class="cap contact__status"><span class="status-dot" data-status-dot></span><span data-status>Horario de atención</span></p>
-        <p class="ty contact__hours">Lun a Vie 08:00–21:00 · Sáb 08:00–11:30 y 16:00–21:00 · Dom cerrado</p>
+      <section id="contacto" class="ctc" data-sec="contacto">
+        <div class="ctc__sheet">
+          <span class="ctc__c ctc__c--a" aria-hidden="true"></span><span class="ctc__c ctc__c--b" aria-hidden="true"></span><span class="ctc__c ctc__c--c" aria-hidden="true"></span><span class="ctc__c ctc__c--d" aria-hidden="true"></span>
+          <div class="ctc__head">
+            <p class="tag mono" data-rv>Contacto</p>
+            <h2 class="ctc__h" data-split>Empecemos <em>tu proyecto.</em></h2>
+          </div>
+          <div class="ctc__in">
+            <p class="ctc__p" data-rv>Contanos qué necesitás: una página, una app, un sistema o algo que todavía no tiene nombre. En la primera charla ya te decimos cómo lo haríamos.</p>
+            <div class="ctc__cta" data-rv>
+              <a class="btn btn--mark btn--xl" data-mag data-cursor="WhatsApp" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web" target="_blank" rel="noopener">
+                <svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+                Escribinos por WhatsApp
+              </a>
+              <a class="btn" data-cursor="Gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lymdesarrolloweb@gmail.com&amp;su=Consulta%20por%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escribinos por Gmail">
+                <svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"></path></svg>
+                Gmail
+              </a>
+              <a class="btn" data-cursor="Instagram" href="https://www.instagram.com/lym_desarrollo_web" target="_blank" rel="noopener" aria-label="Seguinos en Instagram">
+                <svg class="gl gl--line" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.6"></circle><circle class="gl__dot" cx="17.6" cy="6.4" r="1.3"></circle></svg>
+                Instagram
+              </a>
+            </div>
+            <p class="ctc__hs mono" data-rv>Lun a Vie 08–21 · Sáb 08–11:30 y 16–21 · Dom cerrado</p>
+          </div>
+          <!-- Hoja para dibujar: sólo se dibuja acá adentro y con una herramienta elegida; el resto de la página se desliza normal -->
+          <div class="pad" data-pad data-rv>
+            <div class="pad__bar">
+              <p class="pad__t mono">Dibujá tu idea</p>
+              <div class="pad__tools" role="group" aria-label="Herramientas para dibujar">
+                <button type="button" class="pad__tool" data-tool="pen" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.8 3.8a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3L8.6 18.8z"></path><path d="M14.6 6l3.4 3.4M4 20l4.6-1.2"></path></svg>
+                  Lápiz
+                </button>
+                <button type="button" class="pad__tool" data-tool="eraser" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.2 19.5l-5-5a1.5 1.5 0 0 1 0-2.1l8.6-8.6a1.5 1.5 0 0 1 2.1 0l5.3 5.3a1.5 1.5 0 0 1 0 2.1l-8.3 8.3z"></path><path d="M8.4 8.8l6.8 6.8M9.2 19.5H20"></path></svg>
+                  Goma
+                </button>
+                <button type="button" class="pad__clear" data-pad-clear disabled>Borrar todo</button>
+              </div>
+            </div>
+            <div class="pad__area">
+              <canvas class="pad__cv" data-pad-cv role="img" aria-label="Hoja para dibujar tu idea"></canvas>
+              <p class="pad__hint" data-pad-hint>Elegí el lápiz y dibujá acá cómo te imaginás tu web. <span>No hace falta que quede lindo.</span></p>
+            </div>
+            <p class="pad__note mono" data-pad-note aria-live="polite">El dibujo queda en tu pantalla: no se envía.</p>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          <img class="footer__logo" src="assets/img/logo/logo-360.png" alt="LyM Desarrollo Web" width="360" height="360" loading="lazy">
-          <p class="footer__claim">Webs que trabajan<br>por tu negocio.</p>
-          <a class="pill-btn pill-btn--accent cap" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web">Hablemos</a>
-          <p class="footer__place">San Justo, Santa Fe<br>Argentina</p>
-        </div>
-        <div class="footer__cols">
-          <div><p class="cap">Menú</p><ul><li><a href="#proyectos">Proyectos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#rubros">Rubros</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
-          <div><p class="cap">Redes</p><ul><li><a href="https://www.instagram.com/lym_desarrollo_web" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://wa.me/5493498449229" target="_blank" rel="noopener">WhatsApp ↗</a></li><li><a href="mailto:lymdesarrolloweb@gmail.com">Email ↗</a></li></ul></div>
-          <div><p class="cap">Legal</p><ul><li><button class="link-btn" type="button" data-dialog-open="terms-dialog">Términos y Condiciones</button></li><li><button class="link-btn" type="button" data-dialog-open="privacy-dialog">Política de Privacidad</button></li><li><button class="link-btn" type="button" data-cookie-preferences>Preferencias de cookies</button></li></ul></div>
-        </div>
+    <footer class="pie">
+      <div class="pie__top">
+        <canvas class="pie__canvas" data-pie-3d aria-hidden="true"></canvas>
+        <p class="pie__hint mono" aria-hidden="true">Movelo con el mouse</p>
       </div>
-      <p class="footer__copy">© 2026 LyM Desarrollo Web. Todos los derechos reservados.</p>
-      <p class="footer__mark" aria-hidden="true">L<i class="amp">&amp;</i>M<span>.</span></p>
+      <div class="pie__grid">
+        <div class="pie__brand">
+          <p class="pie__claim">Webs que no cierran <em>nunca.</em></p>
+          <p class="pie__logo"><img src="assets/img/logo/logo-360.png" alt="" width="360" height="360" loading="lazy"><span>LyM Desarrollo Web</span></p>
+        </div>
+        <ul class="pie__col pie__col--red">
+          <li><a href="https://www.instagram.com/lym_desarrollo_web" target="_blank" rel="noopener"><svg class="gl gl--line" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.6"></circle><circle class="gl__dot" cx="17.6" cy="6.4" r="1.3"></circle></svg>Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web" target="_blank" rel="noopener"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>WhatsApp <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lymdesarrolloweb@gmail.com&amp;su=Consulta%20por%20un%20proyecto" target="_blank" rel="noopener"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"></path></svg>Gmail <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <ul class="pie__col">
+          <li><button class="link-btn" type="button" data-dialog-open="terms-dialog">Términos y Condiciones</button></li>
+          <li><button class="link-btn" type="button" data-dialog-open="privacy-dialog">Política de Privacidad</button></li>
+          <li><button class="link-btn" type="button" data-cookie-preferences>Preferencias de cookies</button></li>
+        </ul>
+      </div>
+      <p class="pie__copy mono">© 2026 LyM Desarrollo Web · San Justo, Santa Fe, Argentina</p>
     </footer>
+
+    <div class="cur" aria-hidden="true" data-cur><i></i><span class="mono" data-cur-l></span></div>
 
     <!-- Aviso de cookies: consent.js lo muestra si no hay elección guardada -->
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden>
@@ -276,6 +578,11 @@
         <button class="pill-btn pill-btn--accent cap" type="button" data-consent-choice="granted">Aceptar</button>
       </div>
     </div>
+
+    <!-- WhatsApp siempre a mano -->
+    <a class="fab" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" data-cursor="WhatsApp">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+    </a>
 
     <dialog id="terms-dialog" class="legal-dialog" aria-labelledby="terms-title">
       <div class="legal-dialog__head">
