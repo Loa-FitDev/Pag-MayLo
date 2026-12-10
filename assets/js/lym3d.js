@@ -19,7 +19,8 @@
     if (!ctx) return null;
 
     var w = 0, h = 0, dpr = 1, raf = 0, visible = true;
-    var st = { draw: RM ? 1 : 0, drawTo: RM ? 1 : 0, fill: RM && pie ? 1 : 0, p: 0, tx: 0, ty: 0, px: 0, py: 0, t0: 0, limit: 0, kick: 0 };
+    // En el pie el LyM aparece ya terminado (sólido), sin pasar por el alambre
+    var st = { draw: RM || pie ? 1 : 0, drawTo: RM || pie ? 1 : 0, fill: pie ? 1 : 0, p: 0, tx: 0, ty: 0, px: 0, py: 0, t0: 0, limit: 0, kick: 0 };
     var col = { ink: "#13285A", mark: "#FF5A12", paper: "#ECE6DC", side: "#2E4E9A", markSide: "#C9410A" };
     if (opts.dark) { col.ink = "#ECE6DC"; col.paper = "#0C1838"; col.side = "#B9C0D6"; }
     var cosA = 1, sinA = 0, cosB = 1, sinB = 0, ox = 0, oy = 0, S = 100;
@@ -65,7 +66,7 @@
       // El mouse manda: sigue rápido y con mucho recorrido
       st.px += (st.tx - st.px) * 0.11; st.py += (st.ty - st.py) * 0.11;
       st.kick *= 0.92;
-      var fillTo = pie ? (st.draw > 0.92 ? 1 : 0) : Math.min(1, Math.max(0, (st.p - 0.08) / 0.62));
+      var fillTo = pie ? 1 : Math.min(1, Math.max(0, (st.p - 0.08) / 0.62));
       st.fill += (fillTo - st.fill) * (RM ? 1 : pie ? 0.05 : 0.12);
       var desk = w >= 900;
       var sway = RM ? 0 : Math.sin(t * 0.55) * (desk ? 0.07 : 0.16);
@@ -123,7 +124,7 @@
         path(fc.pts);
         if (st.fill > 0.004) {
           ctx.globalAlpha = st.fill;
-          ctx.fillStyle = fc.acc ? (fc.kind === 2 ? col.mark : col.markSide) : (fc.kind === 2 ? (opts.dark ? "#ECE6DC" : "#13285A") : (opts.dark ? "#8E9AB8" : col.side));
+          ctx.fillStyle = fc.acc ? (fc.kind === 2 ? col.mark : col.markSide) : (fc.kind === 2 ? (opts.dark ? "#FBF9F5" : "#13285A") : (opts.dark ? "#B4BCD2" : col.side));
           ctx.fill();
         }
         ctx.globalAlpha = edge[fc.kind] * a;
