@@ -357,7 +357,7 @@
   /* ---------- Cómo trabajamos ---------- */
   function swap(items, i) { items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); }); }
   function proceso() {
-    var steps = $$(".proc__steps li"), week = $("[data-week]"), ruler = $("[data-ruler]"), cur = -1;
+    var steps = $$(".proc__steps li"), week = $("[data-week]"), ruler = $("[data-ruler]"), marks = $$(".ruler__s"), cur = -1;
     var wires = $$(".wire [pathLength]");
     gsap.set(wires, { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set(ruler, { scaleX: 0 });
@@ -367,7 +367,10 @@
         trigger: ".proc", start: "top top", end: "+=" + (DESK ? 300 : 270) + "%", pin: ".proc__pin", scrub: SCRUB,
         onUpdate: function (self) {
           var i = Math.min(3, Math.floor(tl.time() + 0.06));
-          if (i !== cur) { cur = i; swap(steps, i); week.textContent = i + 1; }
+          if (i !== cur) {
+            cur = i; swap(steps, i); week.textContent = i + 1;
+            marks.forEach(function (m, k) { m.classList.toggle("is-on", k === i); m.classList.toggle("is-done", k < i); });
+          }
           gsap.set(ruler, { scaleX: self.progress });
         }
       }
@@ -474,33 +477,6 @@
     });
   }
 
-  /* ---------- Nosotros: la foto se arma entre llaves ---------- */
-  function duo() {
-    var fig = $("[data-duo]");
-    if (!fig) return;
-    var strips = $$(".duo__s", fig);
-    var tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: fig, start: "top 92%", end: "top 22%", scrub: RM ? true : 0.7 } });
-    strips.forEach(function (s, i) {
-      tl.fromTo(s, { yPercent: RM ? 0 : (i % 2 ? 46 : -46) * (1 + (i % 3) * 0.25), opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, i * 0.06);
-    });
-    tl.fromTo(".duo__br--l", { xPercent: RM ? 0 : -90, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.8 }, 0.1)
-      .fromTo(".duo__br--r", { xPercent: RM ? 0 : 90, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.8 }, 0.1)
-      .fromTo(".duo__tint", { opacity: 1 }, { opacity: 0, duration: 0.5 }, 0.55)
-      .fromTo(".duo__y", { opacity: 0, scale: RM ? 1 : 0.4, rotation: RM ? 0 : -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 0.8);
-    // Con el mouse, las tiras se desfasan como una persiana
-    if (FINE && !RM) {
-      var ph = $(".duo__ph", fig);
-      ph.addEventListener("mousemove", function (e) {
-        var r = ph.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width;
-        strips.forEach(function (s, i) {
-          var d = (i + 0.5) / strips.length - mx;
-          gsap.to(s, { y: Math.max(-1, Math.min(1, d * 3)) * -16 * (1 - Math.min(1, Math.abs(d) * 1.6)), duration: 0.5, ease: "power3.out", overwrite: "auto" });
-        });
-      });
-      ph.addEventListener("mouseleave", function () { gsap.to(strips, { y: 0, duration: 0.8, ease: "elastic.out(1, 0.5)", overwrite: "auto" }); });
-    }
-  }
-
   /* ---------- Bloques que se revelan al entrar ---------- */
   function reveals() {
     $$("[data-rv]").forEach(function (el) {
@@ -597,7 +573,7 @@
   }
   function scenes() {
     if (FX) {
-      safe("hero", hero); build(); safe("duo", duo); safe("reveals", reveals);
+      safe("hero", hero); build(); safe("reveals", reveals);
       ST.refresh();
       watch();
     }
