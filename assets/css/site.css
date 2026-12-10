@@ -399,7 +399,7 @@ html.fx .rubros__track { width: max-content; overflow: visible; will-change: tra
 .duo__ph::after { content: ''; position: absolute; inset: 0; border: 1.5px solid var(--ink); pointer-events: none; }
 .duo__y { position: absolute; left: 50%; bottom: -.36em; translate: -50% 0; font-family: var(--serif); font-style: italic; font-size: clamp(70px, 9vw, 150px); line-height: 1; color: var(--mark); pointer-events: none; text-shadow: 0 0 0 transparent; }
 /* Iniciales sobre la foto: L del lado de Loana, M del lado de Marcos, al pie para no tapar las caras */
-.duo__ini { position: absolute; bottom: -.3em; font-family: var(--serif); font-size: clamp(70px, 9vw, 150px); line-height: 1; color: var(--ink); -webkit-text-stroke: .07em var(--paper); paint-order: stroke fill; pointer-events: none; }
+.duo__ini { position: absolute; bottom: -.3em; font-family: var(--serif); font-size: clamp(70px, 9vw, 150px); line-height: 1; color: var(--ink); pointer-events: none; }
 .duo__ini--l { left: .16em; }
 .duo__ini--m { right: .16em; }
 .duo figcaption { grid-column: 1 / -1; margin-top: clamp(26px, 4vh, 44px); display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
