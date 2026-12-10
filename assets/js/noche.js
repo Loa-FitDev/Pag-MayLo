@@ -7,7 +7,8 @@
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var INK = "#13285A", PAPER = "#ECE6DC", PAPER2 = "#F7F3EC", MARK = "#FF5A12", FILM = "#0C1838", WA = "#1FA855";
   var MONO = "'Geist Mono', ui-monospace, monospace", SANS = "'Geist', system-ui, sans-serif";
-  var SEARCH = "tu local";
+  // Textos en el idioma elegido (sin el módulo de idiomas, queda el español)
+  function tr(k, es) { var I = window.I18N; return I ? I.t("cv." + k, es) : es; }
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(v) { v = clamp(v); return v * v * (3 - 2 * v); }
@@ -174,7 +175,7 @@
       // Cartel del negocio
       var SG = { o: [0, 0, 0.03], u: [1, 0, 0], v: [0, 1, 0] };
       rect(SG, -0.8, 1.33, 0.8, 1.55, PAPER2, INK, 1.25);
-      text(SG, "TU LOCAL", 0, 1.44, 0.125, INK, "center", 600);
+      text(SG, tr("shop", "TU LOCAL"), 0, 1.44, 0.125, INK, "center", 600);
       // El cartelito de "cerrado" cae y queda colgando
       if (B > 0.01) {
         var th = (1 - back(B)) * -1.15 + (RM ? 0 : Math.sin(t * 1.7) * 0.035 * ease(B));
@@ -182,7 +183,7 @@
         alpha(ease(B * 1.6));
         seg(TG, 0, 0, -0.3, -0.16, INK, 1.25); seg(TG, 0, 0, 0.3, -0.16, INK, 1.25);
         rect(TG, -0.44, -0.44, 0.44, -0.16, PAPER2, INK, 1.75);
-        text(TG, "CERRADO", 0, -0.3, 0.135, INK, "center", 700);
+        text(TG, tr("closed", "CERRADO"), 0, -0.3, 0.135, INK, "center", 700);
         disc(TG, 0, 0, 0.03, INK);
       }
 
@@ -219,11 +220,11 @@
           text(WB, "tunegocio.com.ar", 1.05, hh - 0.085 * g, 0.075, INK, "center", 600);
           rect(WB, 0.14, 0.89 * g, 1.1, 1.04 * g, PAPER2, INK, 1.25);
           disc(WB, 0.23, 0.965 * g, 0.032, WA);
-          text(WB, "ABIERTO 24 HS", 0.31, 0.965 * g, 0.075, INK, "left", 600);
+          text(WB, tr("open24", "ABIERTO 24 HS"), 0.31, 0.965 * g, 0.075, INK, "left", 600);
           rect(WB, 0.14, 0.69 * g, 1.06, 0.8 * g, INK);
           alpha(ca * 0.35); rect(WB, 0.14, 0.56 * g, 0.9, 0.64 * g, INK); alpha(ca);
           rect(WB, 0.14, 0.2 * g, 0.84, 0.42 * g, MARK, INK, 1.25);
-          text(WB, "Reservar", 0.49, 0.31 * g, 0.095, INK, "center", 600, SANS);
+          text(WB, tr("book", "Reservar"), 0.49, 0.31 * g, 0.095, INK, "center", 600, SANS);
           rect(WB, 1.2, 0.2 * g, 1.66, 0.8 * g, PAPER, INK, 1.25);
           alpha(ca * 0.5); seg(WB, 1.2, 0.2 * g, 1.66, 0.8 * g, INK, 1); seg(WB, 1.66, 0.2 * g, 1.2, 0.8 * g, INK, 1);
           // Luz: la web está encendida
@@ -253,7 +254,7 @@
       // Buscador con lo que escribe
       rect(PH, 0.07, 0.95, 0.55, 1.08, "#FFFFFF", INK, 1.25);
       disc(PH, 0.115, 1.02, 0.021, null, INK, 1.25); seg(PH, 0.13, 1.004, 0.146, 0.988, INK, 1.25);
-      var shown = SEARCH.slice(0, Math.round(SEARCH.length * clamp(A)));
+      var SEARCH = tr("search", "tu local"), shown = SEARCH.slice(0, Math.round(SEARCH.length * clamp(A)));
       var tw = shown ? text(PH, shown, 0.165, 1.014, desk ? 0.047 : 0.05, INK, "left", 500, SANS) : 0;
       if (RM || Math.sin(t * 6) > -0.2) rect(PH, 0.168 + tw, 0.985, 0.176 + tw, 1.045, MARK);
       // Resultados
@@ -262,18 +263,18 @@
       rect(PH, 0.07, 0.75, 0.55, 0.9, mix([255, 255, 255], [226, 218, 205], ease(B)), INK, 1);
       // Primero: lo que vendés no aparece. Con el local cerrado, la búsqueda no encuentra nada.
       var nb = clamp((B - 0.4) / 0.3);
-      if (nb < 1) { alpha(ra * (1 - nb)); text(PH, "Lo que vendés", 0.095, 0.855, 0.043, INK, "left", 600, SANS); text(PH, "no está en internet", 0.095, 0.796, 0.04, "#47557A", "left", 500, SANS); }
-      if (nb > 0) { alpha(ra * nb); text(PH, "No se encontró", 0.095, 0.826, 0.046, INK, "left", 600, SANS); seg(PH, 0.49, 0.8, 0.525, 0.85, INK, 1.5); seg(PH, 0.525, 0.8, 0.49, 0.85, INK, 1.5); }
+      if (nb < 1) { alpha(ra * (1 - nb)); text(PH, tr("sell1", "Lo que vendés"), 0.095, 0.855, 0.043, INK, "left", 600, SANS); text(PH, tr("sell2", "no está en internet"), 0.095, 0.796, 0.04, "#47557A", "left", 500, SANS); }
+      if (nb > 0) { alpha(ra * nb); text(PH, tr("notfound", "No se encontró"), 0.095, 0.826, 0.046, INK, "left", 600, SANS); seg(PH, 0.49, 0.8, 0.525, 0.85, INK, 1.5); seg(PH, 0.525, 0.8, 0.49, 0.85, INK, 1.5); }
       alpha(ra);
       if (C > 0.3) {
         alpha(ra * clamp((C - 0.3) / 0.3));
         rect(PH, 0.07, 0.56, 0.55, 0.71, MARK, INK, 1.25);
-        text(PH, "Tu web", 0.095, 0.662, 0.046, INK, "left", 600, SANS);
-        text(PH, "Abierta ahora", 0.095, 0.605, 0.04, INK, "left", 500, SANS);
+        text(PH, tr("yourweb", "Tu web"), 0.095, 0.662, 0.046, INK, "left", 600, SANS);
+        text(PH, tr("opennow", "Abierta ahora"), 0.095, 0.605, 0.04, INK, "left", 500, SANS);
         if (C > 0.75) {
           alpha(ra * clamp((C - 0.75) / 0.2));
           rect(PH, 0.07, 0.38, 0.55, 0.5, INK, INK, 1);
-          text(PH, "Turno confirmado", 0.105, 0.44, 0.04, PAPER2, "left", 600, SANS);
+          text(PH, tr("booked", "Turno confirmado"), 0.105, 0.44, 0.04, PAPER2, "left", 600, SANS);
           seg(PH, 0.475, 0.44, 0.493, 0.42, MARK, 2); seg(PH, 0.493, 0.42, 0.527, 0.465, MARK, 2);
         }
       } else {
@@ -300,13 +301,13 @@
       if (RM || Math.sin(t * 6) > -0.2) { ctx.fillStyle = MARK; ctx.fillRect(tx + ctx.measureText(shown).width + 2, my - fs * 0.6, 2, fs * 1.2); }
       var ry = ly + rowH * 1.5, rx = lx + fs * 0.9, ex = lx + lw2 - fs * 1.2;
       ctx.fillStyle = INK;
-      if (nb < 1) { alpha(ra * (1 - nb)); ctx.fillText("Lo que vendés no está en internet", rx, ry); }
+      if (nb < 1) { alpha(ra * (1 - nb)); ctx.fillText(tr("sellFull", "Lo que vendés no está en internet"), rx, ry); }
       if (nb > 0 && nc < 1) {
-        alpha(ra * nb * (1 - nc)); ctx.font = "600 " + fs + "px " + SANS; ctx.fillText("No se encontró", rx, ry);
+        alpha(ra * nb * (1 - nc)); ctx.font = "600 " + fs + "px " + SANS; ctx.fillText(tr("notfound", "No se encontró"), rx, ry);
         ctx.beginPath(); ctx.moveTo(ex - fs * 0.35, ry - fs * 0.35); ctx.lineTo(ex + fs * 0.35, ry + fs * 0.35); ctx.moveTo(ex + fs * 0.35, ry - fs * 0.35); ctx.lineTo(ex - fs * 0.35, ry + fs * 0.35); ctx.stroke();
       }
       if (nc > 0) {
-        alpha(nc); ctx.font = "600 " + fs + "px " + SANS; ctx.fillText("Tu web: abierta ahora", rx, ry);
+        alpha(nc); ctx.font = "600 " + fs + "px " + SANS; ctx.fillText(tr("webOpen", "Tu web: abierta ahora"), rx, ry);
         ctx.beginPath(); ctx.moveTo(ex - fs * 0.45, ry); ctx.lineTo(ex - fs * 0.1, ry + fs * 0.35); ctx.lineTo(ex + fs * 0.5, ry - fs * 0.4); ctx.lineWidth = 2; ctx.stroke();
       }
 
@@ -325,6 +326,7 @@
     window.addEventListener("resize", function () { resize(); wake(); });
     window.addEventListener("pointermove", point, { passive: true });
     document.addEventListener("visibilitychange", wake);
+    window.addEventListener("lym:lang", wake);   // cambió el idioma: se vuelve a dibujar
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { resize(); wake(); } }, { threshold: 0.05 }).observe(cv);
     } else { visible = true; wake(); }
