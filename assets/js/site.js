@@ -9,6 +9,9 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function mq(q) { return window.matchMedia(q).matches; }
+  // Textos que arma el código, en el idioma elegido (sin el módulo de idiomas, queda el español)
+  var I18N = window.I18N || null;
+  function T(k, es) { return I18N ? I18N.t(k, es) : es; }
 
   var RM = mq("(prefers-reduced-motion: reduce)");   // versión suave: los pasos avanzan igual, sin empujones
   var FINE = mq("(hover: hover) and (pointer: fine)");
@@ -71,16 +74,18 @@
     menuOpen = false;
     menuEl.hidden = true;
     menuBtn.setAttribute("aria-expanded", "false");
-    $("[data-menu-label]").textContent = "Menú";
+    $("[data-menu-label]").textContent = T("nav.12", "Menú");
     $("#contenido").inert = false;
     html.classList.remove("menu-open");
     html.style.overflow = "";
     if (lenis) lenis.start();
+    if (langLater) relay();   // el idioma cambió con el menú abierto: las escenas se rearman ahora
     if (!silent) menuBtn.focus();
   }
   function initNav() {
     var nav = $("[data-nav]"), links = $$("[data-nav-link]"), secs = $$("[data-sec]"), prog = $("[data-prog]");
     var last = "", tick = false, lastY = window.pageYOffset;
+    var heroEl = $(".hero"), theme = $('meta[name="theme-color"]'), dark = true;
     function update() {
       tick = false;
       var y = window.pageYOffset, mid = window.innerHeight * 0.45, cur = secs[0];
@@ -90,6 +95,9 @@
         last = id;
         links.forEach(function (a) { if (a.getAttribute("data-nav-link") === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       }
+      // El color de la barra del navegador acompaña: oscuro sobre el inicio, claro en el resto
+      var d = !!heroEl && heroEl.getBoundingClientRect().bottom > 60;
+      if (theme && d !== dark) { dark = d; theme.setAttribute("content", d ? "#0C1838" : "#ECE6DC"); }
       var max = html.scrollHeight - window.innerHeight;
       if (prog) prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
       // En celular la barra se corre al bajar y vuelve apenas subís: más pantalla para el contenido
@@ -111,7 +119,7 @@
       menuEl.hidden = false;
       nav.classList.remove("is-away");
       menuBtn.setAttribute("aria-expanded", "true");
-      $("[data-menu-label]").textContent = "Cerrar";
+      $("[data-menu-label]").textContent = T("js.close", "Cerrar");
       $("#contenido").inert = true;
       html.classList.add("menu-open");
       html.style.overflow = "hidden";
@@ -206,10 +214,15 @@
       tools.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool ? "true" : "false"); });
       pad.classList.toggle("is-pen", tool === "pen");
       pad.classList.toggle("is-eraser", tool === "eraser");
-      if (!note) return;
-      note.textContent = tool === "pen" ? (FINE ? "Lápiz listo: mantené apretado y dibujá adentro de la hoja." : "Lápiz listo. Para seguir bajando, deslizá fuera de la hoja o soltá el lápiz.")
-        : tool === "eraser" ? "Goma lista: pasala por encima de un trazo para borrarlo." : NOTE;
+      tell();
     }
+    function tell() {
+      if (!note) return;
+      note.textContent = tool === "pen" ? (FINE ? T("js.penFine", "Lápiz listo: mantené apretado y dibujá adentro de la hoja.") : T("js.penTouch", "Lápiz listo. Para seguir bajando, deslizá fuera de la hoja o soltá el lápiz."))
+        : tool === "eraser" ? T("js.eraser", "Goma lista: pasala por encima de un trazo para borrarlo.") : NOTE;
+    }
+    // Al cambiar el idioma la nota ya quedó traducida: se guarda y se repone el aviso de la herramienta en uso
+    padLang = function () { if (note) { NOTE = note.textContent; tell(); } };
     tools.forEach(function (b) { b.addEventListener("click", function () { setTool(b.getAttribute("data-tool")); }); });
     if (clear) clear.addEventListener("click", function () { strokes = []; cur = null; draw(); sync(); });
     cv.addEventListener("pointerdown", function (e) {
@@ -257,6 +270,8 @@
       if (FINE) q.addEventListener("mouseenter", function () { show(i); });
     });
     show(0, true);
+    // Al cambiar el idioma la respuesta grande se vuelve a copiar de la pregunta activa
+    faqLang = function () { var i = cur < 0 ? 0 : cur; cur = -1; if (big && FX) { gsap.killTweensOf(big); gsap.set(big, { opacity: 1, y: 0 }); } show(i, true); };
     // En celular son tarjetas que se deslizan: el contador sigue a la que está en el centro
     if (list && m) {
       var t = false;
@@ -290,18 +305,18 @@
   }
 
   /* ---------- Inicio ---------- */
-  var heroTl = null;
+  var heroTl = null, heroParts = [];
+  function heroSettle() { heroParts.forEach(function (s) { s.revert(); }); heroParts = []; }
   function hero() {
     var lines = $$(".hero__l:first-child, .hero__l em");
-    var parts = [];
     // Terminada la entrada el título vuelve a ser texto común: así se acomoda solo si cambia el ancho
-    heroTl = gsap.timeline({ paused: true, onComplete: function () { parts.forEach(function (s) { s.revert(); }); } });
+    heroTl = gsap.timeline({ paused: true, onComplete: heroSettle });
     var done = false;
     if (Split && !RM) {
       try {
         lines.forEach(function (l, i) {
           var s = new Split(l, { type: "lines,chars", mask: "lines", linesClass: "ln", charsClass: "ch" });
-          parts.push(s);
+          heroParts.push(s);
           heroTl.from(s.chars, { yPercent: 115, duration: 0.9, ease: "power4.out", stagger: 0.028 }, 0.05 + i * 0.22);
         });
         done = true;
@@ -325,8 +340,10 @@
   }
 
   /* ---------- Manifiesto: tres frases, de a una ---------- */
+  var maniOpen = false;
+  function maniLabel() { var stx = $("[data-mani-st]"); if (stx) stx.textContent = maniOpen ? T("js.webOpen", "Web abierta") : T("mani.2", "Local cerrado"); }
   function mani() {
-    var ls = $$(".mani__l"), dot = $(".mani__dot"), stx = $("[data-mani-st]"), cur = -1;
+    var ls = $$(".mani__l"), dot = $(".mani__dot"), cur = -1;
     gsap.set(ls, { opacity: 0, y: RM ? 0 : 34 });
     gsap.set(".mk--mani path", { strokeDashoffset: 1 });
     var tl = gsap.timeline({
@@ -340,7 +357,7 @@
             cur = i;
             ls.forEach(function (l, k) { l.classList.toggle("is-past", k < i); });
             if (dot) dot.classList.toggle("is-on", i === 2);
-            if (stx) stx.textContent = i === 2 ? "Web abierta" : "Local cerrado";
+            maniOpen = i === 2; maniLabel();
           }
         }
       }
@@ -478,19 +495,24 @@
   }
 
   /* ---------- Bloques que se revelan al entrar ---------- */
+  var splits = [];
+  // Titular partido en líneas que suben al entrar; terminado el movimiento vuelve a ser texto común
+  function splitIn(el) {
+    var rec = { el: el, s: null, tw: null, done: false };
+    try {
+      rec.s = new Split(el, { type: "lines", mask: "lines", linesClass: "ln" });
+      rec.tw = gsap.from(rec.s.lines, { yPercent: 108, duration: 0.95, ease: "power4.out", stagger: 0.1, onComplete: function () { rec.done = true; rec.s.revert(); }, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      splits.push(rec);
+      return true;
+    } catch (e) { return false; }
+  }
   function reveals() {
     $$("[data-rv]").forEach(function (el) {
       gsap.from(el, { opacity: 0, y: RM ? 0 : 26, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
     });
     $$("[data-split]").forEach(function (el) {
       var ok = false;
-      if (Split && !RM) {
-        try {
-          var s = new Split(el, { type: "lines", mask: "lines", linesClass: "ln" });
-          gsap.from(s.lines, { yPercent: 108, duration: 0.95, ease: "power4.out", stagger: 0.1, onComplete: function () { s.revert(); }, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-          ok = true;
-        } catch (e) { ok = false; }
-      }
+      if (Split && !RM) ok = splitIn(el);
       if (!ok) gsap.from(el, { opacity: 0, duration: 0.8, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
     // Cifras reales, contadas al entrar; el ícono de cada una se dibuja
@@ -530,9 +552,9 @@
     if (!PIN) {
       // Sin escenas fijas: el dibujo del manifiesto queda completo y su estado, en "web abierta"
       if (noche) noche.set(3);
-      var dot = $(".mani__dot"), stx = $("[data-mani-st]");
+      var dot = $(".mani__dot");
       if (dot) dot.classList.add("is-on");
-      if (stx) stx.textContent = "Web abierta";
+      maniOpen = true; maniLabel();
     }
   }
   // En qué bloque estás y cuánto avanzaste, para volver al mismo lugar después de rearmar
@@ -553,6 +575,46 @@
     build();
     ST.refresh();
     back(m);
+  }
+  /* ---------- Cambio de idioma: sin recargar y sin perder el lugar ---------- */
+  var padLang = null, faqLang = null, heroFit = null, langM = null, langLater = false, again = [];
+  // Antes de cambiar los textos: los titulares partidos por las animaciones vuelven a ser texto común
+  function langBefore() {
+    langM = mark();
+    if (heroTl) heroTl.progress(1);
+    heroSettle();
+    again = [];
+    splits.forEach(function (r) {
+      if (r.done) return;
+      if (r.tw) { if (r.tw.scrollTrigger) r.tw.scrollTrigger.kill(); r.tw.kill(); }
+      if (r.s) r.s.revert();
+      again.push(r.el);
+    });
+    splits = [];
+  }
+  // Las escenas se rearman con los textos nuevos (cambian los altos) y se vuelve al mismo lugar
+  function relay() {
+    langLater = false;
+    rebuild(langM);
+    // Las escenas con arrastre suave llegan de un salto a su lugar y vuelven a marcar el paso que corresponde
+    if (FX && !broken) ST.getAll().forEach(function (t) {
+      if (!t.pin || !t.vars || !t.vars.onUpdate) return;
+      var tw = t.getTween && t.getTween();
+      if (tw) tw.progress(1);
+      t.vars.onUpdate(t);
+    });
+    maniLabel();
+    if (heroFit) heroFit();
+  }
+  function langAfter() {
+    var lab = $("[data-menu-label]");
+    if (lab && menuOpen) lab.textContent = T("js.close", "Cerrar");
+    maniLabel();
+    if (padLang) padLang();
+    if (faqLang) faqLang();
+    again.forEach(function (el) { splitIn(el); });
+    again = [];
+    if (menuOpen) langLater = true; else relay();
   }
   function watch() {
     var w = window.innerWidth, low = mq(LOW), t = 0, m = null;
@@ -582,7 +644,7 @@
   function boot() {
     var L3 = window.Lym3D;
     var cv = $("#lym3d");
-    hero3d = L3 && cv ? L3.create(cv, {}) : null;
+    hero3d = L3 && cv ? L3.create(cv, { dark: true }) : null;
     if (!hero3d) html.classList.add("no-lym3d");
     var ncv = $("[data-noche]");
     noche = window.Noche && ncv ? window.Noche.create(ncv) : null;
@@ -596,9 +658,10 @@
     if (!capaFig) html.classList.add("no-capafig");
     var pcv = $("[data-pie-3d]");
     if (L3 && pcv) L3.create(pcv, { mode: "pie", dark: true, autostart: true });
-    var fit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
+    var fit = heroFit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
     fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     initScroll(); initNav(); initDialogs(); initPointer(); initPad(); initFaq();
+    if (I18N) { I18N.before(langBefore); I18N.on(langAfter); }
     // El botón flotante se corre cuando llegan los enlaces del pie (ahí ya está el de WhatsApp)
     var pg = $(".pie__grid");
     if (pg && "IntersectionObserver" in window) new IntersectionObserver(function (es) { html.classList.toggle("fab-off", es[0].isIntersecting); }, { rootMargin: "0px 0px -90px 0px" }).observe(pg);

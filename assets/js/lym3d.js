@@ -10,6 +10,8 @@
   var LETTERS = [{ p: L, x: 0, accent: false }, { p: Y, x: 0.76, accent: true }, { p: M, x: 1.62, accent: false }];
   var W = 2.6, CX = W / 2, CY = 0.36, D = 0.38, F = 5.2;
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Textos en el idioma elegido (sin el módulo de idiomas, queda el español)
+  function tr(k, es) { var I = window.I18N; return I ? I.t("cv." + k, es) : es; }
 
   function create(cv, opts) {
     opts = opts || {};
@@ -119,6 +121,9 @@
       }
       faces.sort(function (p, q) { return p.z - q.z; });
       var edge = [0.34, 0.62, 1];
+      // Sobre fondo oscuro el contorno pasa de claro (alambre) a oscuro (pieza llena) sin salto
+      var ek = Math.max(0, Math.min(1, (st.fill - 0.42) / 0.2));
+      var edgeCol = "rgb(" + Math.round(236 - 224 * ek) + "," + Math.round(230 - 206 * ek) + "," + Math.round(220 - 164 * ek) + ")";
       for (var f = 0; f < faces.length; f++) {
         var fc = faces[f];
         path(fc.pts);
@@ -128,7 +133,7 @@
           ctx.fill();
         }
         ctx.globalAlpha = edge[fc.kind] * a;
-        ctx.strokeStyle = opts.dark && st.fill > 0.5 ? "#0C1838" : col.ink;
+        ctx.strokeStyle = opts.dark ? edgeCol : col.ink;
         ctx.lineWidth = fc.kind === 2 ? 1.5 : 1;
         if (st.draw < 1) { var pm = perim(fc.pts); ctx.setLineDash([pm * st.draw, pm]); } else ctx.setLineDash([]);
         ctx.stroke();
@@ -143,10 +148,10 @@
         var b0 = proj(0, -0.62, z), b1 = proj(W, -0.62, z);
         seg(b0, b1); seg(proj(0, -0.54, z), proj(0, -0.7, z)); seg(proj(W, -0.54, z), proj(W, -0.7, z));
         ctx.globalAlpha = ca * 0.35; seg(proj(0, -0.05, z), proj(0, -0.54, z)); seg(proj(W, -0.05, z), proj(W, -0.54, z)); ctx.globalAlpha = ca;
-        label("ANCHO · A MEDIDA", (b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2, Math.atan2(b1[1] - b0[1], b1[0] - b0[0]));
+        label(tr("width", "ANCHO · A MEDIDA"), (b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2, Math.atan2(b1[1] - b0[1], b1[0] - b0[0]));
         var r0 = proj(W + 0.26, 0, z), r1 = proj(W + 0.26, 1, z);
         seg(r0, r1); seg(proj(W + 0.18, 0, z), proj(W + 0.34, 0, z)); seg(proj(W + 0.18, 1, z), proj(W + 0.34, 1, z));
-        label("24 HS", (r0[0] + r1[0]) / 2, (r0[1] + r1[1]) / 2, Math.atan2(r1[1] - r0[1], r1[0] - r0[0]));
+        label(tr("24", "24 HS"), (r0[0] + r1[0]) / 2, (r0[1] + r1[1]) / 2, Math.atan2(r1[1] - r0[1], r1[0] - r0[0]));
       }
       ctx.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
@@ -169,6 +174,7 @@
     window.addEventListener("resize", function () { resize(); wake(); });
     window.addEventListener("pointermove", point, { passive: true });
     document.addEventListener("visibilitychange", wake);
+    window.addEventListener("lym:lang", wake);   // cambió el idioma: se vuelve a dibujar
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
         visible = es[0].isIntersecting;
