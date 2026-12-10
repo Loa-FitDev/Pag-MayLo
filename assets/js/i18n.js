@@ -14,9 +14,9 @@
 
   /* ---------- English ---------- */
   D.en = {
-    "meta.title": `LyM Web Development | Websites that convert`,
-    "meta.desc": `Professional web development for businesses that want results. We design modern, fast, optimised websites that work for you 24/7.`,
-    "meta.ogdesc": `We build professional websites that sell, inform and automate your business. Modern, responsive design optimised for real results.`,
+    "meta.title": `LyM Web Development | Custom websites, apps and systems`,
+    "meta.desc": `Custom web development from Santa Fe, Argentina, for clients anywhere: websites, online stores, installable apps, systems and bots. We reply within 30–60 min.`,
+    "meta.ogdesc": `Custom websites, online stores, apps, systems and bots for your business. We work 100% online from Santa Fe, Argentina. Tell us your idea.`,
     "lang.label": `Language`,
     "js.close": `Close`,
     "js.webOpen": `Website open`,
@@ -388,9 +388,9 @@
 
   /* ---------- Português (Brasil) ---------- */
   D.pt = {
-    "meta.title": `LyM Desenvolvimento Web | Sites que convertem`,
-    "meta.desc": `Desenvolvimento web profissional para negócios que buscam resultados. Criamos sites modernos, rápidos e otimizados que trabalham por você 24 horas por dia.`,
-    "meta.ogdesc": `Criamos sites profissionais que vendem, informam e automatizam o seu negócio. Design moderno, responsivo e otimizado para resultados reais.`,
+    "meta.title": `LyM Desenvolvimento Web | Sites, apps e sistemas sob medida`,
+    "meta.desc": `Desenvolvimento web sob medida, de Santa Fe, Argentina, para clientes em qualquer lugar: sites, lojas online, apps instaláveis, sistemas e bots. Respondemos em 30–60 min.`,
+    "meta.ogdesc": `Sites, lojas online, apps, sistemas e bots sob medida para o seu negócio. Trabalhamos 100% online, de Santa Fe, Argentina. Conte a sua ideia.`,
     "lang.label": `Idioma`,
     "js.close": `Fechar`,
     "js.webOpen": `Site aberto`,
