@@ -10,6 +10,9 @@
   var MONO = "'Geist Mono', ui-monospace, monospace", SERIF = "'Instrument Serif', 'Times New Roman', serif";
   var NAVY = [19, 40, 90], DAY = [214, 223, 240], P2 = [247, 243, 236];
 
+  // Textos en el idioma elegido (sin el módulo de idiomas, queda el español)
+  function tr(k, es) { var I = window.I18N; return I ? I.t("cv." + k, es) : es; }
+
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(v) { v = clamp(v); return v * v * (3 - 2 * v); }
   function back(v) { v = clamp(v); var c = 1.7; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); }
@@ -111,6 +114,8 @@
 
     resize();
     window.addEventListener("resize", function () { if (resize()) { if (RM) paint(-1); else wake(); } });
+    // Cambió el idioma: se vuelve a dibujar con los textos nuevos
+    window.addEventListener("lym:lang", function () { if (RM) { resize(); paint(-1); } else wake(); });
     if (!RM) {
       var card = cv.closest ? (cv.closest("li") || cv) : cv;
       card.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
@@ -183,7 +188,7 @@
       }
       // Cartel: siempre encendido
       g.box(-0.82, 1.22, 0.22, 0.82, 1.66, 0.4, MARK, "#C9440B", "#FF8A52", INK, 1.5);
-      g.text(0.4, "ABIERTO", 0, 1.43, 0.25, INK, "center", 700);
+      g.text(0.4, tr("open", "ABIERTO"), 0, 1.43, 0.25, INK, "center", 700);
       if (n > 0.02) {
         var pulse = 0.75 + 0.25 * Math.sin((t < 0 ? 0 : t) * 4);
         [[-0.98, 1.8, -1.2, 1.95], [-0.5, 1.8, -0.58, 2.02], [0, 1.82, 0, 2.06], [0.5, 1.8, 0.58, 2.02], [0.98, 1.8, 1.2, 1.95]].forEach(function (r) { g.alpha(n * pulse); g.line([r[0], r[1], 0.4], [r[2], r[3], 0.4], MARK, 2); });
@@ -250,14 +255,14 @@
         if (i === 1) { g.fr(z, x0 + 0.04, 1.2 + y, x1 - 0.35, 1.34 + y, INK); g.fr(z, x0 + 0.12, 0.9 + y, x1 - 0.14, 0.96 + y, SOFT); g.fr(z, x0 + 0.12, 0.76 + y, x1 - 0.14, 0.82 + y, SOFT); g.fr(z, x0 + 0.12, 0.62 + y, x1 - 0.4, 0.68 + y, SOFT); }
         if (i === 2) { g.fr(z, x0 + 0.12, 0.55 + y, x1 - 0.1, 1.38 + y, PAPER, INK, 1.2); g.line([x0 + 0.12, 0.55 + y, z], [x1 - 0.1, 1.38 + y, z], INK, 1); g.line([x0 + 0.12, 1.38 + y, z], [x1 - 0.1, 0.55 + y, z], INK, 1); }
         if (i === 3) { for (var r = 0; r < 3; r++) { g.fr(z, x0 + 0.1, 1.14 - r * 0.3 + y, x1 - 0.12, 1.36 - r * 0.3 + y, r === 0 ? PAPER : null, INK, 1.1); g.fr(z, x0 + 0.18, 1.22 - r * 0.3 + y, x1 - 0.4, 1.28 - r * 0.3 + y, SOFT); } }
-        g.text(z, "S" + (i + 1), (x0 + x1) / 2, 0.22 + y, 0.2, fresh ? MARK : INK, "center", 700);
+        g.text(z, tr("wk", "S") + (i + 1), (x0 + x1) / 2, 0.22 + y, 0.2, fresh ? MARK : INK, "center", 700);
       }
       // Lista: se enciende el aviso
       if (done > 0) {
         var b = back((c - 4.5) / 0.5);
         g.alpha(clamp((c - 4.5) / 0.2) * out);
         g.box(0.72, 2.12 + (1 - b) * 0.4, 0.1, 2.0, 2.52 + (1 - b) * 0.4, 0.3, MARK, "#C9440B", "#FF8A52", INK, 1.5);
-        g.text(0.3, "PUBLICADA", 1.36, 2.32 + (1 - b) * 0.4, 0.19, INK, "center", 700);
+        g.text(0.3, tr("live", "PUBLICADA"), 1.36, 2.32 + (1 - b) * 0.4, 0.19, INK, "center", 700);
         g.line([1.36, 1.9, 0.2], [1.36, 2.12 + (1 - b) * 0.4, 0.2], INK, 1.3);
       }
       g.alpha(1);
@@ -336,18 +341,18 @@
         g.alpha(a * 3);
         g.box(x0, y0, z, x1, y1, f, s[5], s[6], s[7], INK, 1.5);
         if (i === 0) {
-          g.text(f, s[4], x0 + 0.14, y1 - 0.24, 0.2, INK, "left", 700);
+          g.text(f, tr(s[4], s[4]), x0 + 0.14, y1 - 0.24, 0.2, INK, "left", 700);
           for (r = 0; r < 3; r++) for (k = 0; k < 3; k++) {
             var cx0 = x0 + 0.14 + k * 0.48, cy0 = y0 + 0.16 + r * 0.52, pick = r === 1 && k === 1;
             g.fr(f, cx0, cy0, cx0 + 0.4, cy0 + 0.42, pick ? INK : PAPER2, INK, 1.1);
             if (pick) { g.line([cx0 + 0.1, cy0 + 0.2, f], [cx0 + 0.18, cy0 + 0.12, f], PAPER2, 2); g.line([cx0 + 0.18, cy0 + 0.12, f], [cx0 + 0.31, cy0 + 0.31, f], PAPER2, 2); }
           }
         } else if (i === 1) {
-          g.text(f, s[4], x0 + 0.14, y1 - 0.22, 0.2, PAPER2, "left", 700);
+          g.text(f, tr(s[4], s[4]), x0 + 0.14, y1 - 0.22, 0.2, PAPER2, "left", 700);
           g.fr(f, x0 + 0.14, y0 + 0.36, x0 + 0.95, y0 + 0.44, PAPER2); g.fr(f, x0 + 0.14, y0 + 0.18, x0 + 0.7, y0 + 0.26, SOFT);
           g.fr(f, x1 - 0.62, y0 + 0.14, x1 - 0.12, y0 + 0.46, MARK, PAPER2, 1.1); g.text(f, "$", x1 - 0.37, y0 + 0.3, 0.22, INK, "center", 700);
         } else {
-          g.text(f, s[4], x0 + 0.14, y1 - 0.2, 0.18, INK, "left", 700);
+          g.text(f, tr(s[4], s[4]), x0 + 0.14, y1 - 0.2, 0.18, INK, "left", 700);
           g.fr(f, x0 + 0.14, y0 + 0.44, x1 - 0.14, y0 + 0.66, "#FFFFFF", INK, 1.1);
           g.fr(f, x0 + 0.14, y0 + 0.12, x0 + 0.84, y0 + 0.34, MARK, INK, 1.1);
         }
@@ -384,7 +389,7 @@
         g.fr(-0.35, -1.5, 0.5 + dy, -0.6, 0.6 + dy, PAPER, INK, 1.4); g.fr(-0.35, -1.2, 0.6 + dy, -0.9, 1.15 + dy, PAPER, INK, 1.4);
         g.box(-2.5, 1.15 + dy, -0.45, 0.4, 3.3 + dy, -0.33, INK, "#0C1838", "#2E4E9A", INK, 1.5);
         site(-0.33, -2.38, 1.27 + dy, 0.28, 3.18 + dy, 2);
-        g.text(-0.33, "COMPU", -1.05, 0.26, 0.19, INK, "center", 700);
+        g.text(-0.33, tr("compu", "COMPU"), -1.05, 0.26, 0.19, INK, "center", 700);
       }
       // Tablet
       a = back((c - 0.85) / 0.6); on = clamp((c - 0.85) / 0.25); dy = (1 - a) * -0.5;
@@ -392,14 +397,14 @@
         g.alpha(on);
         g.box(0.62, 0.5 + dy, 0.25, 1.72, 2.15 + dy, 0.35, INK, "#0C1838", "#2E4E9A", INK, 1.5);
         site(0.35, 0.72, 0.6 + dy, 1.62, 2.05 + dy, 1);
-        g.text(0.35, "TABLET", 1.17, 0.26, 0.19, INK, "center", 700);
+        g.text(0.35, tr("tablet", "TABLET"), 1.17, 0.26, 0.19, INK, "center", 700);
       }
       // Celular: se empieza por acá
       a = back((c - 0.2) / 0.6); on = clamp((c - 0.2) / 0.25); dy = (1 - a) * -0.5;
       g.alpha(on);
       g.box(1.95, 0.5 + dy, 0.75, 2.62, 1.82 + dy, 0.84, INK, "#0C1838", "#2E4E9A", INK, 1.5);
       site(0.84, 2.02, 0.58 + dy, 2.55, 1.74 + dy, 0);
-      g.text(0.84, "CELU", 2.28, 0.26, 0.19, MARK, "center", 700);
+      g.text(0.84, tr("celu", "CELU"), 2.28, 0.26, 0.19, MARK, "center", 700);
       g.alpha(1);
     },
 
@@ -422,12 +427,12 @@
       g.clip(0, x0, y0, xw, y1, function () {
         g.fr(0, x0, y0, x1, y1, PAPER2);
         g.fr(0, x0, y1 - 0.32, x1, y1, INK); g.ring(0, x0 + 0.22, y1 - 0.16, 0.07, MARK, null);
-        g.text(0, "Tu marca", x0 + 0.25, 2.38, 0.46, INK, "left", 400, SERIF);
+        g.text(0, tr("brand", "Tu marca"), x0 + 0.25, 2.38, 0.46, INK, "left", 400, SERIF);
         g.fr(0, x0 + 0.25, 2.0, x0 + 1.3, 2.07, "#47557A"); g.fr(0, x0 + 0.25, 1.82, x0 + 1.5, 1.89, "#47557A");
         g.fr(0, x0 + 2.05, 1.05, x1 - 0.25, 2.6, "rgb(214,223,240)", INK, 1.4);
         g.ring(0, x1 - 0.62, 2.22, 0.17, MARK, INK, 1.2);
         g.poly([[x0 + 2.05, 1.05, 0], [x0 + 2.55, 1.85, 0], [x0 + 2.85, 1.45, 0], [x0 + 3.15, 2.0, 0], [x1 - 0.25, 1.3, 0], [x1 - 0.25, 1.05, 0]], INK, INK, 1.2);
-        g.fr(0, x0 + 0.25, 1.1, x0 + 1.25, 1.45, MARK, INK, 1.4); g.text(0, "Reservar", x0 + 0.75, 1.275, 0.16, INK, "center", 700);
+        g.fr(0, x0 + 0.25, 1.1, x0 + 1.25, 1.45, MARK, INK, 1.4); g.text(0, tr("book2", "Reservar"), x0 + 0.75, 1.275, 0.16, INK, "center", 700);
         for (var k = 0; k < 3; k++) { g.fr(0, x0 + 0.25 + k * 1.12, 0.32, x0 + 1.2 + k * 1.12, 0.82, "#FFFFFF", INK, 1.2); g.fr(0, x0 + 0.33 + k * 1.12, 0.4, x0 + 0.6 + k * 1.12, 0.74, k === 1 ? MARK : PAPER, INK, 1); g.fr(0, x0 + 0.68 + k * 1.12, 0.6, x0 + 1.1 + k * 1.12, 0.66, INK); }
       });
       // El rodillo que va pintando
@@ -454,24 +459,24 @@
       for (var m = 0; m <= 6; m++) { var am = -Math.PI / 2 + m / 6 * Math.PI; g.line([cx + Math.sin(am) * R * 0.74, cyy + Math.cos(am) * R * 0.74, 0], [cx + Math.sin(am) * R * 0.86, cyy + Math.cos(am) * R * 0.86, 0], INK, 1.3); }
       g.line([cx, cyy, 0.01], [cx + Math.sin(an) * R * 0.72, cyy + Math.cos(an) * R * 0.72, 0.01], INK, 3);
       g.ring(0.01, cx, cyy, 0.09, MARK, INK, 1.3);
-      g.text(0, "RÁPIDA", cx, 0.8, 0.22, INK, "center", 700);
+      g.text(0, tr("fast", "RÁPIDA"), cx, 0.8, 0.22, INK, "center", 700);
       // Rayo
       var b = back((c - 1.3) / 0.45), on = clamp((c - 1.3) / 0.2);
       if (on > 0) { g.alpha(on); var by = 2.62, s = 0.9 + 0.1 * b; g.poly([[cx + 0.1 * s, by + 0.36 * s, 0.02], [cx - 0.24 * s, by - 0.04 * s, 0.02], [cx - 0.02 * s, by - 0.04 * s, 0.02], [cx - 0.12 * s, by - 0.38 * s, 0.02], [cx + 0.26 * s, by + 0.06 * s, 0.02], [cx + 0.03 * s, by + 0.06 * s, 0.02]], MARK, INK, 1.4); }
       g.alpha(1);
       // Dos cargas, una al lado de la otra
       var slow = t < 0 ? 0.34 : 0.06 + 0.3 * clamp(c / 7), fast = ease((c - 0.6) / 0.75), x0 = 0.2, x1 = 2.55;
-      g.text(0, "OTRA WEB", x0, 2.78, 0.19, "#47557A", "left", 600);
+      g.text(0, tr("other", "OTRA WEB"), x0, 2.78, 0.19, "#47557A", "left", 600);
       g.fr(0, x0, 2.22, x1, 2.55, "#FFFFFF", INK, 1.4); g.fr(0, x0, 2.22, x0 + (x1 - x0) * slow, 2.55, SOFT, INK, 1.2);
       for (var d = 0; d < 3; d++) { g.alpha(t < 0 ? 0.6 : 0.3 + 0.7 * Math.max(0, Math.sin(c * 4 - d * 0.9))); g.ring(0, x1 - 0.5 + d * 0.16, 2.78, 0.045, "#47557A", null); }
       g.alpha(1);
-      g.text(0, "TU WEB", x0, 1.56, 0.19, INK, "left", 700);
+      g.text(0, tr("yours", "TU WEB"), x0, 1.56, 0.19, INK, "left", 700);
       g.fr(0, x0, 1.0, x1, 1.33, "#FFFFFF", INK, 1.4); g.fr(0, x0, 1.0, x0 + (x1 - x0) * fast, 1.33, MARK, INK, 1.2);
       var ok = clamp((c - 1.35) / 0.25);
       if (ok > 0) {
-        g.alpha(ok); g.text(0, "LISTA", x1 - 0.32, 1.56, 0.19, INK, "right", 700);
+        g.alpha(ok); g.text(0, tr("ready", "LISTA"), x1 - 0.32, 1.56, 0.19, INK, "right", 700);
         g.line([x1 - 0.24, 1.57, 0], [x1 - 0.15, 1.48, 0], MARK, 2.6); g.line([x1 - 0.15, 1.48, 0], [x1, 1.68, 0], MARK, 2.6);
-        g.text(0, "menos de 1 segundo", x0, 0.66, 0.16, "#47557A", "left", 500);
+        g.text(0, tr("under1", "menos de 1 segundo"), x0, 0.66, 0.16, "#47557A", "left", 500);
       }
       g.alpha(1);
     },
@@ -484,7 +489,7 @@
       var x0 = -2.4, x1 = 0.95;
       page(g, x0, 0.12, x1, 3.25);
       // Precio que se actualiza
-      g.text(0, "CORTE", x0 + 0.25, 2.5, 0.2, INK, "left", 700);
+      g.text(0, tr("cut", "CORTE"), x0 + 0.25, 2.5, 0.2, INK, "left", 700);
       var strike = ease((c - 0.4) / 0.5), typed = "$9.500".slice(0, Math.round(6 * clamp((c - 1.0) / 0.8)));
       g.alpha(1 - 0.55 * strike); g.text(0, "$8.000", x1 - 1.85, 2.5, 0.2, "#47557A", "left", 600);
       g.alpha(1);
@@ -495,8 +500,8 @@
       // Horario y fotos, revisados
       [["HORARIO", "9 a 20", 1.75, 1.9], ["FOTOS", "nuevas", 1.05, 2.3]].forEach(function (r) {
         g.alpha(1);
-        g.text(0, r[0], x0 + 0.25, r[2], 0.2, INK, "left", 700);
-        g.text(0, r[1], x1 - 1.55, r[2], 0.19, "#47557A", "left", 500);
+        g.text(0, tr(r[0], r[0]), x0 + 0.25, r[2], 0.2, INK, "left", 700);
+        g.text(0, tr(r[1], r[1]), x1 - 1.55, r[2], 0.19, "#47557A", "left", 500);
         var on = clamp((c - r[3]) / 0.25);
         if (on > 0) { g.alpha(on); g.ring(0, x1 - 0.32, r[2], 0.17, INK, null); g.line([x1 - 0.41, r[2], 0.01], [x1 - 0.34, r[2] - 0.08, 0.01], PAPER2, 2.2); g.line([x1 - 0.34, r[2] - 0.08, 0.01], [x1 - 0.22, r[2] + 0.08, 0.01], PAPER2, 2.2); }
         g.alpha(1);
@@ -510,7 +515,7 @@
       [rot + 2.5, rot + Math.PI + 2.5].forEach(function (e) { var hx = sx + Math.sin(e) * 0.92, hy = 1.95 + Math.cos(e) * 0.92; g.poly([[hx + Math.sin(e + 1.2) * 0.02, hy + Math.cos(e + 1.2) * 0.02, z], [hx + Math.sin(e - 2.2) * 0.2, hy + Math.cos(e - 2.2) * 0.2, z], [hx + Math.sin(e - 1.0) * 0.2, hy + Math.cos(e - 1.0) * 0.2, z]], INK, INK, 1.2); });
       g.poly([[sx - 0.52, 2.42, z], [sx, 2.62, z], [sx + 0.52, 2.42, z], [sx + 0.5, 1.8, z], [sx, 1.25, z], [sx - 0.5, 1.8, z]], PAPER2, INK, 1.7);
       if (on > 0) { g.alpha(on); var s = 0.7 + 0.3 * a; g.line([sx - 0.24 * s, 1.95, z], [sx - 0.06 * s, 1.95 - 0.2 * s, z], MARK, 3.4); g.line([sx - 0.06 * s, 1.95 - 0.2 * s, z], [sx + 0.28 * s, 1.95 + 0.24 * s, z], MARK, 3.4); }
-      g.alpha(clamp((c - 2.7) / 0.3)); g.text(z, "AL DÍA", sx, 0.62, 0.22, INK, "center", 700);
+      g.alpha(clamp((c - 2.7) / 0.3)); g.text(z, tr("uptodate", "AL DÍA"), sx, 0.62, 0.22, INK, "center", 700);
       g.alpha(1);
     },
 
@@ -529,7 +534,7 @@
       g.ctx.setLineDash([]);
       for (n = 0; n < 30; n++) { var s0 = sNow * n / 30, s1 = sNow * (n + 1) / 30; g.line(at(s0), at(s1), MARK, 3.4); }
       // Punto de partida
-      p = at(0); disc(g, p, 0.16, INK); g.text(p[2], "HOY", p[0], 0.42, 0.19, INK, "center", 700);
+      p = at(0); disc(g, p, 0.16, INK); g.text(p[2], tr("today", "HOY"), p[0], 0.42, 0.19, INK, "center", 700);
       // Los pasos: el primero queda marcado
       stops.forEach(function (s, k) {
         p = at(s);
@@ -540,7 +545,7 @@
         g.alpha(first ? on : 0.75);
         g.line(p, [p[0], hgt, p[2]], INK, 1.8);
         g.fr(p[2], p[0], hgt - (first ? 0.46 : 0.36), p[0] + fw, hgt, first ? MARK : "#FFFFFF", INK, 1.5);
-        g.text(p[2], first ? "1.er PASO" : String(k + 1), p[0] + fw / 2, hgt - (first ? 0.23 : 0.18), first ? 0.2 : 0.19, INK, "center", 700);
+        g.text(p[2], first ? tr("step1", "1.er PASO") : String(k + 1), p[0] + fw / 2, hgt - (first ? 0.23 : 0.18), first ? 0.2 : 0.19, INK, "center", 700);
       });
       // Quien te guía
       g.alpha(1);
