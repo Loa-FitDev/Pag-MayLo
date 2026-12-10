@@ -1,0 +1,41 @@
+# LyM Desarrollo Web
+
+> LyM Desarrollo Web (también conocido como L&M Studio) es un estudio de desarrollo web de San Justo, Santa Fe, Argentina, formado por Loana Vera y Marcos Lescano. Diseña y programa a medida páginas web, tiendas online, apps instalables (PWA), sistemas de gestión, bots y automatizaciones para negocios de cualquier rubro. Trabaja con clientes de toda la Argentina, de forma online o en persona en San Justo.
+
+Sitio oficial: https://lymdesarrolloweb.com.ar/
+
+## Qué hace
+
+- Páginas web y landing pages a medida, pensadas para celular y computadora.
+- Tiendas online y catálogos.
+- Apps instalables (PWA) que funcionan desde el navegador y se pueden instalar en el celular.
+- Sistemas a medida: turnos, pedidos, socios, cuotas, paneles de administración.
+- Bots y automatizaciones (por ejemplo, respuestas y avisos por WhatsApp).
+- Mantenimiento, mejoras y consultoría sobre sitios existentes.
+
+## Cómo trabaja
+
+- Semana 1, charla: se entiende el negocio y lo que necesita.
+- Semana 2, boceto: se muestra el diseño antes de programar.
+- Semana 3, desarrollo: se construye el sitio completo.
+- Semana 4, publicación: se revisa junto al cliente y se publica.
+- Una web suele estar lista en unas 4 semanas. Las consultas se responden en 30 a 60 minutos dentro del horario de atención.
+
+## Proyectos
+
+- MVP GYM (San Justo): app instalable para un gimnasio, con rutinas, cuotas y panel del dueño. https://mvpgym-sanjusto-8f72.azurewebsites.net/
+- Cantina ISP Nº 20: app de pedidos para una cantina escolar, con menú, buscador y panel de pedidos (demostración). https://cantina-isp20-web.azurewebsites.net/
+- Sitio de demostración para un salón de belleza: https://lymdesarrolloweb.com.ar/proyect/salon-belleza/
+
+## Para quién
+
+Negocios y profesionales de cualquier rubro: gastronomía, gimnasios, salud, belleza, turismo, comercios, concesionarios, instituciones educativas y emprendimientos.
+
+## Contacto
+
+- WhatsApp: +54 9 3498 44-9229 (https://wa.me/5493498449229)
+- Correo: lymdesarrolloweb@gmail.com
+- Instagram: enlace en el sitio oficial
+- Horario de atención: lunes a viernes de 8:00 a 21:00; sábados de 8:00 a 11:30 y de 16:00 a 21:00.
+- Zona: San Justo, Santa Fe, Argentina. Atiende a todo el país de forma online.
+- Idiomas del sitio: español, inglés y portugués.

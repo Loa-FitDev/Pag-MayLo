@@ -71,7 +71,7 @@
       var fillTo = pie ? 1 : Math.min(1, Math.max(0, (st.p - 0.08) / 0.62));
       st.fill += (fillTo - st.fill) * (RM ? 1 : pie ? 0.05 : 0.12);
       var desk = w >= 900;
-      var sway = RM ? 0 : Math.sin(t * 0.55) * (desk ? 0.07 : 0.16);
+      var sway = RM ? 0 : Math.sin(t * 0.55) * (desk ? 0.07 : 0.06);
       var amp = RM ? 0.35 : 1;
       var yaw, pitch;
       if (pie) {
@@ -80,6 +80,11 @@
       } else {
         yaw = -0.52 + st.p * 0.98 + st.px * 0.95 * amp + sway + st.kick;
         pitch = 0.2 - st.p * 0.08 + st.py * 0.52 * amp + (RM ? 0 : Math.cos(t * 0.4) * 0.025);
+        // En celular se muestra casi de frente, para que se lea "LyM" de un vistazo
+        if (!desk) {
+          yaw = -0.17 + st.p * 0.4 + st.px * 0.3 * amp + sway + st.kick * 0.5;
+          pitch = 0.07 + st.py * 0.18 * amp;
+        }
       }
       yaw = Math.max(-1.3, Math.min(1.3, yaw)); pitch = Math.max(-0.5, Math.min(0.8, pitch));
       cosA = Math.cos(yaw); sinA = Math.sin(yaw); cosB = Math.cos(pitch); sinB = Math.sin(pitch);
