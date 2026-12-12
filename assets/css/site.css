@@ -769,6 +769,16 @@ html.fx .feat li:not(.is-on) h4 { font-weight: 500; color: rgba(19, 40, 90, .5);
 @media (min-width: 900px) and (max-height: 840px) {
   .feat h4 { font-size: clamp(15.5px, min(1.25vw, 2.3vh), 18px); }
 }
+/* Proyectos con más pasos: en pantallas bajas la lista se compacta para entrar entera */
+@media (min-width: 900px) and (max-height: 720px) {
+  .caso__h { font-size: clamp(30px, min(3.5vw, 6.2vh), 54px); }
+  .caso__p { margin-top: 8px; font-size: 14.5px; line-height: 1.4; }
+  .caso__bar { margin-top: 8px; }
+  .caso__go { padding-top: 9px; padding-bottom: 9px; }
+  .feat { margin-top: 8px; }
+  .feat li { padding: 2px 0; }
+  .feat p { margin-top: 1px; font-size: 14px; line-height: 1.35; }
+}
 /* ---------- Selector de idioma ---------- */
 .lang { display: none; flex: none; border: 1.5px solid var(--ink); background: var(--paper-2); }
 .lang__b { min-width: 40px; min-height: 44px; padding: 0 8px; background: none; border: 0; font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: var(--ink); transition: background-color .2s, color .2s; }

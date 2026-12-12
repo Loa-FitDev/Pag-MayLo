@@ -457,7 +457,7 @@
       var tl = gsap.timeline({
         defaults: { ease: "power2.inOut" },
         scrollTrigger: {
-          trigger: art, start: "top top", end: "+=" + (N * (DESK ? 62 : 56)) + "%", pin: pin, scrub: SCRUB,
+          trigger: art, start: "top top", end: "+=" + Math.round(N * (DESK ? 62 : 56) * (N > 6 ? 0.82 : 1)) + "%", pin: pin, scrub: SCRUB,
           onUpdate: function () {
             var i = Math.max(0, Math.min(N - 1, Math.floor(tl.time() + 0.42)));
             if (i !== cur) { cur = i; swap(feats, i); if (n) n.textContent = pad(i + 1); }
