@@ -85,7 +85,7 @@
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261220">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261223">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
@@ -93,11 +93,12 @@
     <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
     <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
     <!-- Idiomas: el español está en la página; inglés y portugués se aplican sin recargar -->
-    <script src="assets/js/i18n.js?v=20261222" defer></script>
+    <script src="assets/js/i18n.js?v=20261223" defer></script>
     <script src="assets/js/lym3d.js?v=20261217" defer></script>
     <script src="assets/js/noche.js?v=20261214" defer></script>
     <script src="assets/js/datos.js?v=20261214" defer></script>
-    <script src="assets/js/site.js?v=20261220" defer></script>
+    <script src="assets/js/resenas.js?v=20261223" defer></script>
+    <script src="assets/js/site.js?v=20261223" defer></script>
     <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
@@ -465,6 +466,60 @@
           </ul>
         </section>
       </div>
+
+      <!-- Reseñas del perfil de Google: cada una es una marca en un mapa ilustrativo.
+           Queda oculta hasta que assets/js/resenas.js tenga el enlace para dejar una reseña. -->
+      <section id="resenas" class="res" aria-labelledby="res-t" data-res hidden>
+        <header class="res__head">
+          <p class="tag mono" data-rv data-i18n="res.1">Reseñas</p>
+          <h2 id="res-t" data-split data-i18n-html="res.2">Cada reseña, <em>una marca en el mapa.</em></h2>
+          <div class="res__side" data-rv>
+            <p class="res__avg" data-res-avg hidden><b data-res-avg-n></b><span class="mono" data-res-avg-t></span></p>
+            <p class="res__p" data-res-si hidden data-i18n="res.3">Son las opiniones de quienes ya trabajaron con nosotros, tomadas de nuestro perfil de Google y copiadas tal como las escribieron.</p>
+            <p class="res__p" data-res-no hidden data-i18n="res.4">Todavía no hay ninguna marcada. Si trabajamos juntos, la primera puede ser la tuya.</p>
+          </div>
+        </header>
+        <div class="res__body">
+          <div class="plano" data-res-plano>
+            <p class="plano__bar mono"><span data-i18n="res.5">Mapa de reseñas · Zona de trabajo</span><span data-i18n="res.6">Ilustrativo · sin escala</span></p>
+            <div class="plano__map">
+              <svg class="plano__svg" data-res-svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+              <svg class="plano__lead" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-res-lead pathLength="1" d="M0 0"></path></svg>
+              <span class="plano__lbl plano__lbl--zona mono" aria-hidden="true" data-i18n="res.8">San Justo · Santa Fe y alrededores</span>
+              <span class="plano__lbl plano__lbl--pais mono" aria-hidden="true" data-i18n-html="res.7">Todo el país, online <i>→</i></span>
+              <div class="plano__pins" data-res-pins></div>
+            </div>
+            <p class="plano__note mono" data-i18n="res.13">Las marcas del mapa son ilustrativas: no indican dónde está cada cliente.</p>
+          </div>
+          <div class="res__col">
+            <div class="voz" data-res-voz hidden>
+              <div class="voz__top">
+                <p class="voz__n mono"><b data-res-n>01</b> / <span data-res-t>01</span></p>
+                <span class="voz__time" aria-hidden="true"><i data-res-time></i></span>
+                <div class="voz__nav">
+                  <button type="button" class="voz__b" data-res-prev aria-label="Reseña anterior" data-i18n-attr="aria-label:res.15"><span aria-hidden="true">←</span></button>
+                  <button type="button" class="voz__b" data-res-next aria-label="Reseña siguiente" data-i18n-attr="aria-label:res.16"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+              <div class="voz__live" aria-live="polite">
+                <p class="voz__pts" data-res-pts role="img"></p>
+                <blockquote class="voz__q" data-res-q></blockquote>
+                <p class="voz__by"><span data-res-by></span><span class="mono" data-res-when></span></p>
+              </div>
+              <button type="button" class="lnk mono voz__more" data-res-more hidden aria-expanded="false"></button>
+            </div>
+            <div class="voz voz--libre" data-res-vacio hidden>
+              <p class="voz__n mono" aria-hidden="true">00 / 00</p>
+              <p class="voz__q" data-i18n-html="res.9">Acá va <em>la primera reseña.</em></p>
+              <p class="voz__p" data-i18n="res.10">Contá cómo fue trabajar con nosotros. Son dos minutos en Google y ayuda a que otros negocios nos encuentren.</p>
+            </div>
+            <div class="res__cta">
+              <a class="btn btn--mark" data-mag data-res-go href="#" target="_blank" rel="noopener" data-i18n-html="res.11">Dejar una reseña en Google <span aria-hidden="true">↗</span></a>
+              <a class="lnk mono" data-res-all href="#" target="_blank" rel="noopener" hidden data-i18n-html="res.12">Ver todas en Google Maps <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Rubros: ejemplos, no un límite -->
       <section id="rubros" class="rubros" data-sec="rubros">
