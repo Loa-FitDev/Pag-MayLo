@@ -287,6 +287,236 @@
     }
   }
 
+  /* ---------- Reseñas: cada reseña del perfil de Google es una marca en un mapa ilustrativo ----------
+     Los datos viven en resenas.js y se copian a mano desde Google. Sin enlace para reseñar, la sección no aparece.
+     Los textos de las reseñas se escriben siempre como texto plano, nunca como HTML. */
+  var resLang = null, resIn = null;
+  function initResenas() {
+    var sec = $("[data-res]"), data = window.LYM_RESENAS;
+    if (!sec || !data) return;
+    function link(u) { u = typeof u === "string" ? u.trim() : ""; return /^https:\/\//i.test(u) ? u : ""; }
+    var go = link(data.resenar), all = link(data.perfil);
+    if (!go) return;
+    // Lugares del mapa (en % del recuadro). Son decorativos: no dicen dónde está nadie.
+    var SLOTS = [[33, 37], [66, 27], [53, 66], [19, 64], [81, 57], [45, 17], [71, 80], [13, 29], [59, 45], [31, 81], [87, 33], [42, 52]];
+    var items = [];
+    (Array.isArray(data.items) ? data.items : []).forEach(function (r) {
+      if (!r) return;
+      var nombre = typeof r.nombre === "string" ? r.nombre.trim() : "", texto = typeof r.texto === "string" ? r.texto.trim() : "", e = Math.round(Number(r.estrellas));
+      // Una reseña sin nombre, sin texto o sin puntaje válido no se muestra: nada se completa por cuenta propia
+      if (!nombre || !texto || !(e >= 1 && e <= 5)) return;
+      items.push({ nombre: nombre, texto: texto, e: e, fecha: /^\d{4}-(0[1-9]|1[0-2])$/.test(r.fecha || "") ? r.fecha : "" });
+    });
+    items = items.slice(0, SLOTS.length - 1);   // siempre queda al menos un lugar libre
+    var N = items.length, cur = -1;
+    var svg = $("[data-res-svg]", sec), map = $(".plano__map", sec), box = $("[data-res-pins]", sec), leadSvg = $(".plano__lead", sec), leadPath = $("[data-res-lead]", sec);
+    var voz = $("[data-res-voz]", sec), live = $(".voz__live", sec), q = $("[data-res-q]", sec), by = $("[data-res-by]", sec), when = $("[data-res-when]", sec), pts = $("[data-res-pts]", sec);
+    var nEl = $("[data-res-n]", sec), more = $("[data-res-more]", sec), top = $(".voz__top", sec);
+    var open = false, anyCut = false, pins = [];
+
+    function loc() { return ({ es: "es-AR", en: "en", pt: "pt-BR" })[I18N ? I18N.lang : "es"] || "es-AR"; }
+    function f(n) { return Math.round(n * 10) / 10; }
+
+    /* El dibujo del mapa: se genera acá para que las curvas tengan pulso de mano y no haya ninguna geografía real */
+    function ring(cx, cy, r, s) {
+      var n = 44, p = [], i, a, k, d = "";
+      for (i = 0; i < n; i++) {
+        a = i / n * Math.PI * 2;
+        k = r * (1 + 0.13 * Math.sin(2 * a + s) + 0.08 * Math.sin(3 * a + s * 2.1) + 0.04 * Math.sin(5 * a + s * 1.7));
+        p.push([cx + Math.cos(a) * k * 1.18, cy + Math.sin(a) * k]);
+      }
+      for (i = 0; i <= n; i++) {
+        var u = p[i % n], v = p[(i + 1) % n], mx = f((u[0] + v[0]) / 2), my = f((u[1] + v[1]) / 2);
+        d += i ? "Q" + f(u[0]) + " " + f(u[1]) + " " + mx + " " + my : "M" + mx + " " + my;
+      }
+      return d + "Z";
+    }
+    function draw() {
+      var h = "", i, k;
+      [[128, 96, 7, 0.6], [486, 372, 8, 2.3], [548, 58, 4, 4.1]].forEach(function (c) {
+        for (i = 0; i < c[2]; i++) h += '<path class="pl-c' + (i % 3 === 1 ? " pl-c--i" : "") + '" pathLength="1" d="' + ring(c[0], c[1], 18 + i * 23, c[3] + i * 0.21) + '"/>';
+      });
+      // Una ruta y un ramal que cruzan la hoja
+      h += '<path class="pl-ru" pathLength="1" d="M-20 318C96 286 176 372 300 338S506 226 640 262"/><path class="pl-ru pl-ru--in" d="M-20 318C96 286 176 372 300 338S506 226 640 262"/>';
+      h += '<path class="pl-fc" d="M92 -10C150 118 252 176 300 226S388 380 418 470"/>';
+      // Unas pocas manzanas, apenas torcidas
+      h += '<g transform="rotate(-9 300 222)">';
+      for (i = 0; i < 6; i++) { k = Math.sin(i * 2.3) * 16; h += '<path class="pl-st" pathLength="1" d="M' + f(196 + k) + " " + (150 + i * 29) + "H" + f(404 - k * 0.6) + '"/>'; }
+      for (i = 0; i < 7; i++) { k = Math.cos(i * 1.7) * 14; h += '<path class="pl-st" pathLength="1" d="M' + (204 + i * 32) + " " + f(142 + k) + "V" + f(304 - k * 0.7) + '"/>'; }
+      h += "</g>";
+      h += '<path class="pl-zona" d="' + ring(300, 224, 148, 1.2) + '"/>';
+      // Cruces de registro y un norte
+      [[60, 60], [540, 60], [60, 390], [300, 60], [300, 390]].forEach(function (c) { h += '<path class="pl-x" d="M' + (c[0] - 5) + " " + c[1] + "h10M" + c[0] + " " + (c[1] - 5) + 'v10"/>'; });
+      h += '<g class="pl-n"><circle cx="548" cy="398" r="15"/><path d="M548 376v44M543 404v-12l10 12v-12"/></g>';
+      svg.innerHTML = h;
+    }
+
+    function stars(e) {
+      pts.textContent = "";
+      for (var i = 1; i <= 5; i++) { var s = document.createElement("i"); if (i <= e) s.className = "is-on"; pts.appendChild(s); }
+      pts.setAttribute("aria-label", T("js.resPts", "{k} de 5").replace("{k}", e));
+    }
+    function month(fecha) {
+      if (!fecha) return T("js.resGoogle", "Reseña en Google");
+      var s = fecha;
+      try { s = new Date(Date.UTC(+fecha.slice(0, 4), +fecha.slice(5, 7) - 1, 15)).toLocaleDateString(loc(), { month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) {}
+      return T("js.resWhen", "Reseña en Google · {fecha}").replace("{fecha}", s);
+    }
+    function moreLabel() { more.textContent = open ? T("js.resLess", "Mostrar menos") : T("js.resMore", "Leer completa"); more.setAttribute("aria-expanded", open ? "true" : "false"); }
+    // Escribe una reseña en el panel. Las largas se achican y, si aun así no entran, se cortan con un "leer completa".
+    function fill(i) {
+      var r = items[i], len = r.texto.length;
+      open = false;
+      stars(r.e);
+      q.textContent = r.texto;
+      if (len > 260) q.setAttribute("data-len", "l"); else if (len > 110) q.setAttribute("data-len", "m"); else q.removeAttribute("data-len");
+      by.textContent = "— " + r.nombre;
+      when.textContent = month(r.fecha);
+      q.classList.remove("is-clamp");
+      var full = q.offsetHeight;
+      q.classList.add("is-clamp");
+      var cut = q.offsetHeight < full - 2;
+      if (!cut) q.classList.remove("is-clamp");
+      // Si alguna reseña necesita el botón, su lugar queda reservado en todas: el alto no cambia al pasar de una a otra
+      more.hidden = !(cut || anyCut);
+      more.style.visibility = cut ? "" : "hidden";
+      moreLabel();
+      return cut;
+    }
+    // El panel reserva el alto de la reseña más larga: pasar de una a otra no mueve el resto de la página
+    function fit() {
+      if (!N) return;
+      var m = 0, i;
+      live.style.minHeight = "";
+      anyCut = false;
+      for (i = 0; i < N; i++) { if (fill(i)) anyCut = true; m = Math.max(m, live.offsetHeight); }
+      fill(cur < 0 ? 0 : cur);
+      live.style.minHeight = m + "px";
+    }
+    // La línea de cota: de la marca activa al borde del mapa que da a la reseña
+    function lead(animate) {
+      var r = map.getBoundingClientRect(), w = r.width, h = r.height;
+      if (!w || !N) return;
+      leadSvg.setAttribute("viewBox", "0 0 " + f(w) + " " + f(h));
+      var s = SLOTS[cur < 0 ? 0 : cur], px = s[0] / 100 * w, py = s[1] / 100 * h, d;
+      if (mq("(min-width: 900px)")) {
+        var a = top.getBoundingClientRect(), ty = Math.max(10, Math.min(h - 10, a.top + a.height / 2 - r.top));
+        var ex = Math.min(w - 18, px + Math.abs(ty - py) * 0.7 + 16);
+        d = "M" + f(px) + " " + f(py) + "L" + f(ex) + " " + f(ty) + "H" + f(w);
+      } else {
+        d = "M" + f(px) + " " + f(py) + "L" + f(px + (px > w / 2 ? -20 : 20)) + " " + f(Math.min(h - 12, py + 30)) + "V" + f(h);
+      }
+      leadPath.setAttribute("d", d);
+      if (animate && !RM) { leadSvg.classList.remove("is-on"); void leadSvg.getBoundingClientRect(); }
+      leadSvg.classList.add("is-on");
+    }
+    function show(i, instant) {
+      if (i === cur) return;
+      var was = open;
+      cur = i;
+      pins.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      nEl.textContent = pad(i + 1);
+      voz.style.setProperty("--t", Math.max(6, Math.min(16, 4.5 + items[i].texto.length * 0.045)) + "s");
+      lead(!instant);
+      function done() { if (was && FX && !broken) ST.refresh(); }
+      if (FX && !instant) {
+        gsap.killTweensOf(live);
+        gsap.to(live, { opacity: 0, y: RM ? 0 : -10, duration: 0.16, ease: "power1.in", onComplete: function () {
+          fill(i); done();
+          gsap.fromTo(live, { opacity: 0, y: RM ? 0 : 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" });
+        } });
+      } else { fill(i); done(); }
+    }
+
+    /* Pasa sola de una reseña a la otra mientras la sección está a la vista; se detiene apenas alguien elige una */
+    var auto = !RM && N > 1, seen = false, hold = false, timer = 0;
+    function arm() {
+      clearTimeout(timer);
+      voz.classList.remove("is-auto");
+      if (!auto || !seen || hold || document.hidden) return;
+      void voz.offsetWidth;
+      voz.classList.add("is-auto");
+      timer = setTimeout(function () { show((cur + 1) % N); arm(); }, parseFloat(voz.style.getPropertyValue("--t")) * 1000);
+    }
+    function pick(i) { auto = false; arm(); show(i); }
+
+    function label() {
+      pins.forEach(function (b, i) { b.setAttribute("aria-label", T("js.resPin", "Reseña {i} de {n}: {nombre}").replace("{i}", i + 1).replace("{n}", N).replace("{nombre}", items[i].nombre)); });
+      var mine = $(".pin--tuya", box), flag = $(".pin__flag", box);
+      if (mine) mine.setAttribute("aria-label", T("js.resGo", "Dejar una reseña en Google (se abre en una pestaña nueva)"));
+      if (flag) flag.textContent = T("js.resFlag", "Tu reseña va acá");
+      var avg = $("[data-res-avg]", sec);
+      if (N && avg) {
+        var sum = 0; items.forEach(function (r) { sum += r.e; });
+        $("[data-res-avg-n]", sec).textContent = (sum / N).toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        $("[data-res-avg-t]", sec).textContent = N === 1 ? T("js.resAvg1", "sobre 5 · 1 reseña mostrada") : T("js.resAvgN", "sobre 5 · promedio de las {n} reseñas mostradas").replace("{n}", N);
+      }
+    }
+    function build() {
+      SLOTS.forEach(function (s, i) {
+        var el, d = document.createElement("span"), b = document.createElement("b");
+        d.className = "pin__d"; d.appendChild(b);
+        if (i < N) {
+          el = document.createElement("button"); el.type = "button"; el.className = "pin"; b.textContent = pad(i + 1);
+          el.addEventListener("click", function () { pick(i); });
+          el.addEventListener("focus", function () { pick(i); });
+          if (FINE) el.addEventListener("mouseenter", function () { pick(i); });
+          pins.push(el);
+        } else if (i === N) {
+          el = document.createElement("a"); el.className = "pin pin--libre pin--tuya" + (s[0] > 52 ? " pin--izq" : "");
+          el.href = go; el.target = "_blank"; el.rel = "noopener"; b.textContent = "+";
+          var flag = document.createElement("span"); flag.className = "pin__flag mono"; flag.setAttribute("aria-hidden", "true");
+          el.appendChild(flag);
+        } else {
+          el = document.createElement("span"); el.className = "pin pin--libre"; el.setAttribute("aria-hidden", "true");
+        }
+        el.style.setProperty("--x", s[0] + "%"); el.style.setProperty("--y", s[1] + "%");
+        el.insertBefore(d, el.firstChild);
+        box.appendChild(el);
+      });
+    }
+
+    $("[data-res-go]", sec).href = go;
+    var allEl = $("[data-res-all]", sec);
+    if (all && allEl) { allEl.href = all; allEl.hidden = false; }
+    sec.hidden = false;
+    sec.classList.toggle("is-llena", N > 0);
+    $(N ? "[data-res-si]" : "[data-res-no]", sec).hidden = false;
+    $(N ? "[data-res-voz]" : "[data-res-vacio]", sec).hidden = false;
+    if (N) $("[data-res-avg]", sec).hidden = false;
+    $("[data-res-t]", sec).textContent = pad(N);
+    if (N < 2) { var nav = $(".voz__nav", sec), bar = $(".voz__time", sec); if (nav) nav.hidden = true; if (bar) bar.hidden = true; }
+    draw(); build(); label();
+    if (N) {
+      fit(); show(0, true);
+      $("[data-res-prev]", sec).addEventListener("click", function () { pick((cur - 1 + N) % N); });
+      $("[data-res-next]", sec).addEventListener("click", function () { pick((cur + 1) % N); });
+      more.addEventListener("click", function () {
+        open = !open;
+        q.classList.toggle("is-clamp", !open);
+        moreLabel();
+        auto = false; arm();
+        if (FX && !broken) ST.refresh();
+      });
+      // Al cambiar el ancho se vuelve a medir el alto reservado y se redibuja la línea
+      var lw = 0;
+      if ("ResizeObserver" in window) new ResizeObserver(function () { var w = map.offsetWidth; if (w === lw) return; lw = w; fit(); lead(false); }).observe(map);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); lead(false); });
+      ["mouseenter", "focusin"].forEach(function (ev) { sec.addEventListener(ev, function () { hold = true; arm(); }); });
+      ["mouseleave", "focusout"].forEach(function (ev) { sec.addEventListener(ev, function () { hold = false; arm(); }); });
+      document.addEventListener("visibilitychange", arm);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; arm(); }, { threshold: 0.3 }).observe(map);
+    }
+    resLang = function () { label(); if (N) { fit(); lead(false); } };
+    // Al entrar: el mapa se dibuja y las marcas caen de a una
+    resIn = function () {
+      if (RM) return;
+      var st = { trigger: map, start: "top 82%", once: true };
+      gsap.fromTo($$(".pl-c, .pl-st, .pl-ru:not(.pl-ru--in)", svg), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.03, scrollTrigger: st });
+      gsap.from($$(".pin", box), { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2.2)", stagger: 0.05, delay: 0.5, clearProps: "transform,opacity", scrollTrigger: st });
+    };
+  }
+
   /* ---------- Preloader ---------- */
   var preDone = false, scenesReady = false, lifted = false;
   function lift() {
@@ -523,6 +753,7 @@
     if (!RM) $$(".dato__ico [pathLength]").forEach(function (p) {
       gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: p, start: "top 90%", once: true } });
     });
+    if (resIn) resIn();
     // Más proyectos: la captura se descubre
     $$(".web__img img").forEach(function (img) {
       gsap.fromTo(img, { clipPath: RM ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)", opacity: RM ? 0 : 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1, ease: "power3.inOut", scrollTrigger: { trigger: img, start: "top 88%", once: true } });
@@ -612,6 +843,7 @@
     maniLabel();
     if (padLang) padLang();
     if (faqLang) faqLang();
+    if (resLang) resLang();
     again.forEach(function (el) { splitIn(el); });
     again = [];
     if (menuOpen) langLater = true; else relay();
@@ -661,6 +893,8 @@
     var fit = heroFit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
     fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     initScroll(); initNav(); initDialogs(); initPointer(); initPad(); initFaq();
+    // Si las reseñas fallan, la sección se oculta y el resto de la página sigue igual
+    try { initResenas(); } catch (e) { if (window.console) console.error("[LyM] resenas", e); var rs = $("[data-res]"); if (rs) rs.hidden = true; resLang = resIn = null; }
     if (I18N) { I18N.before(langBefore); I18N.on(langAfter); }
     // El botón flotante se corre cuando llegan los enlaces del pie (ahí ya está el de WhatsApp)
     var pg = $(".pie__grid");
