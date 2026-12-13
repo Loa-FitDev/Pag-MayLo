@@ -85,7 +85,7 @@
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261223">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261224">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
@@ -93,12 +93,12 @@
     <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
     <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
     <!-- Idiomas: el español está en la página; inglés y portugués se aplican sin recargar -->
-    <script src="assets/js/i18n.js?v=20261223" defer></script>
+    <script src="assets/js/i18n.js?v=20261224" defer></script>
     <script src="assets/js/lym3d.js?v=20261217" defer></script>
     <script src="assets/js/noche.js?v=20261214" defer></script>
     <script src="assets/js/datos.js?v=20261214" defer></script>
-    <script src="assets/js/resenas.js?v=20261223" defer></script>
-    <script src="assets/js/site.js?v=20261223" defer></script>
+    <script src="assets/js/resenas.js?v=20261224" defer></script>
+    <script src="assets/js/site.js?v=20261224" defer></script>
     <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
@@ -122,6 +122,7 @@
         <a href="#proceso" data-nav-link="proceso" data-i18n="nav.5">Cómo trabajamos</a>
         <a href="#servicios" data-nav-link="servicios" data-i18n="nav.6">Servicios</a>
         <a href="#proyectos" data-nav-link="proyectos" data-i18n="nav.7">Proyectos</a>
+        <a href="#comentarios" data-nav-link="comentarios" data-com-nav hidden data-i18n="nav.13">Comentarios</a>
         <a href="#rubros" data-nav-link="rubros" data-i18n="nav.8">Rubros</a>
         <a href="#nosotros" data-nav-link="nosotros" data-i18n="nav.9">Nosotros</a>
         <a href="#preguntas" data-nav-link="preguntas" data-i18n="nav.10">Preguntas</a>
@@ -144,6 +145,7 @@
         <li><a href="#proceso" data-i18n-html="menu.3"><span class="mono">02</span>Cómo trabajamos</a></li>
         <li><a href="#servicios" data-i18n-html="menu.4"><span class="mono">03</span>Servicios</a></li>
         <li><a href="#proyectos" data-i18n-html="menu.5"><span class="mono">04</span>Proyectos</a></li>
+        <li data-com-nav hidden><a href="#comentarios" data-i18n-html="menu.11"><span class="mono">05</span>Comentarios</a></li>
         <li><a href="#rubros" data-i18n-html="menu.6"><span class="mono">05</span>Rubros</a></li>
         <li><a href="#nosotros" data-i18n-html="menu.7"><span class="mono">06</span>Nosotros</a></li>
         <li><a href="#preguntas" data-i18n-html="menu.8"><span class="mono">07</span>Preguntas</a></li>
@@ -467,57 +469,71 @@
         </section>
       </div>
 
-      <!-- Reseñas del perfil de Google: cada una es una marca en un mapa ilustrativo.
-           Queda oculta hasta que assets/js/resenas.js tenga el enlace para dejar una reseña. -->
-      <section id="resenas" class="res" aria-labelledby="res-t" data-res hidden>
-        <header class="res__head">
-          <p class="tag mono" data-rv data-i18n="res.1">Reseñas</p>
-          <h2 id="res-t" data-split data-i18n-html="res.2">Cada reseña, <em>una marca en el mapa.</em></h2>
-          <div class="res__side" data-rv>
-            <p class="res__avg" data-res-avg hidden><b data-res-avg-n></b><span class="mono" data-res-avg-t></span></p>
-            <p class="res__p" data-res-si hidden data-i18n="res.3">Son las opiniones de quienes ya trabajaron con nosotros, tomadas de nuestro perfil de Google y copiadas tal como las escribieron.</p>
-            <p class="res__p" data-res-no hidden data-i18n="res.4">Todavía no hay ninguna marcada. Si trabajamos juntos, la primera puede ser la tuya.</p>
+      <!-- Comentarios del perfil de Google: cada uno se muestra como una página que se boceta, se diseña y se publica
+           dentro de una ventana de navegador. Queda oculta hasta que assets/js/resenas.js tenga el enlace para comentar. -->
+      <section id="comentarios" class="com" aria-labelledby="com-t" data-com data-sec="comentarios" hidden>
+        <header class="com__head">
+          <p class="tag mono com__tag" data-rv><span aria-hidden="true">&lt;!--</span><span data-i18n="com.1">Comentarios</span><span aria-hidden="true">--&gt;</span></p>
+          <h2 id="com-t" data-split data-i18n-html="com.2">La última palabra <em>es del cliente.</em></h2>
+          <div class="com__side" data-rv>
+            <p class="com__avg" data-com-avg hidden><b data-com-avg-n></b><span class="mono" data-com-avg-t></span></p>
+            <p class="com__p" data-com-si hidden data-i18n="com.3">Nosotros diseñamos la página; lo que va adentro lo escriben ellos. Son los comentarios de nuestro perfil de Google, copiados tal como llegaron.</p>
+            <p class="com__p" data-com-no hidden data-i18n="com.4">Esta página todavía está en boceto: le falta lo único que no podemos escribir nosotros. Si trabajamos juntos, el primer comentario puede ser el tuyo.</p>
           </div>
         </header>
-        <div class="res__body">
-          <div class="plano" data-res-plano>
-            <p class="plano__bar mono"><span data-i18n="res.5">Mapa de reseñas · Zona de trabajo</span><span data-i18n="res.6">Ilustrativo · sin escala</span></p>
-            <div class="plano__map">
-              <svg class="plano__svg" data-res-svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
-              <svg class="plano__lead" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-res-lead pathLength="1" d="M0 0"></path></svg>
-              <span class="plano__lbl plano__lbl--zona mono" aria-hidden="true" data-i18n="res.8">San Justo · Santa Fe y alrededores</span>
-              <span class="plano__lbl plano__lbl--pais mono" aria-hidden="true" data-i18n-html="res.7">Todo el país, online <i>→</i></span>
-              <div class="plano__pins" data-res-pins></div>
-            </div>
-            <p class="plano__note mono" data-i18n="res.13">Las marcas del mapa son ilustrativas: no indican dónde está cada cliente.</p>
+        <div class="vent" data-com-vent data-stage="1">
+          <div class="vent__bar">
+            <span class="vent__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="vent__tabs" data-com-tabs role="tablist" aria-label="Comentarios" data-i18n-attr="aria-label:com.1"></div>
+            <a class="vent__mas" data-com-plus href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">+</span></a>
           </div>
-          <div class="res__col">
-            <div class="voz" data-res-voz hidden>
-              <div class="voz__top">
-                <p class="voz__n mono"><b data-res-n>01</b> / <span data-res-t>01</span></p>
-                <span class="voz__time" aria-hidden="true"><i data-res-time></i></span>
-                <div class="voz__nav">
-                  <button type="button" class="voz__b" data-res-prev aria-label="Reseña anterior" data-i18n-attr="aria-label:res.15"><span aria-hidden="true">←</span></button>
-                  <button type="button" class="voz__b" data-res-next aria-label="Reseña siguiente" data-i18n-attr="aria-label:res.16"><span aria-hidden="true">→</span></button>
+          <div class="vent__dir mono" aria-hidden="true">
+            <p class="vent__url"><i></i><span>lymdesarrolloweb.com.ar/comentarios/</span><b data-com-slug></b></p>
+            <ol class="vent__etapas"><li data-i18n="com.5">Boceto</li><li data-i18n="com.6">Diseño</li><li data-i18n="com.7">Publicado</li></ol>
+          </div>
+          <div class="vent__cuerpo">
+            <div class="lienzo" id="com-panel" role="tabpanel" data-com-panel>
+              <div class="art" data-com-art hidden aria-live="polite">
+                <p class="art__pts" data-com-pts role="img"></p>
+                <div class="sel">
+                  <span class="sel__tag mono" aria-hidden="true"></span>
+                  <i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i>
+                  <div class="art__qw" data-com-qw><blockquote class="art__q" data-com-q></blockquote></div>
+                  <span class="sel__dim mono" aria-hidden="true"></span>
+                  <span class="punt" aria-hidden="true"><svg viewBox="0 0 20 22" width="20" height="22" focusable="false"><path d="M2 1.5v17l4.7-4.2 3 6.6 3-1.4-3-6.4h6.6z"/></svg><b data-com-cur></b></span>
                 </div>
+                <button type="button" class="lnk mono art__more" data-com-more hidden aria-expanded="false"></button>
+                <p class="art__by" data-com-by></p>
               </div>
-              <div class="voz__live" aria-live="polite">
-                <p class="voz__pts" data-res-pts role="img"></p>
-                <blockquote class="voz__q" data-res-q></blockquote>
-                <p class="voz__by"><span data-res-by></span><span class="mono" data-res-when></span></p>
+              <div class="art art--nuevo" data-com-vacio hidden>
+                <p class="art__pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
+                <div class="sel">
+                  <span class="sel__tag mono" aria-hidden="true"></span>
+                  <i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i>
+                  <div class="art__qw"><p class="art__q" data-i18n-html="com.8">Acá va <em>el primer comentario.</em></p></div>
+                  <span class="sel__dim mono" aria-hidden="true"></span>
+                  <span class="punt" aria-hidden="true"><svg viewBox="0 0 20 22" width="20" height="22" focusable="false"><path d="M2 1.5v17l4.7-4.2 3 6.6 3-1.4-3-6.4h6.6z"/></svg><b data-i18n="com.9">Vos</b></span>
+                </div>
+                <p class="art__wire" aria-hidden="true"><i></i><i></i></p>
               </div>
-              <button type="button" class="lnk mono voz__more" data-res-more hidden aria-expanded="false"></button>
             </div>
-            <div class="voz voz--libre" data-res-vacio hidden>
-              <p class="voz__n mono" aria-hidden="true">00 / 00</p>
-              <p class="voz__q" data-i18n-html="res.9">Acá va <em>la primera reseña.</em></p>
-              <p class="voz__p" data-i18n="res.10">Contá cómo fue trabajar con nosotros. Son dos minutos en Google y ayuda a que otros negocios nos encuentren.</p>
-            </div>
-            <div class="res__cta">
-              <a class="btn btn--mark" data-mag data-res-go href="#" target="_blank" rel="noopener" data-i18n-html="res.11">Dejar una reseña en Google <span aria-hidden="true">↗</span></a>
-              <a class="lnk mono" data-res-all href="#" target="_blank" rel="noopener" hidden data-i18n-html="res.12">Ver todas en Google Maps <span aria-hidden="true">→</span></a>
-            </div>
+            <aside class="insp" aria-label="Datos del comentario" data-i18n-attr="aria-label:com.19">
+              <p class="insp__t mono" data-i18n="com.10">Propiedades</p>
+              <dl class="insp__dl mono">
+                <div><dt data-i18n="com.11">Autor</dt><dd data-com-p-autor></dd></div>
+                <div><dt data-i18n="com.12">Puntaje</dt><dd data-com-p-pts></dd></div>
+                <div><dt data-i18n="com.13">Fecha</dt><dd data-com-p-fecha></dd></div>
+                <div><dt data-i18n="com.14">Fuente</dt><dd>Google</dd></div>
+                <div><dt data-i18n="com.15">Estado</dt><dd data-com-p-estado></dd></div>
+              </dl>
+              <p class="insp__p" data-i18n="com.16">Contá cómo fue trabajar con nosotros. Son dos minutos en Google y ayuda a que otros negocios nos encuentren.</p>
+              <div class="insp__cta">
+                <a class="btn btn--mark" data-mag data-com-go href="#" target="_blank" rel="noopener" data-i18n-html="com.17">Dejar un comentario en Google <span aria-hidden="true">↗</span></a>
+                <a class="lnk mono" data-com-all href="#" target="_blank" rel="noopener" hidden data-i18n-html="com.18">Ver todos en Google <span aria-hidden="true">→</span></a>
+              </div>
+            </aside>
           </div>
+          <p class="vent__pie mono"><i class="vent__led" aria-hidden="true"></i><span aria-hidden="true">&lt;!--</span><span data-com-estado></span><span aria-hidden="true">--&gt;</span><b class="vent__n" data-com-n aria-hidden="true"></b></p>
         </div>
       </section>
 
