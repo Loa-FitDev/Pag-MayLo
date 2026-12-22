@@ -42,10 +42,28 @@
   }
 
   /* ---------- Scroll suave (sólo con mouse) y anclas ---------- */
+  // Arranca y frena despacio; los saltos largos duran más para no dar un tirón
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function glideTime(dist) { return Math.min(1.8, 0.7 + Math.abs(dist) / 5000); }
+  var glide = null;
+  function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; } }
+  function glideTo(y) {
+    stopGlide();
+    var from = window.pageYOffset, dist = y - from, ms = glideTime(dist) * 1000, t0 = performance.now();
+    function step(now) {
+      var p = Math.min(1, (now - t0) / ms);
+      window.scrollTo(0, from + dist * easeInOut(p));
+      glide = p < 1 ? requestAnimationFrame(step) : null;
+    }
+    glide = requestAnimationFrame(step);
+  }
+  // Si la persona toca o mueve la rueda a mitad de camino, manda ella
+  ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stopGlide, { passive: true }); });
   function goTo(el) {
     var y = el.id === "inicio" ? 0 : el.getBoundingClientRect().top + window.pageYOffset + 1;
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
-    else window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" });
+    if (RM) window.scrollTo(0, y);
+    else if (lenis) lenis.scrollTo(y, { duration: glideTime(y - window.pageYOffset), easing: easeInOut });
+    else glideTo(y);
   }
   function initScroll() {
     if (PIN && FINE && !RM && window.Lenis) {
