@@ -25,6 +25,7 @@ Sitio oficial: https://lymdesarrolloweb.com.ar/
 
 - MVP GYM (San Justo): app instalable para un gimnasio, con rutinas, cuotas y panel del dueño. https://mvpgym-sanjusto-8f72.azurewebsites.net/
 - Cantina ISP Nº 20: app de pedidos para una cantina escolar, con menú, buscador y panel de pedidos (demostración). https://cantina-isp20-web.azurewebsites.net/
+- Sonrisas de Luz (San Justo): sitio web para la terapeuta María Inés Fantón, con sus terapias, un mapa de chakras con sonido y reserva de turnos por WhatsApp. https://terapias.mariainesfanton.com.ar/
 - Sitio de demostración para un salón de belleza: https://lymdesarrolloweb.com.ar/proyect/salon-belleza/
 
 ## Para quién
