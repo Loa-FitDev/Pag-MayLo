@@ -365,7 +365,7 @@ html.js .srv-obj:not(.is-live) *, html.js .srv-obj:not(.is-live) *::before, html
 .srv-tk li em { font-style: normal; color: #7A8599; font-weight: 700; }
 .srv-tk li.is-new { animation: srv-line 6s infinite; background: #EAF7F0; }
 .srv-tk__sum { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; font-weight: 700; }
-.srv-tk__sum span:last-child { position: relative; font-size: 20px; }
+.srv-tk__sum > span:last-child { position: relative; font-size: 20px; }
 .srv-tot { display: inline-block; }
 .srv-tot--a { animation: srv-totA 6s infinite; }
 .srv-tot--b { position: absolute; right: 0; animation: srv-totB 6s infinite; }
