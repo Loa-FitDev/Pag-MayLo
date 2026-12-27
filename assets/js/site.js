@@ -305,151 +305,154 @@
     }
   }
 
-  /* ---------- Comentarios: cada comentario del perfil de Google se boceta, se diseña y se publica en una ventana ----------
+  /* ---------- Comentarios: cada comentario del perfil de Google, textual, en una hoja con su puntaje y la web que hicimos ----------
      Los datos viven en resenas.js y se copian a mano desde Google. Sin enlace para comentar, la sección y su entrada del menú no aparecen.
      Los textos de los comentarios se escriben siempre como texto plano, nunca como HTML. */
-  var comLang = null, comIn = null;
+  var comLang = null;
   // Los números del menú se cuentan sobre las entradas visibles
   function menuNums() { $$(".menu__list li:not([hidden]) a > .mono").forEach(function (n, i) { n.textContent = pad(i + 1); }); }
   function initComentarios() {
     var sec = $("[data-com]"), data = window.LYM_RESENAS;
     if (!sec || !data) return;
-    function link(u) { u = typeof u === "string" ? u.trim() : ""; return /^https:\/\//i.test(u) ? u : ""; }
+    function str(s) { return typeof s === "string" ? s.trim() : ""; }
+    function link(u) { u = str(u); return /^https:\/\//i.test(u) ? u : ""; }
+    // La captura es una imagen del sitio (assets/...) o un enlace https
+    function pic(u) { u = str(u); return /^https:\/\//i.test(u) || (/^[\w-][\w\-./]*$/.test(u) && u.indexOf("..") < 0) ? u : ""; }
     var go = link(data.resenar), all = link(data.perfil);
     if (!go) return;
     var items = [];
     (Array.isArray(data.items) ? data.items : []).forEach(function (r) {
       if (!r) return;
-      var nombre = typeof r.nombre === "string" ? r.nombre.trim() : "", texto = typeof r.texto === "string" ? r.texto.trim() : "", e = Math.round(Number(r.estrellas));
+      var nombre = str(r.nombre), texto = str(r.texto), e = Math.round(Number(r.estrellas));
       // Un comentario sin nombre, sin texto o sin puntaje válido no se muestra: nada se completa por cuenta propia
       if (!nombre || !texto || !(e >= 1 && e <= 5)) return;
-      items.push({ nombre: nombre, texto: texto, e: e, fecha: /^\d{4}-(0[1-9]|1[0-2])$/.test(r.fecha || "") ? r.fecha : "" });
+      items.push({
+        nombre: nombre, texto: texto, e: e, fecha: /^\d{4}-(0[1-9]|1[0-2])$/.test(r.fecha || "") ? r.fecha : "",
+        proyecto: str(r.proyecto), web: link(r.web), captura: pic(r.captura),
+        marcas: (Array.isArray(r.subrayados) ? r.subrayados : []).map(str).filter(Boolean)
+      });
     });
     items = items.slice(0, 12);
-    var N = items.length, cur = -1;
-    var vent = $("[data-com-vent]", sec), tabsEl = $("[data-com-tabs]", sec), panel = $("[data-com-panel]", sec), slug = $("[data-com-slug]", sec);
-    var art = $(N ? "[data-com-art]" : "[data-com-vacio]", sec), sel = $(".sel", art), dim = $(".sel__dim", art), tag = $(".sel__tag", art);
-    var qw = $("[data-com-qw]", sec), q = $("[data-com-q]", sec), by = $("[data-com-by]", sec), pts = $("[data-com-pts]", sec), who = $("[data-com-cur]", sec), more = $("[data-com-more]", sec);
-    var pAutor = $("[data-com-p-autor]", sec), pPts = $("[data-com-p-pts]", sec), pFecha = $("[data-com-p-fecha]", sec), pEstado = $("[data-com-p-estado]", sec);
-    var estado = $("[data-com-estado]", sec), nEl = $("[data-com-n]", sec), plus = $("[data-com-plus]", sec);
-    var open = false, anyCut = false, tabs = [], stageNow = N ? 3 : 1, t1 = 0, t2 = 0;
+    var N = items.length, cur = 0, busy = 0, seen = !("IntersectionObserver" in window), rows = [];
+    var hoja = $(".hoja", sec), sw = $("[data-com-swap]", sec), q = $("[data-com-q]", sec), tit = $("[data-com-tit]", sec), nEl = $("[data-com-n]", sec);
+    var st = $("[data-com-stars]", sec), line = $("[data-com-line]", sec), who = $("[data-com-who]", sec), ver = $("[data-com-ver]", sec);
+    var metaEl = $("[data-com-meta]", sec), web = $("[data-com-web]", sec), url = $("[data-com-url]", sec), img = $("[data-com-img]", sec);
+    var idx = $("[data-com-idx]", sec), libre = $(".idx__libre", idx), cnt = $("[data-com-cnt]", sec), pn = $("[data-com-pn]", sec);
 
     function loc() { return ({ es: "es-AR", en: "en", pt: "pt-BR" })[I18N ? I18N.lang : "es"] || "es-AR"; }
     function month(fecha) {
       if (!fecha) return "";
       try { return new Date(Date.UTC(+fecha.slice(0, 4), +fecha.slice(5, 7) - 1, 15)).toLocaleDateString(loc(), { month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return fecha; }
     }
-    function stars(e) {
-      pts.textContent = "";
-      for (var i = 1; i <= 5; i++) { var s = document.createElement("i"); if (i <= e) s.className = "is-on"; pts.appendChild(s); }
-      pts.setAttribute("aria-label", T("js.comPts", "{k} de 5").replace("{k}", e));
+    function stars(el, e) {
+      el.textContent = "";
+      for (var i = 1; i <= 5; i++) { var s = document.createElement("i"); if (i > e) s.className = "is-off"; el.appendChild(s); }
+      el.setAttribute("aria-label", T("js.comStars", "{n} de 5 estrellas").replace("{n}", e));
     }
-    function moreLabel() { more.textContent = open ? T("js.comLess", "Mostrar menos") : T("js.comMore", "Leer completo"); more.setAttribute("aria-expanded", open ? "true" : "false"); }
-    // La medida de la caja de selección es la real, en píxeles, como la mostraría un programa de diseño
-    function dims() { if (sel.offsetWidth) dim.textContent = Math.round(sel.offsetWidth) + " × " + Math.round(sel.offsetHeight); }
-    // Escribe un comentario en el lienzo. Los largos se achican y, si aun así no entran, se cortan con un "leer completo".
+    function sub(r) { return [r.proyecto, month(r.fecha)].filter(Boolean).join(" · "); }
+    function title(i) { tit.textContent = T("js.comTit", "Comentario {n}").replace("{n}", pad(i + 1)); }
+    // Un párrafo, como texto plano; el marcador sólo envuelve frases copiadas exactas del original (las que no están se saltean)
+    function para(t, marcas) {
+      var p = document.createElement("p"), hits = [], at = 0;
+      marcas.forEach(function (m) {
+        var k = t.indexOf(m);
+        if (k < 0 || hits.some(function (h) { return k < h[1] && k + m.length > h[0]; })) return;
+        hits.push([k, k + m.length]);
+      });
+      hits.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (h) {
+        p.appendChild(document.createTextNode(t.slice(at, h[0])));
+        var s = document.createElement("span"); s.className = "sb"; s.textContent = t.slice(h[0], h[1]);
+        p.appendChild(s);
+        at = h[1];
+      });
+      p.appendChild(document.createTextNode(t.slice(at)));
+      return p;
+    }
     function fill(i) {
-      var r = items[i], len = r.texto.length;
-      open = false;
-      stars(r.e);
-      q.textContent = r.texto;
-      if (len > 260) qw.setAttribute("data-len", "l"); else if (len > 110) qw.setAttribute("data-len", "m"); else qw.removeAttribute("data-len");
-      by.textContent = "— " + r.nombre;
-      who.textContent = r.nombre;
-      tag.textContent = T("js.comTag", "comentario-{n}").replace("{n}", pad(i + 1));
-      q.classList.remove("is-clamp");
-      var full = q.offsetHeight;
-      q.classList.add("is-clamp");
-      var cut = q.offsetHeight < full - 2;
-      if (!cut) q.classList.remove("is-clamp");
-      // Si algún comentario necesita el botón, su lugar queda reservado en todos: el alto no cambia al pasar de uno a otro
-      more.hidden = !(cut || anyCut);
-      more.style.visibility = cut ? "" : "hidden";
-      moreLabel();
-      return cut;
-    }
-    // El lienzo reserva el alto del comentario más largo: cambiar de pestaña no mueve el resto de la página
-    function fit() {
-      if (!N) { dims(); return; }
-      var m = 0, i;
-      art.style.minHeight = "";
-      anyCut = false;
-      for (i = 0; i < N; i++) { if (fill(i)) anyCut = true; m = Math.max(m, art.offsetHeight); }
-      fill(cur < 0 ? 0 : cur);
-      art.style.minHeight = m + "px";
-      dims();
-    }
-    function status() {
-      var r = N ? items[cur < 0 ? 0 : cur] : null, f = r ? month(r.fecha) : "";
-      if (!N) {
-        estado.textContent = T("js.comEmpty", "boceto · esperando el primer comentario");
-        pAutor.textContent = T("js.comVos", "vos"); pPts.textContent = T("js.comPtsE", "a tu criterio");
-        pFecha.textContent = T("js.comFechaE", "cuando quieras"); pEstado.textContent = T("js.comEstE", "sin publicar");
-        return;
-      }
-      var short = [T("js.comSt1", "en boceto"), T("js.comSt2", "en diseño"), T("js.comSt3", "publicado")][stageNow - 1];
-      estado.textContent = stageNow < 3 ? short : (f ? T("js.comPubF", "publicado · comentario de Google · {fecha}").replace("{fecha}", f) : T("js.comPub", "publicado · comentario de Google"));
-      pAutor.textContent = r.nombre; pPts.textContent = r.e + " / 5"; pFecha.textContent = f || "—"; pEstado.textContent = short;
-    }
-    function stage(n) { stageNow = n; vent.setAttribute("data-stage", n); status(); }
-    // Boceto, diseño, publicado: las tres etapas por las que pasa cada comentario al abrirse
-    function play() {
-      clearTimeout(t1); clearTimeout(t2);
-      if (RM) { stage(3); return; }
-      stage(1);
-      t1 = setTimeout(function () { stage(2); }, 620);
-      t2 = setTimeout(function () { stage(3); }, 1300);
-    }
-    function show(i, instant) {
-      if (i === cur) return;
-      var was = open;
-      cur = i;
-      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
-      panel.setAttribute("aria-labelledby", tabs[i].id);
-      slug.textContent = pad(i + 1);
+      var r = items[i], ps = r.texto.split(/\n\s*\n/);
+      title(i);
       nEl.textContent = pad(i + 1) + " / " + pad(N);
-      vent.style.setProperty("--t", Math.max(7, Math.min(17, 5.8 + items[i].texto.length * 0.045)) + "s");
-      // La pestaña activa queda a la vista sin mover la página
-      var b = tabs[i], l = b.offsetLeft - tabsEl.offsetLeft;
-      if (l < tabsEl.scrollLeft) tabsEl.scrollLeft = l; else if (l + b.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth) tabsEl.scrollLeft = l + b.offsetWidth - tabsEl.clientWidth;
-      fill(i); dims();
-      if (was && FX && !broken) ST.refresh();
-      if (instant) { clearTimeout(t1); clearTimeout(t2); stage(3); } else play();
+      q.textContent = "";
+      ps.forEach(function (t, k) {
+        t = t.trim();
+        var p = para(t, r.marcas);
+        // Si el comentario termina con el nombre de quien lo escribió, va como firma
+        if (k && k === ps.length - 1 && t === r.nombre) p.className = "hoja__firma";
+        q.appendChild(p);
+      });
+      if (r.texto.length > 600) q.setAttribute("data-len", "l"); else q.removeAttribute("data-len");
+      stars(st, r.e);
+      line.textContent = "";
+      var b = document.createElement("b"); b.textContent = r.e + " / 5"; line.appendChild(b);
+      var f = month(r.fecha);
+      line.appendChild(document.createTextNode(" · Google" + (f ? " · " + f : "")));
+      who.textContent = r.nombre;
+      if (r.proyecto) { var o = document.createElement("span"); o.textContent = " · " + r.proyecto; who.appendChild(o); }
+      // La web que recibió: captura y botón para verla. Sin web o sin captura, el marco no se muestra.
+      ver.hidden = !r.web;
+      if (r.web) ver.href = r.web;
+      var shot = !!(r.web && r.captura);
+      web.hidden = !shot;
+      metaEl.classList.toggle("is-solo", !shot);
+      if (shot) {
+        url.textContent = r.web.replace(/^https:\/\//i, "").replace(/\/$/, "");
+        if (img.getAttribute("src") !== r.captura) img.setAttribute("src", r.captura);
+        img.alt = T("js.comAlt", "Página de {proyecto}").replace("{proyecto}", r.proyecto || r.nombre);
+      }
     }
-
-    /* Pasa solo de un comentario al otro mientras la ventana está a la vista; se detiene apenas alguien elige una pestaña */
-    var auto = !RM && N > 1, seen = false, hold = false, timer = 0, played = false;
-    function arm() {
-      clearTimeout(timer);
-      vent.classList.remove("is-auto");
-      if (!auto || !seen || hold || document.hidden) return;
-      void vent.offsetWidth;
-      vent.classList.add("is-auto");
-      timer = setTimeout(function () { show((cur + 1) % N); arm(); }, parseFloat(vent.style.getPropertyValue("--t")) * 1000);
+    // El marcador se pasa por las frases cuando la hoja está a la vista
+    function trazo() {
+      hoja.classList.remove("is-on");
+      if (!seen) return;
+      if (RM) hoja.classList.add("is-on"); else requestAnimationFrame(function () { requestAnimationFrame(function () { hoja.classList.add("is-on"); }); });
     }
-    function pick(i) { auto = false; arm(); show(i); }
-
-    function tab(i, txt) {
-      var b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");
-      b.type = "button"; b.className = "vent__tab"; b.id = "com-tab-" + (i + 1);
-      b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "com-panel"); b.setAttribute("aria-selected", "false"); b.tabIndex = -1;
-      n.textContent = pad(i + 1); n.setAttribute("aria-hidden", "true"); s.textContent = txt;
-      b.appendChild(n); b.appendChild(s); b.appendChild(document.createElement("i"));
-      tabsEl.appendChild(b); tabs.push(b);
-      return b;
+    function current(i) { rows.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); }
+    function show(i) {
+      i = (i + N) % N;
+      if (i === cur) return i;
+      cur = i;
+      current(i);
+      clearTimeout(busy);
+      if (RM) { fill(i); trazo(); return i; }
+      sw.classList.add("is-out");
+      busy = setTimeout(function () { fill(i); sw.classList.remove("is-out"); trazo(); }, 220);
+      return i;
+    }
+    // La hoja reserva el alto del comentario más largo: cambiar de comentario no mueve la página
+    function fit() {
+      if (!N) return;
+      sw.setAttribute("aria-live", "off");
+      sw.style.minHeight = "";
+      var m = 0;
+      for (var i = 0; i < N; i++) { fill(i); m = Math.max(m, sw.offsetHeight); }
+      fill(cur);
+      if (N > 1 && m) sw.style.minHeight = m + "px";
+      sw.setAttribute("aria-live", "polite");
     }
     function label() {
-      if (N) {
-        var sum = 0; items.forEach(function (r) { sum += r.e; });
-        $("[data-com-avg-n]", sec).textContent = (sum / N).toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-        $("[data-com-avg-t]", sec).textContent = N === 1 ? T("js.comAvg1", "sobre 5 · 1 comentario mostrado") : T("js.comAvgN", "sobre 5 · promedio de los {n} comentarios mostrados").replace("{n}", N);
-        plus.setAttribute("aria-label", T("js.comGo", "Dejar un comentario en Google (se abre en una pestaña nueva)"));
-      } else {
-        $("span", tabs[0]).textContent = T("js.comNew", "Nuevo comentario");
-        slug.textContent = T("js.comSlug", "nuevo");
-        tag.textContent = T("js.comTag", "comentario-{n}").replace("{n}", "01");
-      }
-      status();
+      cnt.textContent = N === 1 ? T("js.comN1", "1 comentario") : T("js.comN", "{n} comentarios").replace("{n}", N);
+      rows.forEach(function (b, i) { stars($(".stars", b), items[i].e); $(".idx__meta", b).textContent = sub(items[i]); });
+      if (!N) title(0);
+    }
+    // Índice: un botón por comentario, con su puntaje
+    function row(r, i) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "idx__b"; b.setAttribute("aria-controls", "com-hoja");
+      var n = document.createElement("span"); n.className = "idx__n mono"; n.textContent = pad(i + 1);
+      var w = document.createElement("span"); w.className = "idx__who"; w.textContent = r.nombre;
+      var s = document.createElement("span"); s.className = "stars"; s.setAttribute("role", "img");
+      var m = document.createElement("span"); m.className = "idx__meta mono";
+      b.appendChild(n); b.appendChild(w); b.appendChild(s); b.appendChild(m);
+      b.addEventListener("click", function () { show(i); });
+      li.appendChild(b); idx.insertBefore(li, libre);
+      rows.push(b);
+    }
+    // Flechas, Inicio y Fin recorren los comentarios desde el índice o desde las flechas de la hoja
+    function key(e) {
+      var k = e.key, to = k === "ArrowRight" || k === "ArrowDown" ? cur + 1 : k === "ArrowLeft" || k === "ArrowUp" ? cur - 1 : k === "Home" ? 0 : k === "End" ? N - 1 : null;
+      if (to === null) return -1;
+      e.preventDefault();
+      return show(to);
     }
 
     $("[data-com-go]", sec).href = go;
@@ -458,55 +461,33 @@
     sec.hidden = false;
     $$("[data-com-nav]").forEach(function (el) { el.hidden = false; });
     menuNums();
-    sec.classList.toggle("is-llena", N > 0);
     $(N ? "[data-com-si]" : "[data-com-no]", sec).hidden = false;
-    art.hidden = false;
+    $(N ? "[data-com-full]" : "[data-com-vacio]", sec).hidden = false;
     if (N) {
-      $("[data-com-avg]", sec).hidden = false;
-      plus.href = go; plus.hidden = false;
-      items.forEach(function (r, i) { tab(i, r.nombre).addEventListener("click", function () { pick(i); }); });
-      // Flechas, Inicio y Fin recorren las pestañas, como en cualquier grupo de pestañas
-      tabsEl.addEventListener("keydown", function (e) {
-        var k = e.key, to = k === "ArrowRight" ? (cur + 1) % N : k === "ArrowLeft" ? (cur - 1 + N) % N : k === "Home" ? 0 : k === "End" ? N - 1 : -1;
-        if (to < 0) return;
-        e.preventDefault(); pick(to); tabs[to].focus();
+      items.forEach(row);
+      current(0);
+      pn.hidden = N < 2;
+      $("[data-com-prev]", sec).addEventListener("click", function () { show(cur - 1); });
+      $("[data-com-next]", sec).addEventListener("click", function () { show(cur + 1); });
+      pn.addEventListener("keydown", key);
+      idx.addEventListener("keydown", function (e) {
+        if (!e.target.closest || !e.target.closest(".idx__b")) return;
+        var to = key(e);
+        if (to > -1) rows[to].focus();
       });
-    } else {
-      var b = tab(0, ""); b.setAttribute("aria-selected", "true"); b.tabIndex = 0;
-      panel.setAttribute("aria-labelledby", b.id);
-      nEl.textContent = "00 / 00";
-      vent.setAttribute("data-stage", "1");
     }
     label();
-    if (N) {
-      fit(); show(0, true);
-      more.addEventListener("click", function () {
-        open = !open;
-        q.classList.toggle("is-clamp", !open);
-        moreLabel(); dims();
-        auto = false; arm();
-        if (FX && !broken) ST.refresh();
-      });
-      ["mouseenter", "focusin"].forEach(function (ev) { vent.addEventListener(ev, function () { hold = true; arm(); }); });
-      ["mouseleave", "focusout"].forEach(function (ev) { vent.addEventListener(ev, function () { hold = false; arm(); }); });
-      document.addEventListener("visibilitychange", arm);
-      // La primera vez que la ventana entra en pantalla, el comentario se arma a la vista
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-        seen = es[0].isIntersecting;
-        if (seen && !played) { played = true; play(); }
-        arm();
-      }, { threshold: 0.3 }).observe(panel);
-    }
-    // Al cambiar el ancho se vuelve a medir el alto reservado y la medida de la caja
+    fit();
+    if (N && !seen) new IntersectionObserver(function (es, io) {
+      if (!es[0].isIntersecting) return;
+      seen = true; io.disconnect(); trazo();
+    }, { threshold: 0.3 }).observe(hoja);
+    else if (N) trazo();
+    // Al cambiar el ancho o llegar la tipografía se vuelve a medir el alto reservado
     var lw = 0;
-    if ("ResizeObserver" in window) new ResizeObserver(function () { var w = panel.offsetWidth; if (w === lw) return; lw = w; fit(); }).observe(panel);
+    if ("ResizeObserver" in window) new ResizeObserver(function () { var w = hoja.offsetWidth; if (w === lw) return; lw = w; fit(); }).observe(hoja);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     comLang = function () { menuNums(); label(); fit(); };
-    // Al entrar: la ventana sube a su lugar
-    comIn = function () {
-      if (RM) return;
-      gsap.from(vent, { y: 56, opacity: 0, duration: 0.9, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: vent, start: "top 88%", once: true } });
-    };
   }
 
   /* ---------- Preloader ---------- */
@@ -745,7 +726,6 @@
     if (!RM) $$(".dato__ico [pathLength]").forEach(function (p) {
       gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: p, start: "top 90%", once: true } });
     });
-    if (comIn) comIn();
     // Más proyectos: la captura se descubre
     $$(".web__img img").forEach(function (img) {
       gsap.fromTo(img, { clipPath: RM ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)", opacity: RM ? 0 : 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1, ease: "power3.inOut", scrollTrigger: { trigger: img, start: "top 88%", once: true } });
@@ -886,7 +866,7 @@
     fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     initScroll(); initNav(); initDialogs(); initPointer(); initPad(); initFaq();
     // Si los comentarios fallan, la sección se oculta y el resto de la página sigue igual
-    try { initComentarios(); } catch (e) { if (window.console) console.error("[LyM] comentarios", e); var cs = $("[data-com]"); if (cs) cs.hidden = true; $$("[data-com-nav]").forEach(function (el) { el.hidden = true; }); menuNums(); comLang = comIn = null; }
+    try { initComentarios(); } catch (e) { if (window.console) console.error("[LyM] comentarios", e); var cs = $("[data-com]"); if (cs) cs.hidden = true; $$("[data-com-nav]").forEach(function (el) { el.hidden = true; }); menuNums(); comLang = null; }
     if (I18N) { I18N.before(langBefore); I18N.on(langAfter); }
     // El botón flotante se corre cuando llegan los enlaces del pie (ahí ya está el de WhatsApp)
     var pg = $(".pie__grid");

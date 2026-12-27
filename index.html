@@ -85,7 +85,7 @@
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261227">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261228">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
@@ -93,12 +93,12 @@
     <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
     <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
     <!-- Idiomas: el español está en la página; inglés y portugués se aplican sin recargar -->
-    <script src="assets/js/i18n.js?v=20261227" defer></script>
+    <script src="assets/js/i18n.js?v=20261228" defer></script>
     <script src="assets/js/lym3d.js?v=20261217" defer></script>
     <script src="assets/js/noche.js?v=20261214" defer></script>
     <script src="assets/js/datos.js?v=20261214" defer></script>
-    <script src="assets/js/resenas.js?v=20261226" defer></script>
-    <script src="assets/js/site.js?v=20261225" defer></script>
+    <script src="assets/js/resenas.js?v=20261228" defer></script>
+    <script src="assets/js/site.js?v=20261228" defer></script>
     <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
@@ -517,72 +517,61 @@
         </section>
       </div>
 
-      <!-- Comentarios del perfil de Google: cada uno se muestra como una página que se boceta, se diseña y se publica
-           dentro de una ventana de navegador. Queda oculta hasta que assets/js/resenas.js tenga el enlace para comentar. -->
+      <!-- Comentarios del perfil de Google: cada uno, textual, en una hoja con su puntaje y la web que hicimos para quien lo escribió.
+           Queda oculta hasta que assets/js/resenas.js tenga el enlace para comentar. -->
       <section id="comentarios" class="com" aria-labelledby="com-t" data-com data-sec="comentarios" hidden>
-        <header class="com__head">
-          <p class="tag mono com__tag" data-rv><span aria-hidden="true">&lt;!--</span><span data-i18n="com.1">Comentarios</span><span aria-hidden="true">--&gt;</span></p>
-          <h2 id="com-t" data-split data-i18n-html="com.2">La última palabra <em>es del cliente.</em></h2>
-          <div class="com__side" data-rv>
-            <p class="com__avg" data-com-avg hidden><b data-com-avg-n></b><span class="mono" data-com-avg-t></span></p>
-            <p class="com__p" data-com-si hidden data-i18n="com.3">Nosotros diseñamos la página; lo que va adentro lo escriben ellos. Son los comentarios de nuestro perfil de Google, copiados tal como llegaron.</p>
-            <p class="com__p" data-com-no hidden data-i18n="com.4">Esta página todavía está en boceto: le falta lo único que no podemos escribir nosotros. Si trabajamos juntos, el primer comentario puede ser el tuyo.</p>
+        <div class="com__l">
+          <header class="com__head">
+            <p class="tag mono" data-rv data-i18n="com.1">Comentarios</p>
+            <h2 id="com-t" data-split data-i18n-html="com.2">Lo escriben <em>ellos.</em></h2>
+            <p class="com__p" data-rv data-com-si hidden data-i18n="com.3">Son los comentarios de nuestro perfil de Google, copiados tal como llegaron, sin tocar una coma. Cada uno viene con la web que hicimos para quien lo escribió.</p>
+            <p class="com__p" data-rv data-com-no hidden data-i18n="com.4">Acá van los comentarios de nuestro perfil de Google, copiados tal como lleguen. Todavía no hay ninguno: si trabajamos juntos, el primero puede ser el tuyo.</p>
+          </header>
+          <div class="com__cta" data-rv>
+            <a class="btn btn--mark" data-mag data-com-go href="#" target="_blank" rel="noopener" data-i18n-html="com.5">Dejar un comentario en Google <span aria-hidden="true">↗</span></a>
+            <a class="btn" data-mag data-com-all href="#" target="_blank" rel="noopener" hidden data-i18n-html="com.6">Ver reseñas en Google <span aria-hidden="true">↗</span></a>
           </div>
-        </header>
-        <div class="vent" data-com-vent data-stage="1">
-          <div class="vent__bar">
-            <span class="vent__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="vent__tabs" data-com-tabs role="tablist" aria-label="Comentarios" data-i18n-attr="aria-label:com.1"></div>
-            <a class="vent__mas" data-com-plus href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">+</span></a>
+          <nav class="idx" aria-label="Índice de comentarios" data-i18n-attr="aria-label:com.7" data-rv>
+            <p class="idx__t mono"><span data-i18n="com.8">Índice</span><span data-com-cnt></span></p>
+            <ol data-com-idx>
+              <li class="idx__libre"><span class="idx__n mono" aria-hidden="true">··</span><span class="idx__who" data-i18n="com.9">Renglón libre</span><span class="idx__meta mono" data-i18n="com.10">Lo escribe el próximo cliente</span></li>
+            </ol>
+          </nav>
+        </div>
+        <article class="hoja" id="com-hoja" aria-labelledby="com-hoja-t" data-rv>
+          <div class="hoja__bar mono">
+            <p class="hoja__src" id="com-hoja-t"><b data-com-tit>Comentario 01</b><span>Google</span></p>
+            <div class="hoja__nav" data-com-pn hidden>
+              <button type="button" class="hoja__b" data-com-prev aria-controls="com-hoja" aria-label="Comentario anterior" data-i18n-attr="aria-label:com.11"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11 3 5 9l6 6"/></svg></button>
+              <span class="hoja__n" data-com-n aria-hidden="true"></span>
+              <button type="button" class="hoja__b" data-com-next aria-controls="com-hoja" aria-label="Comentario siguiente" data-i18n-attr="aria-label:com.12"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="m7 3 6 6-6 6"/></svg></button>
+            </div>
           </div>
-          <div class="vent__dir mono" aria-hidden="true">
-            <p class="vent__url"><i></i><span>lymdesarrolloweb.com.ar/comentarios/</span><b data-com-slug></b></p>
-            <ol class="vent__etapas"><li data-i18n="com.5">Boceto</li><li data-i18n="com.6">Diseño</li><li data-i18n="com.7">Publicado</li></ol>
-          </div>
-          <div class="vent__cuerpo">
-            <div class="lienzo" id="com-panel" role="tabpanel" data-com-panel>
-              <div class="art" data-com-art hidden aria-live="polite">
-                <p class="art__pts" data-com-pts role="img"></p>
-                <div class="sel">
-                  <span class="sel__tag mono" aria-hidden="true"></span>
-                  <i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i>
-                  <div class="art__qw" data-com-qw><blockquote class="art__q" data-com-q></blockquote></div>
-                  <span class="sel__dim mono" aria-hidden="true"></span>
-                  <span class="punt" aria-hidden="true"><svg viewBox="0 0 20 22" width="20" height="22" focusable="false"><path d="M2 1.5v17l4.7-4.2 3 6.6 3-1.4-3-6.4h6.6z"/></svg><b data-com-cur></b></span>
-                </div>
-                <button type="button" class="lnk mono art__more" data-com-more hidden aria-expanded="false"></button>
-                <p class="art__by" data-com-by></p>
+          <div class="hoja__swap" data-com-swap aria-live="polite">
+            <div class="hoja__full" data-com-full hidden>
+              <div class="hoja__body">
+                <blockquote class="hoja__q" data-com-q></blockquote>
+                <span class="hoja__qm" aria-hidden="true">”</span>
               </div>
-              <div class="art art--nuevo" data-com-vacio hidden>
-                <p class="art__pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
-                <div class="sel">
-                  <span class="sel__tag mono" aria-hidden="true"></span>
-                  <i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i><i class="sel__h" aria-hidden="true"></i>
-                  <div class="art__qw"><p class="art__q" data-i18n-html="com.8">Acá va <em>el primer comentario.</em></p></div>
-                  <span class="sel__dim mono" aria-hidden="true"></span>
-                  <span class="punt" aria-hidden="true"><svg viewBox="0 0 20 22" width="20" height="22" focusable="false"><path d="M2 1.5v17l4.7-4.2 3 6.6 3-1.4-3-6.4h6.6z"/></svg><b data-i18n="com.9">Vos</b></span>
+              <div class="hoja__meta" data-com-meta>
+                <div class="hoja__pts">
+                  <span class="stars stars--xl" data-com-stars role="img"></span>
+                  <p class="hoja__line mono" data-com-line></p>
+                  <p class="hoja__who" data-com-who></p>
+                  <a class="btn btn--sm" data-com-ver href="#" target="_blank" rel="noopener" hidden data-i18n-html="com.14">Ver la web <span aria-hidden="true">↗</span></a>
                 </div>
-                <p class="art__wire" aria-hidden="true"><i></i><i></i></p>
+                <figure class="hoja__web" data-com-web hidden>
+                  <div class="hoja__wbar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" data-com-url></span></div>
+                  <div class="hoja__img"><img data-com-img alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+                </figure>
               </div>
             </div>
-            <aside class="insp" aria-label="Datos del comentario" data-i18n-attr="aria-label:com.19">
-              <p class="insp__t mono" data-i18n="com.10">Propiedades</p>
-              <dl class="insp__dl mono">
-                <div><dt data-i18n="com.11">Autor</dt><dd data-com-p-autor></dd></div>
-                <div><dt data-i18n="com.12">Puntaje</dt><dd data-com-p-pts></dd></div>
-                <div><dt data-i18n="com.13">Fecha</dt><dd data-com-p-fecha></dd></div>
-                <div><dt data-i18n="com.14">Fuente</dt><dd>Google</dd></div>
-                <div><dt data-i18n="com.15">Estado</dt><dd data-com-p-estado></dd></div>
-              </dl>
-              <p class="insp__p" data-i18n="com.16">Contá cómo fue trabajar con nosotros. Son dos minutos en Google y ayuda a que otros negocios nos encuentren.</p>
-              <div class="insp__cta">
-                <a class="btn btn--mark" data-mag data-com-go href="#" target="_blank" rel="noopener" data-i18n-html="com.17">Dejar un comentario en Google <span aria-hidden="true">↗</span></a>
-                <a class="btn btn--mark" data-mag data-com-all href="#" target="_blank" rel="noopener" hidden data-i18n-html="com.18">Ver reseñas en Google <span aria-hidden="true">↗</span></a>
-              </div>
-            </aside>
+            <div class="hoja__libre" data-com-vacio hidden>
+              <p class="hoja__lt" data-i18n="com.9">Renglón libre</p>
+              <p class="hoja__ls mono" data-i18n="com.13">El primer comentario lo escribe el próximo cliente</p>
+            </div>
           </div>
-          <p class="vent__pie mono"><i class="vent__led" aria-hidden="true"></i><span aria-hidden="true">&lt;!--</span><span data-com-estado></span><span aria-hidden="true">--&gt;</span><b class="vent__n" data-com-n aria-hidden="true"></b></p>
-        </div>
+        </article>
       </section>
 
       <!-- Rubros: ejemplos, no un límite -->
