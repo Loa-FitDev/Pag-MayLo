@@ -21,7 +21,7 @@
   // Pantallas muy bajas (celular acostado): las escenas no se fijan, todo queda como bloques que se leen de corrido
   var LOW = "(max-height: 540px)";
   var PIN = FX && !mq(LOW), broken = false;
-  var lenis = null, menuOpen = false, hero3d = null, noche = null, capaFig = null;
+  var lenis = null, menuOpen = false, hero3d = null, noche = null;
   var SCRUB = RM ? true : 0.6;
 
   if (FINE) html.classList.add("fine");
@@ -260,6 +260,33 @@
     cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
     size();
     if ("ResizeObserver" in window) new ResizeObserver(size).observe(cv); else window.addEventListener("resize", size);
+  }
+
+  /* ---------- Servicios: cinco pantallas de ejemplo ----------
+     El navegador y la compu se achican enteros para entrar en su columna; en celular no bajan de un tamaño legible
+     y se deslizan de costado. Cada pantalla se mueve sólo mientras está a la vista (con movimiento reducido, quieta en su estado final). */
+  function initServicios() {
+    var sec = $(".srv");
+    if (!sec) return;
+    var fits = $$(".srv-fit", sec), objs = $$(".srv-obj", sec), MIN = 0.66;
+    function fit() {
+      fits.forEach(function (el) {
+        var art = el.firstElementChild, w = parseFloat(el.getAttribute("data-w")) || 0, room = el.parentNode.clientWidth;
+        if (!art || !w || !room) return;
+        var z = Math.min(1, (room - 12) / w), scroll = z < MIN;
+        el.classList.toggle("is-scroll", scroll);
+        art.style.zoom = scroll ? MIN : z;
+      });
+    }
+    fit();
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe($(".srv__mesa", sec) || sec);
+    else window.addEventListener("resize", fit);
+    if (RM) return;
+    if (!("IntersectionObserver" in window)) { objs.forEach(function (o) { o.classList.add("is-live"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting); });
+    }, { threshold: 0.15 });
+    objs.forEach(function (o) { io.observe(o); });
   }
 
   /* ---------- Preguntas ---------- */
@@ -574,79 +601,8 @@
       .set({}, {}, 3.2);
   }
 
-  /* ---------- Cómo trabajamos ---------- */
-  function swap(items, i) { items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); }); }
-  function proceso() {
-    var steps = $$(".proc__steps li"), week = $("[data-week]"), ruler = $("[data-ruler]"), marks = $$(".ruler__s"), cur = -1;
-    var wires = $$(".wire [pathLength]");
-    gsap.set(wires, { strokeDasharray: 1, strokeDashoffset: 1 });
-    gsap.set(ruler, { scaleX: 0 });
-    var tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: ".proc", start: "top top", end: "+=" + (DESK ? 300 : 270) + "%", pin: ".proc__pin", scrub: SCRUB,
-        onUpdate: function (self) {
-          var i = Math.min(3, Math.floor(tl.time() + 0.06));
-          if (i !== cur) {
-            cur = i; swap(steps, i); week.textContent = i + 1;
-            marks.forEach(function (m, k) { m.classList.toggle("is-on", k === i); m.classList.toggle("is-done", k < i); });
-          }
-          gsap.set(ruler, { scaleX: self.progress });
-        }
-      }
-    });
-    // Semana 1: notas de la charla
-    $$(".note").forEach(function (n, i) { tl.fromTo(n, { opacity: 0, y: RM ? 0 : 10 }, { opacity: 1, y: 0, duration: 0.14 }, 0.06 + i * 0.15); });
-    tl.fromTo(".mk--ring path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.2 }, 0.7);
-    // Semana 2: boceto
-    tl.to(".notes", { opacity: 0, duration: 0.16 }, 1.0);
-    tl.to(wires, { strokeDashoffset: 0, duration: 0.42, stagger: 0.045 }, 1.08);
-    // Semana 3: el diseño pasa por encima del boceto
-    tl.fromTo(".design", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.82 }, 2.04);
-    tl.set(".scan", { opacity: 1 }, 2.04).fromTo(".scan", { left: "0%" }, { left: "100%", duration: 0.82 }, 2.04).set(".scan", { opacity: 0 }, 2.87);
-    // Semana 4: sitio publicado. Alguien reserva y llega el aviso.
-    tl.fromTo("[data-url-a]", { opacity: 1 }, { opacity: 0, duration: 0.08 }, 3.02)
-      .fromTo("[data-url-b]", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.1)
-      .fromTo("[data-chip]", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.16)
-      .fromTo(".ptr", { opacity: 0, left: "84%", top: "92%" }, { opacity: 1, left: "15%", top: "68%", duration: 0.26, ease: "power1.inOut" }, 3.12)
-      .to("[data-dbtn]", { scale: 0.9, duration: 0.04 }, 3.38).to("[data-dbtn]", { scale: 1, duration: 0.04 }, 3.42)
-      .fromTo(".noti", { opacity: 0, yPercent: RM ? 0 : -130, rotation: RM ? 0 : -3 }, { opacity: 1, yPercent: 0, rotation: 0, duration: 0.2, ease: "back.out(1.6)" }, 3.46)
-      .fromTo(".noti__ok", { strokeDasharray: 12, strokeDashoffset: 12 }, { strokeDashoffset: 0, duration: 0.1 }, 3.64)
-      .fromTo(".noti__bar", { scaleX: 0 }, { scaleX: 1, duration: 0.2 }, 3.64)
-      .set({}, {}, 4.25);
-  }
-
-  /* ---------- Servicios: seis capas con espesor que arman un solo bloque ---------- */
-  function capas() {
-    var iso = $(".iso__z"), plates = $$(".plate"), list = $(".capas__list"), items = $$(".capas__list > li"), count = $("[data-capa]"), cur = -1;
-    // El alto del texto es el de la capa más larga: sin aire de más entre el texto y la pieza
-    function fit() { var m = 0; items.forEach(function (li) { m = Math.max(m, li.offsetHeight); }); if (m) list.style.minHeight = m + "px"; }
-    list.style.minHeight = ""; fit();
-    // Separación entre capas en proporción al tamaño de la pieza
-    var iw = $(".iso").offsetWidth || 240, gap = iw * 0.074, tight = iw * 0.046, drop = RM ? 0 : iw * 0.8;
-    plates.forEach(function (p, i) { gsap.set(p, { z: i * gap }); });
-    gsap.set(iso, { rotation: -42 });
-    var tl = gsap.timeline({
-      defaults: { ease: "power2.out" },
-      scrollTrigger: {
-        trigger: ".capas", start: "top top", end: "+=" + (DESK ? 340 : 300) + "%", pin: ".capas__pin", scrub: SCRUB,
-        onUpdate: function () {
-          var i = Math.min(5, Math.floor(tl.time() + 0.06));
-          if (i !== cur) { cur = i; swap(items, i); count.textContent = pad(i + 1); plates.forEach(function (p, k) { p.classList.toggle("is-top", k === i); }); if (capaFig) capaFig.show("capa" + i); }
-        }
-      }
-    });
-    plates.forEach(function (p, i) {
-      if (i) tl.fromTo(p, { z: i * gap + drop, opacity: 0 }, { z: i * gap, opacity: 1, duration: 0.7 }, i - 0.05);
-      // Cada capa nueva hace girar un poco la pieza: se ve cómo va tomando cuerpo
-      tl.to(iso, { rotation: -42 + i * 2.4, duration: 0.9, ease: "power1.inOut" }, i);
-    });
-    // Al final las seis capas se aprietan en un bloque único
-    plates.forEach(function (p, i) { tl.to(p, { z: i * tight, duration: 0.5, ease: "power3.inOut" }, 6.05); });
-    tl.to(iso, { rotation: -22, duration: 0.6, ease: "power2.inOut" }, 6.05).set({}, {}, 6.9);
-  }
-
   /* ---------- Proyectos: el celular se navega solo mientras bajás ---------- */
+  function swap(items, i) { items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); }); }
   function casos() {
     $$("[data-caso]").forEach(function (art) {
       var pin = $(".caso__pin", art), imgs = $$(".tel__img", art), feats = $$(".feat li", art), n = $("[data-caso-n]", art);
@@ -718,14 +674,6 @@
       if (Split && !RM) ok = splitIn(el);
       if (!ok) gsap.from(el, { opacity: 0, duration: 0.8, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
-    // Cifras reales, contadas al entrar; el ícono de cada una se dibuja
-    if (!RM) $$("[data-count]").forEach(function (b) {
-      var to = parseInt(b.getAttribute("data-count"), 10), o = { v: 0 };
-      gsap.to(o, { v: to, duration: 1.1, ease: "power2.out", onUpdate: function () { b.textContent = Math.round(o.v); }, scrollTrigger: { trigger: b, start: "top 92%", once: true } });
-    });
-    if (!RM) $$(".dato__ico [pathLength]").forEach(function (p) {
-      gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: p, start: "top 90%", once: true } });
-    });
     // Más proyectos: la captura se descubre
     $$(".web__img img").forEach(function (img) {
       gsap.fromTo(img, { clipPath: RM ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)", opacity: RM ? 0 : 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1, ease: "power3.inOut", scrollTrigger: { trigger: img, start: "top 88%", once: true } });
@@ -738,10 +686,8 @@
   var pins = null;
   function clean() {
     // Cada lista vuelve a su primer paso; la escena, al armarse, marca el que corresponde
-    $$(".proc__steps, .capas__list, .feat").forEach(function (l) { $$(":scope > li", l).forEach(function (e, i) { e.classList.toggle("is-on", !i); }); });
-    $$(".plate").forEach(function (e) { e.classList.remove("is-top"); });
+    $$(".feat").forEach(function (l) { $$(":scope > li", l).forEach(function (e, i) { e.classList.toggle("is-on", !i); }); });
     $$(".mani__l").forEach(function (e) { e.classList.remove("is-past"); });
-    var list = $(".capas__list"); if (list) list.style.minHeight = "";
   }
   function build() {
     DESK = mq("(min-width: 900px)");
@@ -750,7 +696,7 @@
     clean();
     pins = gsap.context(function () {
       safe("inicio", heroPin);
-      if (PIN) { safe("mani", mani); safe("proceso", proceso); safe("capas", capas); safe("casos", casos); safe("rubros", rubros); }
+      if (PIN) { safe("mani", mani); safe("casos", casos); safe("rubros", rubros); }
     });
     if (!PIN) {
       // Sin escenas fijas: el dibujo del manifiesto queda completo y su estado, en "web abierta"
@@ -853,18 +799,11 @@
     var ncv = $("[data-noche]");
     noche = window.Noche && ncv ? window.Noche.create(ncv) : null;
     if (!noche) html.classList.add("no-noche"); else if (!PIN) noche.set(3);   // sin escenas, la imagen completa
-    // Dibujos de las cifras y de las capas de Servicios
-    var D = window.Datos, dn = 0;
-    $$("[data-dato]").forEach(function (c) { if (D && D.create(c, c.getAttribute("data-dato"))) dn++; });
-    if (!dn) html.classList.add("no-datos");
-    var ccv = $("[data-capa-cv]");
-    capaFig = D && ccv ? D.create(ccv, "capa0") : null;
-    if (!capaFig) html.classList.add("no-capafig");
     var pcv = $("[data-pie-3d]");
     if (L3 && pcv) L3.create(pcv, { mode: "pie", dark: true, autostart: true });
     var fit = heroFit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
     fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    initScroll(); initNav(); initDialogs(); initPointer(); initPad(); initFaq();
+    initScroll(); initNav(); initDialogs(); initPointer(); initPad(); initFaq(); initServicios();
     // Si los comentarios fallan, la sección se oculta y el resto de la página sigue igual
     try { initComentarios(); } catch (e) { if (window.console) console.error("[LyM] comentarios", e); var cs = $("[data-com]"); if (cs) cs.hidden = true; $$("[data-com-nav]").forEach(function (el) { el.hidden = true; }); menuNums(); comLang = null; }
     if (I18N) { I18N.before(langBefore); I18N.on(langAfter); }

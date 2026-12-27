@@ -6,12 +6,15 @@ Sitio oficial: https://lymdesarrolloweb.com.ar/
 
 ## Qué hace
 
-- Páginas web y landing pages a medida, pensadas para celular y computadora.
-- Tiendas online y catálogos.
-- Apps instalables (PWA) que funcionan desde el navegador y se pueden instalar en el celular.
-- Sistemas a medida: turnos, pedidos, socios, cuotas, paneles de administración.
-- Bots y automatizaciones (por ejemplo, respuestas y avisos por WhatsApp).
-- Mantenimiento, mejoras y consultoría sobre sitios existentes.
+Todo se hace a medida. Son cinco servicios:
+
+1. Páginas web: el negocio en internet, con qué hace, dónde está y un botón para escribirle. También tiendas online y catálogos.
+2. Apps instalables (PWA) que los clientes instalan en el celular con un toque: turnos, pedidos, pagos o lo que el negocio necesite.
+3. Bots de WhatsApp que responden las preguntas de siempre y toman turnos o pedidos.
+4. Sistemas de gestión para kioscos, almacenes o cualquier local: ventas con lector de código, caja del día, stock, fiado y medios de pago.
+5. Invitaciones digitales para cumpleaños, casamientos y eventos: ubicación, entrada, precios, menú, fotos de la fiesta y pedido de canciones.
+
+Además: mantenimiento, mejoras y consultoría sobre sitios existentes.
 
 ## Cómo trabaja
 

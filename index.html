@@ -85,7 +85,7 @@
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261228">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261229">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
@@ -93,12 +93,11 @@
     <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
     <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
     <!-- Idiomas: el español está en la página; inglés y portugués se aplican sin recargar -->
-    <script src="assets/js/i18n.js?v=20261228" defer></script>
+    <script src="assets/js/i18n.js?v=20261229" defer></script>
     <script src="assets/js/lym3d.js?v=20261217" defer></script>
     <script src="assets/js/noche.js?v=20261214" defer></script>
-    <script src="assets/js/datos.js?v=20261214" defer></script>
     <script src="assets/js/resenas.js?v=20261228" defer></script>
-    <script src="assets/js/site.js?v=20261228" defer></script>
+    <script src="assets/js/site.js?v=20261229" defer></script>
     <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
@@ -119,7 +118,6 @@
       </a>
       <nav class="nav__links" aria-label="Secciones" data-i18n-attr="aria-label:nav.3">
         <a href="#inicio" data-nav-link="inicio" data-i18n="nav.4">Inicio</a>
-        <a href="#proceso" data-nav-link="proceso" data-i18n="nav.5">Cómo trabajamos</a>
         <a href="#servicios" data-nav-link="servicios" data-i18n="nav.6">Servicios</a>
         <a href="#proyectos" data-nav-link="proyectos" data-i18n="nav.7">Proyectos</a>
         <a href="#comentarios" data-nav-link="comentarios" data-com-nav hidden data-i18n="nav.13">Comentarios</a>
@@ -142,14 +140,13 @@
     <nav id="menu" class="menu" aria-label="Secciones" hidden data-i18n-attr="aria-label:menu.1">
       <ol class="menu__list">
         <li><a href="#inicio" data-i18n-html="menu.2"><span class="mono">01</span>Inicio</a></li>
-        <li><a href="#proceso" data-i18n-html="menu.3"><span class="mono">02</span>Cómo trabajamos</a></li>
-        <li><a href="#servicios" data-i18n-html="menu.4"><span class="mono">03</span>Servicios</a></li>
-        <li><a href="#proyectos" data-i18n-html="menu.5"><span class="mono">04</span>Proyectos</a></li>
-        <li data-com-nav hidden><a href="#comentarios" data-i18n-html="menu.11"><span class="mono">05</span>Comentarios</a></li>
-        <li><a href="#rubros" data-i18n-html="menu.6"><span class="mono">05</span>Rubros</a></li>
-        <li><a href="#nosotros" data-i18n-html="menu.7"><span class="mono">06</span>Nosotros</a></li>
-        <li><a href="#preguntas" data-i18n-html="menu.8"><span class="mono">07</span>Preguntas</a></li>
-        <li><a href="#contacto" data-i18n-html="menu.9"><span class="mono">08</span>Contacto</a></li>
+        <li><a href="#servicios" data-i18n-html="menu.4"><span class="mono">02</span>Servicios</a></li>
+        <li><a href="#proyectos" data-i18n-html="menu.5"><span class="mono">03</span>Proyectos</a></li>
+        <li data-com-nav hidden><a href="#comentarios" data-i18n-html="menu.11"><span class="mono">04</span>Comentarios</a></li>
+        <li><a href="#rubros" data-i18n-html="menu.6"><span class="mono">04</span>Rubros</a></li>
+        <li><a href="#nosotros" data-i18n-html="menu.7"><span class="mono">05</span>Nosotros</a></li>
+        <li><a href="#preguntas" data-i18n-html="menu.8"><span class="mono">06</span>Preguntas</a></li>
+        <li><a href="#contacto" data-i18n-html="menu.9"><span class="mono">07</span>Contacto</a></li>
       </ol>
       <div class="lang lang--menu" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
         <button type="button" class="lang__b mono" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
@@ -181,7 +178,7 @@
               <p class="hero__sub" data-i18n-html="hero.7">Somos Loana y Marcos. Diseñamos y programamos <strong>páginas web, apps instalables (PWA), sistemas a medida, bots, tiendas online, automatizaciones</strong> y todo lo que tu negocio necesite.</p>
               <div class="hero__cta">
                 <a class="btn btn--mark" data-mag data-cursor="WhatsApp" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web" target="_blank" rel="noopener" data-i18n-attr="href:wa.href" data-i18n-html="hero.8">Contanos tu idea <span aria-hidden="true">↗</span></a>
-                <a class="lnk mono" href="#proceso" data-i18n-html="hero.9">Mirá cómo trabajamos <span aria-hidden="true">↓</span></a>
+                <a class="lnk mono" href="#servicios" data-i18n-html="hero.9">Mirá lo que hacemos <span aria-hidden="true">↓</span></a>
               </div>
             </div>
           </div>
@@ -203,149 +200,261 @@
         </div>
       </section>
 
-      <!-- Los cuatro datos reales, para leer de un vistazo -->
-      <section class="datos" aria-labelledby="datos-t" data-sec="inicio">
-        <header class="datos__head">
-          <p class="tag mono" data-rv data-i18n="datos.1">Trabajar con nosotros</p>
-          <h2 id="datos-t" data-split data-i18n-html="datos.2">Cuatro cosas que vas a notar <em>desde el primer día.</em></h2>
+      <!-- Servicios: lo que hacemos, cada cosa con su pantalla de ejemplo (las pantallas son decorativas) -->
+      <section id="servicios" class="srv" aria-labelledby="srv-t" data-sec="servicios">
+        <header class="srv__head">
+          <div class="srv__titles">
+            <p class="tag mono" data-rv data-i18n="srv.1">Servicios</p>
+            <h2 id="srv-t" data-split data-i18n-html="srv.2">Esto es lo que podemos hacer. <em>Todo a medida.</em></h2>
+          </div>
+          <div class="srv__cta">
+            <a class="btn btn--mark" data-mag data-cursor="WhatsApp" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web" target="_blank" rel="noopener" data-i18n-attr="href:wa.href" data-i18n-html="srv.3">Contanos qué necesitás <span aria-hidden="true">↗</span></a>
+            <a class="lnk mono" href="#proyectos" data-i18n-html="srv.4">Ver proyectos <span aria-hidden="true">↓</span></a>
+          </div>
         </header>
-        <ul class="datos__grid">
-          <li class="dato" data-rv>
-            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="abierto"></canvas></div>
-            <svg class="dato__ico ico-reloj" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" pathLength="1"></circle><path class="ico__a" d="M32 32V16"></path><path class="ico__b" d="M32 32l10 6"></path><circle class="ico__f" cx="32" cy="32" r="3"></circle></svg>
-            <p class="dato__n"><b data-count="24">24</b><span data-i18n="datos.3">hs</span></p>
-            <h3 data-i18n="datos.4">Tu web atiende sola</h3>
-            <p class="dato__t" data-i18n="datos.5">De día, de noche y los feriados. Muestra lo que hacés, responde lo de siempre y toma pedidos mientras vos descansás.</p>
+
+        <ul class="srv__mesa">
+          <!-- 01 · Página web -->
+          <li class="srv-item srv-item--web" data-rv>
+            <div class="srv-obj srv-fit" data-w="640" aria-hidden="true">
+              <div class="srv-br">
+                <div class="srv-br__top">
+                  <span class="srv-br__dots"><i></i><i></i><i></i></span>
+                  <span class="srv-br__url"><svg viewBox="0 0 10 10"><path d="M2 4.5V3a3 3 0 0 1 6 0v1.5h.5V10h-7V4.5zm1.3 0h3.4V3a1.7 1.7 0 0 0-3.4 0z"/></svg>tunegocio.com.ar</span>
+                </div>
+                <div class="srv-br__pg">
+                  <div class="srv-w-nav">
+                    <span class="srv-w-logo"><i></i>Cabañas del Río</span>
+                    <span class="srv-w-links"><span>Cabañas</span><span>Tarifas</span><span>Cómo llegar</span></span>
+                    <span class="srv-w-btn">Reservar</span>
+                  </div>
+                  <div class="srv-w-hero">
+                    <div>
+                      <h4>Descansá a orillas <em>del río.</em></h4>
+                      <p>Cabañas para 2 a 6 personas, con pileta, parrilla y desayuno incluido.</p>
+                      <p class="srv-w-ctas"><span>Ver cabañas</span><span>Consultar fechas</span></p>
+                    </div>
+                    <div class="srv-w-img">
+                      <svg viewBox="0 0 300 168" preserveAspectRatio="xMidYMid slice">
+                        <defs><linearGradient id="srv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C98B"/><stop offset="1" stop-color="#F3E6CF"/></linearGradient></defs>
+                        <rect width="300" height="168" fill="url(#srv-sky)"/>
+                        <circle cx="226" cy="58" r="20" fill="#F59E4A"/>
+                        <path d="M0 108 C60 76 120 96 170 84 S260 70 300 88 V168 H0z" fill="#7FA77F"/>
+                        <path d="M0 126 C70 108 150 124 300 110 V168 H0z" fill="#4F7F5C"/>
+                        <path d="M0 146 C80 138 180 150 300 140 V168 H0z" fill="#6BA3C7"/>
+                        <path d="M0 152 C90 146 170 156 300 150" stroke="#BFE0F0" stroke-width="2" fill="none"/>
+                        <g transform="translate(78 92)"><path d="M0 26 L22 6 L44 26z" fill="#8B4A2B"/><rect x="5" y="25" width="34" height="22" fill="#C98A5B"/><rect x="18" y="32" width="9" height="15" fill="#5A2F1B"/><rect x="29" y="30" width="7" height="7" fill="#FCE6B5"/></g>
+                        <g fill="#2F5A3F"><path d="M40 122 l10 -34 l10 34z"/><path d="M150 120 l8 -28 l8 28z"/><path d="M168 122 l9 -32 l9 32z"/></g>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="srv-w-cards">
+                    <div class="srv-w-card"><svg viewBox="0 0 120 52" preserveAspectRatio="none"><rect width="120" height="52" fill="#DCE9D5"/><path d="M0 40 C40 28 80 44 120 34 V52 H0z" fill="#7FA77F"/><path d="M44 36 l16 -14 l16 14z" fill="#8B4A2B"/><rect x="48" y="35" width="24" height="12" fill="#C98A5B"/></svg><p><b>Sauce</b><span>2 pers.</span></p></div>
+                    <div class="srv-w-card"><svg viewBox="0 0 120 52" preserveAspectRatio="none"><rect width="120" height="52" fill="#CFE3EF"/><rect x="18" y="26" width="84" height="18" rx="3" fill="#6BA3C7"/><path d="M24 34 h20 M54 38 h26" stroke="#E6F4FB" stroke-width="2"/></svg><p><b>Pileta</b><span>climatizada</span></p></div>
+                    <div class="srv-w-card"><svg viewBox="0 0 120 52" preserveAspectRatio="none"><rect width="120" height="52" fill="#F3E2C8"/><circle cx="44" cy="28" r="12" fill="#fff"/><circle cx="44" cy="28" r="7" fill="#F2B45A"/><rect x="66" y="18" width="10" height="20" rx="3" fill="#8B4A2B"/></svg><p><b>Desayuno</b><span>incluido</span></p></div>
+                  </div>
+                  <span class="srv-w-wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg></span>
+                  <svg class="srv-w-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#13285A" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="srv-item__cap">
+              <p class="srv-item__n">01</p>
+              <h3 data-i18n-html="srv.5">Páginas <em>web</em></h3>
+              <p class="srv-item__t" data-i18n="srv.6">Tu negocio en internet: qué hacés, dónde estás y un botón para que te escriban. También tiendas online.</p>
+            </div>
           </li>
-          <li class="dato" data-rv>
-            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="respuesta"></canvas></div>
-            <svg class="dato__ico ico-chat" aria-hidden="true" viewBox="0 0 64 64"><path pathLength="1" d="M10 14h44v30H30l-12 9v-9h-8z"></path><circle class="ico__f ico__d1" cx="22" cy="29" r="3"></circle><circle class="ico__f ico__d2" cx="32" cy="29" r="3"></circle><circle class="ico__f ico__d3" cx="42" cy="29" r="3"></circle></svg>
-            <p class="dato__n">30–<b data-count="60">60</b><span data-i18n="datos.6">min</span></p>
-            <h3 data-i18n="datos.7">Te respondemos rápido</h3>
-            <p class="dato__t" data-i18n="datos.8">Nos escribís por WhatsApp y, en horario de atención, en menos de una hora tenés respuesta de una persona.</p>
+
+          <!-- 02 · App -->
+          <li class="srv-item srv-item--app" data-rv>
+            <div class="srv-obj" aria-hidden="true">
+              <div class="srv-phone"><span class="srv-phone__isl"></span>
+                <div class="srv-phone__sc srv-ap">
+                  <div class="srv-sbar"><span>9:41</span><span class="srv-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                  <div class="srv-toast"><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i><span><b>Turno confirmado</b>Mié 11 · 10:30 con Juli</span></div>
+                  <div class="srv-ap__in">
+                    <div class="srv-ap__hi"><span><small>Hola, Caro</small><b>Reservá tu turno</b></span><span class="srv-ava">CA</span></div>
+                    <div class="srv-ap__svc"><i><svg viewBox="0 0 16 16"><circle cx="4" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><path d="M5.6 10.4L13 2M10.4 10.4L3 2"/></svg></i><span><b>Corte + barba</b>45 min · $9.000</span></div>
+                    <p class="srv-ap__lbl">Elegí el día</p>
+                    <div class="srv-ap__days"><span>Lun<b>9</b></span><span>Mar<b>10</b></span><span class="on">Mié<b>11</b></span><span>Jue<b>12</b></span><span>Vie<b>13</b></span></div>
+                    <p class="srv-ap__lbl">Horarios libres</p>
+                    <div class="srv-ap__slots"><span class="x">09:00</span><span>09:45</span><span class="on">10:30</span><span>11:15</span><span class="x">12:00</span><span>16:00</span></div>
+                    <p class="srv-ap__go">Confirmar turno</p>
+                  </div>
+                  <div class="srv-ap__tabs">
+                    <span class="on"><svg viewBox="0 0 20 20"><path d="M3 9l7-6 7 6v8H3z"/></svg></span>
+                    <span><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></span>
+                    <span><svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h8"/></svg></span>
+                    <span><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="srv-item__cap">
+              <p class="srv-item__n">02</p>
+              <h3 data-i18n="srv.7">Apps</h3>
+              <p class="srv-item__t" data-i18n="srv.8">Tus clientes la instalan en el celu con un toque: turnos, pedidos, pagos o lo que tu negocio necesite.</p>
+            </div>
           </li>
-          <li class="dato" data-rv>
-            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="semanas"></canvas></div>
-            <svg class="dato__ico ico-cal" aria-hidden="true" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" pathLength="1"></rect><path d="M10 25h44M21 9v9M43 9v9"></path><rect class="ico__f ico__w1" x="16" y="31" width="7" height="7"></rect><rect class="ico__f ico__w2" x="27" y="31" width="7" height="7"></rect><rect class="ico__f ico__w3" x="38" y="31" width="7" height="7"></rect><rect class="ico__f ico__w4" x="16" y="42" width="7" height="7"></rect></svg>
-            <p class="dato__n">~<b data-count="4">4</b><span data-i18n="datos.9">semanas</span></p>
-            <h3 data-i18n="datos.10">Lista en un mes</h3>
-            <p class="dato__t" data-i18n="datos.11">Ese es el tiempo habitual entre la primera charla y tu web publicada. Y vas viendo el avance en cada paso.</p>
+
+          <!-- 03 · Bot de WhatsApp -->
+          <li class="srv-item srv-item--bot" data-rv>
+            <div class="srv-obj" aria-hidden="true">
+              <div class="srv-phone"><span class="srv-phone__isl"></span>
+                <div class="srv-phone__sc srv-wa">
+                  <div class="srv-sbar"><span>9:41</span><span class="srv-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                  <div class="srv-wa__h"><svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5"/></svg><span class="srv-ava">TN</span><span class="srv-wa__who"><b>Tu negocio</b><small>Bot · en línea</small></span></div>
+                  <div class="srv-wa__chat">
+                    <p class="srv-bb srv-bb--yo">Hola! ¿Tienen turno para mañana?<small>10:02 ✓✓</small></p>
+                    <p class="srv-bb srv-bb--bot">¡Hola! Soy el asistente de Tu negocio. Mañana tengo libre:<small>10:02</small></p>
+                    <p class="srv-qr"><span>10:30</span><span class="srv-s4">12:00</span><span>17:15</span></p>
+                    <p class="srv-bb srv-bb--yo srv-s1">12:00<small>10:03 ✓✓</small></p>
+                    <p class="srv-typing srv-s2"><i></i><i></i><i></i></p>
+                    <p class="srv-bb srv-bb--bot srv-s3">Listo, te anoté mañana a las 12:00. Te aviso un rato antes.<small>10:03</small></p>
+                  </div>
+                  <div class="srv-wa__in"><span>Mensaje</span><i><svg viewBox="0 0 14 14"><rect x="5" y="1" width="4" height="8" rx="2"/><path d="M3 7a4 4 0 0 0 8 0h1a5 5 0 0 1-4.5 5V14h-1v-2A5 5 0 0 1 2 7z"/></svg></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="srv-item__cap">
+              <p class="srv-item__n">03</p>
+              <h3 data-i18n-html="srv.9">Bots <em>de WhatsApp</em></h3>
+              <p class="srv-item__t" data-i18n="srv.10">Responden lo de siempre y toman turnos o pedidos mientras vos trabajás.</p>
+            </div>
           </li>
-          <li class="dato" data-rv>
-            <div class="dato__fig" aria-hidden="true"><canvas class="dato__cv" data-dato="online"></canvas></div>
-            <svg class="dato__ico ico-pin" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" pathLength="1"></circle><path d="M8 32h48M32 8c-9 7-9 41 0 48M32 8c9 7 9 41 0 48"></path><circle class="ico__f" cx="41" cy="24" r="4"></circle><circle class="ico__ring" cx="41" cy="24" r="4"></circle></svg>
-            <p class="dato__n"><b data-count="100">100</b><span data-i18n="datos.12">% online</span></p>
-            <h3 data-i18n="datos.13">Estés donde estés</h3>
-            <p class="dato__t" data-i18n="datos.14">Trabajamos por WhatsApp y videollamada con negocios de todo el país y del exterior. No hace falta que vengas.</p>
+
+          <!-- 04 · Sistema de gestión -->
+          <li class="srv-item srv-item--pos" data-rv>
+            <div class="srv-obj srv-fit" data-w="818" aria-hidden="true">
+              <div class="srv-lap">
+                <div class="srv-lap__lid">
+                  <div class="srv-pos">
+                    <div class="srv-pos__top">
+                      <span class="srv-pos__logo"><i>K</i>Kiosco · Caja 1</span>
+                      <span class="srv-pos__tabs"><span class="on">Venta</span><span>Stock</span><span>Clientes</span><span>Caja</span></span>
+                      <span class="srv-pos__me">Turno mañana · 10:42 <span class="srv-ava">LV</span></span>
+                    </div>
+                    <div class="srv-pos__body">
+                      <div class="srv-pos__l">
+                        <div class="srv-pos__search"><svg viewBox="0 0 18 14"><rect x="0" y="0" width="1.5" height="14"/><rect x="3" y="0" width="1" height="14"/><rect x="5.5" y="0" width="2" height="14"/><rect x="9" y="0" width="1" height="14"/><rect x="11.5" y="0" width="1.5" height="14"/><rect x="14.5" y="0" width="1" height="14"/><rect x="16.5" y="0" width="1.5" height="14"/></svg>Escaneá el código o buscá un producto…<kbd>F2</kbd></div>
+                        <div class="srv-pos__chips"><span class="on">Todo</span><span>Bebidas</span><span>Golosinas</span><span>Galletitas</span><span>Almacén</span><span>Limpieza</span></div>
+                        <div class="srv-pos__grid">
+                          <div class="srv-prod" style="--c:#FDE3E1"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><path d="M10 2h6v3l2 3v15a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V8l2-3z" fill="#D7261E"/><rect x="8" y="11" width="10" height="5" fill="#fff"/></svg></div><p>Gaseosa cola 500 ml<b>$1.800</b></p></div>
+                          <div class="srv-prod" style="--c:#E1F0FB"><span class="srv-prod__low">Quedan 3</span><div class="srv-prod__img"><svg viewBox="0 0 26 26"><path d="M10 1h6v3l2 3v16a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V7l2-3z" fill="#8CC6EC"/><rect x="8" y="12" width="10" height="5" fill="#1F6FB5"/></svg></div><p>Agua mineral 1,5 L<b>$1.500</b></p></div>
+                          <div class="srv-prod" style="--c:#F3E6DA"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><ellipse cx="13" cy="15" rx="10" ry="6" fill="#5A3420"/><ellipse cx="13" cy="12" rx="10" ry="6" fill="#7A4A2D"/><path d="M6 11c3 2 11 2 14 0" stroke="#E9D3B5" stroke-width="1.5" fill="none"/></svg></div><p>Alfajor triple<b>$1.200</b></p></div>
+                          <div class="srv-prod is-hit" style="--c:#EFE3F7"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><rect x="4" y="6" width="18" height="14" rx="2" fill="#6B2F8F"/><path d="M4 10h18M4 14h18M10 6v14M16 6v14" stroke="#4E1F6B" stroke-width="1"/></svg></div><p>Chocolate 100 g<b>$2.800</b></p></div>
+                          <div class="srv-prod" style="--c:#FFF3D6"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><path d="M6 4h14l-2 18H8z" fill="#F2B233"/><path d="M9 9h8" stroke="#C4321C" stroke-width="3"/></svg></div><p>Papas fritas 80 g<b>$2.100</b></p></div>
+                          <div class="srv-prod" style="--c:#E3F4E8"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><rect x="5" y="7" width="16" height="12" rx="3" fill="#3BA55C"/><path d="M9 13h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><p>Chicles menta<b>$600</b></p></div>
+                          <div class="srv-prod" style="--c:#F5ECDD"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><circle cx="9" cy="13" r="6" fill="#C98A4B"/><circle cx="17" cy="13" r="6" fill="#B8763A"/><circle cx="17" cy="13" r="2" fill="#8B5124"/></svg></div><p>Galletitas surtidas<b>$1.400</b></p></div>
+                          <div class="srv-prod" style="--c:#E4E9F7"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><rect x="8" y="2" width="10" height="22" rx="3" fill="#1D2A6B"/><path d="M10 9l4-3-1 5 3-1-4 7 1-5-3 1z" fill="#FFD23F"/></svg></div><p>Energizante 473 ml<b>$2.600</b></p></div>
+                          <div class="srv-prod" style="--c:#F7EEDC"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><rect x="6" y="5" width="14" height="17" rx="2" fill="#E3C27A"/><rect x="6" y="10" width="14" height="6" fill="#2F6B3A"/></svg></div><p>Yerba 500 g<b>$3.200</b></p></div>
+                          <div class="srv-prod" style="--c:#FBE7D9"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><rect x="4" y="9" width="18" height="8" rx="2" fill="#C98A4B"/><path d="M7 13h12" stroke="#F3D9A8" stroke-width="2" stroke-dasharray="2 2"/></svg></div><p>Turrón de maní<b>$350</b></p></div>
+                          <div class="srv-prod" style="--c:#FFF0E0"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><rect x="7" y="4" width="12" height="18" rx="1.5" fill="#F28C28"/><circle cx="13" cy="12" r="3.5" fill="#FFE1B8"/></svg></div><p>Jugo en polvo<b>$450</b></p></div>
+                          <div class="srv-prod" style="--c:#E3EEF9"><div class="srv-prod__img"><svg viewBox="0 0 26 26"><path d="M9 3h6v3l3 3v13a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V9l3-3z" fill="#fff" stroke="#5B8DC9" stroke-width="1.5"/><rect x="8" y="13" width="10" height="5" fill="#5B8DC9"/></svg></div><p>Lavandina 1 L<b>$1.100</b></p></div>
+                        </div>
+                        <div class="srv-pos__foot">
+                          <div><span>Caja del día</span><b>$186.450 · 63 ventas</b></div>
+                          <div class="warn"><span>Stock bajo</span><b>Agua 1,5 L · reponer</b></div>
+                        </div>
+                      </div>
+                      <div class="srv-pos__r">
+                        <p class="srv-tk__h">Ticket 0148 <span>Consumidor final</span></p>
+                        <ul class="srv-tk">
+                          <li><em>2</em><span>Gaseosa cola 500 ml</span><span>$3.600</span></li>
+                          <li><em>1</em><span>Alfajor triple</span><span>$1.200</span></li>
+                          <li><em>1</em><span>Papas fritas 80 g</span><span>$2.100</span></li>
+                          <li class="is-new"><em>1</em><span>Chocolate 100 g</span><span>$2.800</span></li>
+                        </ul>
+                        <p class="srv-tk__sum"><span>Total</span><span><span class="srv-tot srv-tot--a">$6.900</span><span class="srv-tot srv-tot--b">$9.700</span></span></p>
+                        <div class="srv-pay">
+                          <span style="--c:#12A36A">Efectivo</span>
+                          <span style="--c:#3B82F6">Débito</span>
+                          <span class="on" style="--c:#00A6E0">QR · Mercado Pago</span>
+                          <span style="--c:#F2A93B">Fiado · cta. cte.</span>
+                        </div>
+                        <p class="srv-cobrar">Cobrar</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="srv-lap__base"></div>
+              </div>
+            </div>
+            <div class="srv-item__cap">
+              <p class="srv-item__n">04</p>
+              <h3 data-i18n-html="srv.11">Sistemas <em>de gestión</em></h3>
+              <p class="srv-item__t" data-i18n="srv.12">Para kioscos, almacenes o cualquier local: ventas con lector de código, caja del día, stock, fiado y medios de pago, en un solo lugar.</p>
+            </div>
+          </li>
+
+          <!-- 05 · Invitación digital -->
+          <li class="srv-item srv-item--inv" data-rv>
+            <div class="srv-obj" aria-hidden="true">
+              <div class="srv-phone"><span class="srv-phone__isl"></span>
+                <div class="srv-phone__sc srv-inv">
+                  <div class="srv-sbar"><span>9:41</span><span class="srv-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                  <div class="srv-inv__feed">
+                    <div class="srv-inv__hero">
+                      <svg viewBox="0 0 120 26"><path d="M10 13h38M72 13h38" stroke="#B8873B"/><g fill="#7C9A6E"><ellipse cx="54" cy="9" rx="5" ry="2.5" transform="rotate(-30 54 9)"/><ellipse cx="66" cy="9" rx="5" ry="2.5" transform="rotate(30 66 9)"/></g><circle cx="60" cy="14" r="4" fill="#D98C6A"/></svg>
+                      <p class="srv-inv__k">Nos casamos</p>
+                      <p class="srv-inv__n">Sofi &amp; Nico</p>
+                      <p class="srv-inv__d">Sábado 14 de marzo · 20:30 h</p>
+                      <div class="srv-inv__cd"><span><b>47</b>días</span><span><b>06</b>horas</span><span><b>12</b>min</span></div>
+                    </div>
+                    <div class="srv-ic">
+                      <h5><svg viewBox="0 0 14 14"><path d="M7 13s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C2.5 8.8 7 13 7 13z"/><circle cx="7" cy="5.5" r="1.5"/></svg>Ubicación</h5>
+                      <div class="srv-ic__map"><svg viewBox="0 0 200 82" preserveAspectRatio="xMidYMid slice"><rect width="200" height="82" fill="#E8E4D6"/><path d="M0 60 C50 50 90 70 200 52" stroke="#A9CBE0" stroke-width="10" fill="none"/><path d="M0 22h200M60 0v82M140 0v82" stroke="#fff" stroke-width="5"/><path d="M0 40 L200 30" stroke="#F4D48A" stroke-width="6"/><rect x="70" y="4" width="26" height="12" fill="#CFE0C2"/><rect x="150" y="62" width="30" height="16" fill="#CFE0C2"/><path d="M118 34c0-6 9-6 9 0 0 5-4.5 10-4.5 10S118 39 118 34z" fill="#D9482B"/><circle cx="122.5" cy="34" r="1.8" fill="#fff"/></svg></div>
+                      <div class="srv-ic__row"><span><b>Salón Los Aromos</b><br>Ruta 11, km 3</span><span class="srv-pill">Cómo llegar</span></div>
+                    </div>
+                    <div class="srv-ic">
+                      <h5><svg viewBox="0 0 14 14"><path d="M1 4h12v2a1.5 1.5 0 0 0 0 3v2H1V9a1.5 1.5 0 0 0 0-3z"/></svg>Tu entrada</h5>
+                      <div class="srv-ic__qr">
+                        <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><g fill="#23402F"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/></g><g fill="#fff"><path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/></g><g fill="#23402F"><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h3v1H9zM8 5h1v3H8zM10 6h2v2h-2zM12 8h2v1h-2zM0 8h2v1H0zM3 9h3v1H3zM8 10h3v1H8zM14 9h1v3h-1zM16 8h3v1h-3zM19 10h2v2h-2zM12 12h2v2h-2zM9 13h2v2H9zM15 14h3v1h-3zM8 16h1v3H8zM10 17h3v1h-3zM14 16h1v2h-1zM16 17h2v2h-2zM19 15h2v1h-2zM11 19h2v2h-2zM15 20h3v1h-3zM19 18h1v3h-1z"/></g></svg>
+                        <span><b>Mesa 7 · 2 lugares</b><br>Mostralo en la puerta.</span>
+                      </div>
+                      <p class="srv-pill">Confirmar asistencia</p>
+                    </div>
+                    <div class="srv-ic">
+                      <h5><svg viewBox="0 0 14 14"><rect x="1" y="3" width="12" height="8" rx="1.5"/><path d="M1 6h12"/></svg>Tarjeta</h5>
+                      <p class="srv-ic__pr"><span>Adultos</span><b>$45.000</b></p>
+                      <p class="srv-ic__pr"><span>Menores de 12</span><b>$25.000</b></p>
+                      <p class="srv-ic__alias"><span>Alias: sofi.nico.boda</span><svg viewBox="0 0 12 12"><rect x="1" y="3" width="7" height="8" rx="1"/><path d="M4 3V1h7v8H8"/></svg></p>
+                    </div>
+                    <div class="srv-ic srv-ic__menu">
+                      <h5><svg viewBox="0 0 14 14"><path d="M3 1v5a2 2 0 0 0 4 0V1M5 6v7M10 1c-1.5 1-2 3-2 5h2v7"/></svg>Menú</h5>
+                      <p><b>Recepción</b>Bocaditos y tablas de quesos</p>
+                      <p><b>Principal</b>Lomo con papas rústicas · opción vegetariana</p>
+                      <p><b>Postre</b>Mesa dulce y torta</p>
+                    </div>
+                    <div class="srv-ic">
+                      <h5><svg viewBox="0 0 14 14"><rect x="1" y="3" width="12" height="9" rx="1.5"/><circle cx="7" cy="7.5" r="2.5"/><path d="M5 3l1-2h2l1 2"/></svg>Fotos de la fiesta</h5>
+                      <div class="srv-ic__ph">
+                        <svg viewBox="0 0 60 52" preserveAspectRatio="none"><rect width="60" height="52" fill="#2C3E5C"/><g fill="#F2C14E"><circle cx="10" cy="10" r="2"/><circle cx="48" cy="8" r="1.5"/><circle cx="30" cy="6" r="1.5"/></g><path d="M22 44l4-22h8l4 22" fill="none" stroke="#F6EFE4" stroke-width="2"/></svg>
+                        <svg viewBox="0 0 60 52" preserveAspectRatio="none"><rect width="60" height="52" fill="#E9B8A6"/><circle cx="22" cy="24" r="8" fill="#8A4F3A"/><circle cx="38" cy="24" r="8" fill="#5A3A2E"/><path d="M10 52c2-12 22-12 24 0M26 52c2-12 22-12 24 0" fill="#F6EFE4"/></svg>
+                        <svg viewBox="0 0 60 52" preserveAspectRatio="none"><rect width="60" height="52" fill="#7C9A6E"/><path d="M20 14l6 14h-12zM40 14l6 14h-12z" fill="#F6EFE4" opacity=".9"/><path d="M20 28v12M40 28v12M14 40h12M34 40h12" stroke="#F6EFE4" stroke-width="2"/></svg>
+                        <svg viewBox="0 0 60 52" preserveAspectRatio="none"><rect width="60" height="52" fill="#5B2D4E"/><g fill="#FF8FB1"><rect x="8" y="8" width="3" height="6" transform="rotate(20 9 11)"/><rect x="40" y="12" width="3" height="6" transform="rotate(-30 41 15)"/></g><g fill="#7FD1E8"><rect x="26" y="6" width="3" height="6"/><rect x="48" y="30" width="3" height="6" transform="rotate(40 49 33)"/></g><circle cx="30" cy="34" r="9" fill="#F2C14E"/></svg>
+                        <svg viewBox="0 0 60 52" preserveAspectRatio="none"><rect width="60" height="52" fill="#F3E2C8"/><rect x="16" y="22" width="28" height="22" fill="#fff"/><rect x="20" y="12" width="20" height="10" fill="#fff"/><path d="M30 6v6" stroke="#D98C6A" stroke-width="2"/></svg>
+                        <svg viewBox="0 0 60 52" preserveAspectRatio="none"><rect width="60" height="52" fill="#1E2B3A"/><circle cx="30" cy="22" r="12" fill="none" stroke="#B8873B" stroke-width="2"/><g stroke="#F2C14E" stroke-width="1.5"><path d="M30 4v4M30 36v4M12 22h4M44 22h4"/></g></svg>
+                      </div>
+                    </div>
+                    <div class="srv-ic">
+                      <h5><svg viewBox="0 0 14 14"><path d="M5 11V2l7-1v9"/><circle cx="3.5" cy="11" r="1.8"/><circle cx="10.5" cy="10" r="1.8"/></svg>Pedí tu canción</h5>
+                      <p class="srv-ic__song"><i><svg viewBox="0 0 8 8"><path d="M1 0l7 4-7 4z"/></svg></i><span>Puente<small>Gustavo Cerati</small></span><em>♥ 14</em></p>
+                      <p class="srv-ic__song"><i><svg viewBox="0 0 8 8"><path d="M1 0l7 4-7 4z"/></svg></i><span>Mil horas<small>Los Abuelos de la Nada</small></span><em>♥ 11</em></p>
+                      <p class="srv-ic__song"><i><svg viewBox="0 0 8 8"><path d="M1 0l7 4-7 4z"/></svg></i><span>Fanático<small>Lali</small></span><em>♥ 9</em></p>
+                      <p class="srv-ic__ask">¿Qué tema no puede faltar?</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="srv-item__cap">
+              <p class="srv-item__n">05</p>
+              <h3 data-i18n-html="srv.13">Invitaciones <em>digitales</em></h3>
+              <p class="srv-item__t" data-i18n="srv.14">Para cumpleaños, casamientos y eventos: ubicación, entrada, precios, menú, las fotos de la fiesta y la música que querés que pasen.</p>
+            </div>
           </li>
         </ul>
-      </section>
-
-      <!-- Cómo trabajamos: una pantalla fija que pasa de charla a sitio publicado -->
-      <section id="proceso" class="proc" data-sec="proceso">
-        <div class="proc__pin">
-          <div class="proc__text">
-            <p class="tag mono" data-i18n="proc.1">Cómo trabajamos</p>
-            <h2 class="proc__h" data-i18n-html="proc.2">Así se hace tu web, <em>semana a semana.</em></h2>
-            <p class="proc__week" aria-hidden="true"><span class="mono" data-i18n="proc.3">Semana</span><b data-week>1</b><span class="mono" data-i18n="proc.4">de ~4</span></p>
-            <ol class="proc__steps">
-              <li class="is-on"><h3 data-i18n-html="proc.5"><span class="mono">Semana 1</span>Charla</h3><p data-i18n="proc.6">Nos contás tu idea y tu negocio. Preguntamos mucho, anotamos todo y definimos qué tiene que lograr tu web.</p></li>
-              <li><h3 data-i18n-html="proc.7"><span class="mono">Semana 2</span>Boceto</h3><p data-i18n="proc.8">Te mostramos un primer boceto para que veas cómo quedaría antes de escribir una sola línea de código.</p></li>
-              <li><h3 data-i18n-html="proc.9"><span class="mono">Semana 3</span>Desarrollo</h3><p data-i18n="proc.10">El boceto se vuelve diseño y el diseño, código: tu web completa, rápida y lista para cualquier pantalla.</p></li>
-              <li><h3 data-i18n-html="proc.11"><span class="mono">Semana 4</span>Revisión y publicación</h3><p data-i18n="proc.12">Repasamos juntos cada detalle, ajustamos lo que haga falta y la publicamos. Desde ahí, atiende sola.</p></li>
-            </ol>
-          </div>
-          <div class="board">
-            <div class="board__chrome">
-              <span class="board__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="board__url mono"><span data-url-a data-i18n="proc.13">boceto-sin-título</span><span data-url-b>tunegocio.com.ar</span></span>
-              <span class="board__chip mono" data-chip data-i18n-html="proc.14"><i></i>En línea</span>
-            </div>
-            <div class="board__body">
-              <!-- Semana 1: notas de la charla -->
-              <div class="notes" aria-hidden="true">
-                <p class="note" style="--nx:8%;--ny:12%" data-i18n="proc.15">¿Qué hace tu negocio?</p>
-                <p class="note" style="--nx:50%;--ny:26%" data-i18n="proc.16">¿Quién te busca?</p>
-                <p class="note note--pick" style="--nx:14%;--ny:48%"><span data-i18n="proc.17">Turnos online</span>
-                  <svg class="mk mk--ring" viewBox="0 0 200 80" preserveAspectRatio="none"><path pathLength="1" d="M18 42 C 16 14, 80 6, 130 8 S 196 22, 186 46 S 120 76, 70 72 S 10 64, 22 34"></path></svg>
-                </p>
-                <p class="note" style="--nx:36%;--ny:66%" data-i18n="proc.18">Que se vea bien en el celu</p>
-                <p class="note note--s mono" style="--nx:9%;--ny:82%" data-i18n="proc.19">→ fotos del local · logo · horarios</p>
-              </div>
-              <!-- Semana 2: boceto -->
-              <svg class="wire" aria-hidden="true" viewBox="0 0 400 280" preserveAspectRatio="none">
-                <g>
-                  <rect pathLength="1" x="20" y="12" width="60" height="20"></rect>
-                  <path pathLength="1" d="M250 22h30M295 22h30M340 22h40"></path>
-                  <rect pathLength="1" x="20" y="60" width="190" height="24"></rect>
-                  <rect pathLength="1" x="20" y="92" width="150" height="24"></rect>
-                  <path pathLength="1" d="M20 134h160M20 148h120"></path>
-                  <rect pathLength="1" x="20" y="174" width="88" height="32" rx="16"></rect>
-                  <rect pathLength="1" x="232" y="56" width="148" height="156"></rect>
-                  <path pathLength="1" d="M232 56l148 156M380 56L232 212"></path>
-                  <rect pathLength="1" x="20" y="230" width="112" height="38"></rect>
-                  <rect pathLength="1" x="144" y="230" width="112" height="38"></rect>
-                  <rect pathLength="1" x="268" y="230" width="112" height="38"></rect>
-                </g>
-              </svg>
-              <!-- Semana 3: diseño, que pasa por encima del boceto -->
-              <div class="design" aria-hidden="true">
-                <span class="d d--logo" data-i18n="proc.20">Tu negocio</span>
-                <span class="d d--nav mono" data-i18n="proc.21">Servicios · Turnos · Contacto</span>
-                <p class="d d--h" data-i18n="proc.22">Reservá tu turno online.</p>
-                <p class="d d--p" data-i18n="proc.23">Elegí día y horario. Te confirmamos al instante.</p>
-                <span class="d d--btn" data-dbtn data-i18n="proc.24">Reservar</span>
-                <span class="d d--img"><img src="assets/img/rubros/belleza.jpg" alt="" width="760" height="480" loading="lazy"></span>
-                <span class="d d--card" style="--cx:5%" data-i18n-html="proc.25"><b class="mono">01</b>Servicios</span>
-                <span class="d d--card" style="--cx:36%" data-i18n-html="proc.26"><b class="mono">02</b>Horarios</span>
-                <span class="d d--card" style="--cx:67%" data-i18n-html="proc.27"><b class="mono">03</b>Cómo llegar</span>
-              </div>
-              <span class="scan" aria-hidden="true"></span>
-              <!-- Semana 4: sitio publicado; entra una reserva -->
-              <svg class="ptr" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"></path></svg>
-              <div class="noti" aria-hidden="true">
-                <span class="noti__ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14"></rect><path d="M4 10h16M8 3v5M16 3v5"></path><path class="noti__ok" d="M9 15l2.2 2.2L15.5 13"></path></svg></span>
-                <span class="noti__b"><b data-i18n="proc.28">Nueva reserva</b><span data-i18n="proc.29">Sáb 10:30 · confirmada</span></span>
-                <span class="noti__t mono" data-i18n="proc.30">ahora</span>
-                <i class="noti__bar"></i>
-              </div>
-            </div>
-          </div>
-          <div class="ruler" aria-hidden="true">
-            <span class="ruler__fill" data-ruler></span>
-            <span class="mono ruler__s is-on"><b data-i18n="proc.31">S1</b><i data-i18n="proc.32">Charla</i></span><span class="mono ruler__s"><b data-i18n="proc.33">S2</b><i data-i18n="proc.34">Boceto</i></span><span class="mono ruler__s"><b data-i18n="proc.35">S3</b><i data-i18n="proc.36">Desarrollo</i></span><span class="mono ruler__s"><b data-i18n="proc.37">S4</b><i data-i18n="proc.38">Publicación</i></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Servicios: seis capas que arman una sola pieza -->
-      <section id="servicios" class="capas" data-sec="servicios">
-        <div class="capas__pin">
-          <div class="capas__text">
-            <p class="tag mono" data-i18n="capas.1">Servicios</p>
-            <h2 data-i18n-html="capas.2">Seis capas. <em>Una sola web.</em></h2>
-            <p class="capas__count mono" aria-hidden="true"><span data-i18n="capas.3">Capa</span> <b data-capa>01</b> / 06</p>
-            <ol class="capas__list">
-              <li class="is-on"><h3 data-i18n="capas.4">Desarrollo a medida</h3><p data-i18n="capas.5">Armamos tu web o tu app desde cero, pensada para cómo trabajás vos. No usamos plantillas que te obligan a adaptarte: si tu negocio hace algo a su manera, la web lo hace igual.</p><ul class="pts"><li data-i18n="capas.6">Solo lo que necesitás, sin relleno</li><li data-i18n="capas.7">Turnos, pedidos, pagos o catálogos: lo que haga falta</li><li data-i18n="capas.8">Si mañana crecés, se le suma sin empezar de nuevo</li></ul></li>
-              <li><h3 data-i18n="capas.9">Diseño adaptable</h3><p data-i18n="capas.10">Tu web se acomoda sola a cada pantalla: celular, tablet o compu. La mayoría te va a buscar desde el celu, así que empezamos por ahí.</p><ul class="pts"><li data-i18n="capas.11">Letras y botones cómodos para el dedo</li><li data-i18n="capas.12">Nada de hacer zoom ni mover la pantalla de costado</li><li data-i18n="capas.13">Se ve igual de bien en un celu viejo que en uno nuevo</li></ul></li>
-              <li><h3 data-i18n="capas.14">Diseño creativo</h3><p data-i18n="capas.15">Es cómo se ve tu web y qué tan fácil es usarla. Una web prolija da confianza; una web clara hace que te escriban, reserven o compren.</p><ul class="pts"><li data-i18n="capas.16">Colores, letras y fotos que se parecen a tu marca</li><li data-i18n="capas.17">Lo importante siempre a la vista, sin tener que buscar</li><li data-i18n="capas.18">Un camino corto para que el cliente llegue a vos</li></ul></li>
-              <li><h3 data-i18n="capas.19">Optimización y velocidad</h3><p data-i18n="capas.20">Que abra rápido. Si una página tarda, la gente se va antes de verla. La dejamos liviana para que cargue al toque, incluso con poca señal.</p><ul class="pts"><li data-i18n="capas.21">Fotos que se ven bien y pesan poco</li><li data-i18n="capas.22">No les gasta los datos a tus clientes</li><li data-i18n="capas.23">Google también tiene en cuenta la velocidad al mostrar resultados</li></ul></li>
-              <li><h3 data-i18n="capas.24">Mantenimiento</h3><p data-i18n="capas.25">Después de publicarla seguimos estando. Tu web no queda abandonada: la actualizamos, la cuidamos y la arreglamos si algo falla.</p><ul class="pts"><li data-i18n="capas.26">Cambian tus precios, horarios o fotos: nos escribís y lo hacemos</li><li data-i18n="capas.27">La mantenemos segura y al día</li><li data-i18n="capas.28">Si algo deja de andar, lo resolvemos nosotros</li></ul></li>
-              <li><h3 data-i18n="capas.29">Consultoría digital</h3><p data-i18n="capas.30">Si no sabés por dónde empezar, te orientamos. Vemos juntos qué le conviene a tu negocio y en qué orden, sin venderte cosas que no necesitás.</p><ul class="pts"><li data-i18n="capas.31">Qué conviene hacer primero y qué puede esperar</li><li data-i18n="capas.32">Cómo aparecer cuando te buscan en Google</li><li data-i18n="capas.33">Te lo explicamos sin palabras raras</li></ul></li>
-            </ol>
-          </div>
-          <div class="capas__stage" aria-hidden="true">
-            <div class="capas__fig"><canvas class="capas__cv" data-capa-cv></canvas></div>
-            <div class="iso"><div class="iso__z">
-              <div class="plate"><i class="plate__l"></i><span class="plate__f mono" data-i18n="capas.34">01 · A medida</span><b class="plate__n mono">01</b></div>
-              <div class="plate"><i class="plate__l"></i><span class="plate__f mono" data-i18n="capas.35">02 · Adaptable</span><b class="plate__n mono">02</b></div>
-              <div class="plate"><i class="plate__l"></i><span class="plate__f mono" data-i18n="capas.36">03 · Creativo</span><b class="plate__n mono">03</b></div>
-              <div class="plate"><i class="plate__l"></i><span class="plate__f mono" data-i18n="capas.37">04 · Velocidad</span><b class="plate__n mono">04</b></div>
-              <div class="plate"><i class="plate__l"></i><span class="plate__f mono" data-i18n="capas.38">05 · Mantenimiento</span><b class="plate__n mono">05</b></div>
-              <div class="plate"><i class="plate__l"></i><span class="plate__f mono" data-i18n="capas.39">06 · Consultoría</span><b class="plate__n mono">06</b></div>
-            </div></div>
-          </div>
-        </div>
       </section>
 
       <!-- Proyectos. Para sumar uno: copiar un <article class="caso"> completo, cambiar textos e imágenes (img/), y listo: app.js lo anima solo. -->
