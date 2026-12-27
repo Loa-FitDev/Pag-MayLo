@@ -279,8 +279,44 @@
     fit();
     if ("ResizeObserver" in window) new ResizeObserver(fit).observe($(".srv__mesa", sec) || sec);
     else window.addEventListener("resize", fit);
+    // Ejemplos que rotan: cada 5 s mientras se ven; se pausan con el mouse o el foco; un clic elige y frena la rotación
+    $$("[data-srv-rot]", sec).forEach(function (item) {
+      var views = $$(".srv-stack > .srv-view", item), tabs = $$(".srv-tabs button", item), bar = $(".srv-tabs", item);
+      if (!bar || !tabs.length || views.length !== tabs.length) return;
+      var cur = 0, seen = false, held = false;
+      function show(n) {
+        cur = n;
+        views.forEach(function (v, k) { v.classList.toggle("is-on", k === n); });
+        tabs.forEach(function (t, k) { t.setAttribute("aria-pressed", k === n ? "true" : "false"); t.classList.remove("is-tick"); });
+        void tabs[n].offsetWidth;   // reinicia la barrita de tiempo
+        tabs[n].classList.add("is-tick");
+      }
+      function sync() { item.classList.toggle("rot-paused", !seen || held); }
+      tabs.forEach(function (t, k) { t.addEventListener("click", function () { item.classList.remove("rot-auto"); show(k); }); });
+      if (RM) return;
+      item.classList.add("rot-auto");
+      bar.addEventListener("animationend", function (e) {
+        if (e.animationName === "srv-tick" && item.classList.contains("rot-auto")) show((cur + 1) % views.length);
+      });
+      if (FINE) {
+        item.addEventListener("mouseenter", function () { held = true; sync(); });
+        item.addEventListener("mouseleave", function () { held = false; sync(); });
+      }
+      item.addEventListener("focusin", function () { held = true; sync(); });
+      item.addEventListener("focusout", function () { held = false; sync(); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(item);
+      else seen = true;
+      sync();
+      show(0);
+    });
     if (RM) return;
     if (!("IntersectionObserver" in window)) { objs.forEach(function (o) { o.classList.add("is-live"); }); return; }
+    // Las flechas se dibujan una vez, cuando su servicio entra en pantalla
+    sec.classList.add("srv-draw");
+    var ao = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-seen"); ao.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    $$(".srv-item", sec).forEach(function (el) { ao.observe(el); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting); });
     }, { threshold: 0.15 });

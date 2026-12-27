@@ -85,7 +85,7 @@
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261231">
+    <link rel="stylesheet" href="assets/css/site.css?v=20270101">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
@@ -93,11 +93,11 @@
     <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
     <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
     <!-- Idiomas: el español está en la página; inglés y portugués se aplican sin recargar -->
-    <script src="assets/js/i18n.js?v=20261229" defer></script>
+    <script src="assets/js/i18n.js?v=20270101" defer></script>
     <script src="assets/js/lym3d.js?v=20261217" defer></script>
     <script src="assets/js/noche.js?v=20261214" defer></script>
     <script src="assets/js/resenas.js?v=20261228" defer></script>
-    <script src="assets/js/site.js?v=20261230" defer></script>
+    <script src="assets/js/site.js?v=20270101" defer></script>
     <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
@@ -215,14 +215,17 @@
 
         <ul class="srv__mesa">
           <!-- 01 · Página web -->
-          <li class="srv-item srv-item--web" data-rv>
+          <li class="srv-item srv-item--web" data-rv data-srv-rot>
+            <div class="srv-rot">
+            <div class="srv-tabs" role="group" aria-label="Ejemplos de páginas web" data-i18n-attr="aria-label:srv.15"><button type="button" aria-pressed="true" data-i18n="srv.16">Web</button><button type="button" aria-pressed="false" data-i18n="srv.17">Tienda online</button></div>
             <div class="srv-obj srv-fit" data-w="640" aria-hidden="true">
               <div class="srv-br">
                 <div class="srv-br__top">
                   <span class="srv-br__dots"><i></i><i></i><i></i></span>
                   <span class="srv-br__url"><svg viewBox="0 0 10 10"><path d="M2 4.5V3a3 3 0 0 1 6 0v1.5h.5V10h-7V4.5zm1.3 0h3.4V3a1.7 1.7 0 0 0-3.4 0z"/></svg>tunegocio.com.ar</span>
                 </div>
-                <div class="srv-br__pg">
+                <div class="srv-br__pg srv-stack">
+                 <div class="srv-view is-on">
                   <div class="srv-w-nav">
                     <span class="srv-w-logo"><i></i>Cabañas del Río</span>
                     <span class="srv-w-links"><span>Cabañas</span><span>Tarifas</span><span>Cómo llegar</span></span>
@@ -255,22 +258,51 @@
                   </div>
                   <span class="srv-w-wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg></span>
                   <svg class="srv-w-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#13285A" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                 </div>
+                  <div class="srv-view srv-st">
+                   <span class="srv-st__toast"><i>✓</i>Agregado al carrito · Termo 1 L</span>
+                   <div class="srv-st__main">
+                     <div class="srv-st__nav"><span class="srv-st__logo">Raíz <em>Mates</em></span><span class="srv-st__q"><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.6"/><path d="M8 8l3 3"/></svg>Buscar productos</span><span class="srv-st__cart"><svg viewBox="0 0 12 12"><path d="M1 1.5h2l1.2 6h5.6L11 3.5H3.6"/><circle cx="5" cy="10.2" r=".8"/><circle cx="9" cy="10.2" r=".8"/></svg><b>3</b></span></div>
+                     <p class="srv-st__chips"><span class="on">Todo</span><span>Mates</span><span>Termos</span><span>Yerbas</span><span>Regalos</span></p>
+                     <div class="srv-st__grid">
+                       <div class="srv-sp"><svg viewBox="0 0 120 66" preserveAspectRatio="xMidYMid slice"><rect width="120" height="66" fill="#F1E4D3"/><ellipse cx="60" cy="42" rx="18" ry="16" fill="#8A5A3B"/><rect x="46" y="22" width="28" height="8" rx="3" fill="#C9A27A"/><path d="M66 24 L80 6" stroke="#B9B9B9" stroke-width="3" stroke-linecap="round"/></svg><p><span>Mate de calabaza<b>$14.500</b></span><i>+</i></p></div>
+                       <div class="srv-sp"><svg viewBox="0 0 120 66" preserveAspectRatio="xMidYMid slice"><rect width="120" height="66" fill="#E6E9EC"/><path d="M40 52 L82 12" stroke="#9AA3AB" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="52" rx="7" ry="4" fill="#9AA3AB"/></svg><p><span>Bombilla de acero<b>$6.800</b></span><i>+</i></p></div>
+                       <div class="srv-sp is-add"><svg viewBox="0 0 120 66" preserveAspectRatio="xMidYMid slice"><rect width="120" height="66" fill="#E3ECE5"/><rect x="48" y="10" width="24" height="50" rx="6" fill="#2F5A3F"/><rect x="50" y="6" width="20" height="8" rx="3" fill="#1E1E1E"/><rect x="52" y="24" width="16" height="3" fill="#8FB59A"/></svg><p><span>Termo 1 L<b>$32.000</b></span><i>✓</i></p></div>
+                       <div class="srv-sp"><svg viewBox="0 0 120 66" preserveAspectRatio="xMidYMid slice"><rect width="120" height="66" fill="#EEF0D9"/><rect x="44" y="12" width="32" height="46" rx="3" fill="#6E8B3D"/><rect x="44" y="26" width="32" height="12" fill="#F4EBD0"/></svg><p><span>Yerba orgánica 1 kg<b>$7.900</b></span><i>+</i></p></div>
+                       <div class="srv-sp"><svg viewBox="0 0 120 66" preserveAspectRatio="xMidYMid slice"><rect width="120" height="66" fill="#F3DDD4"/><path d="M46 20h26v24a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z" fill="#C8553D"/><path d="M72 26h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#C8553D" stroke-width="4"/></svg><p><span>Taza de cerámica<b>$9.200</b></span><i>+</i></p></div>
+                       <div class="srv-sp"><svg viewBox="0 0 120 66" preserveAspectRatio="xMidYMid slice"><rect width="120" height="66" fill="#E9DFD0"/><rect x="26" y="34" width="68" height="24" rx="4" fill="#A0703F"/><ellipse cx="48" cy="28" rx="10" ry="9" fill="#5E3B26"/><rect x="66" y="12" width="14" height="26" rx="4" fill="#1E1E1E"/></svg><p><span>Set matero<b>$41.000</b></span><i>+</i></p></div>
+                     </div>
+                   </div>
+                   <aside class="srv-st__dr">
+                     <h5>Tu carrito <span>3</span></h5>
+                     <div class="srv-ci"><svg viewBox="0 0 30 30"><rect width="30" height="30" fill="#E3ECE5"/><rect x="11" y="5" width="8" height="21" rx="2" fill="#2F5A3F"/></svg><span>Termo 1 L<small>1 × $32.000</small></span><b>$32.000</b></div>
+                     <div class="srv-ci"><svg viewBox="0 0 30 30"><rect width="30" height="30" fill="#F1E4D3"/><ellipse cx="15" cy="18" rx="8" ry="7" fill="#8A5A3B"/></svg><span>Mate de calabaza<small>1 × $14.500</small></span><b>$14.500</b></div>
+                     <div class="srv-ci"><svg viewBox="0 0 30 30"><rect width="30" height="30" fill="#EEF0D9"/><rect x="9" y="6" width="12" height="19" rx="1" fill="#6E8B3D"/></svg><span>Yerba orgánica 1 kg<small>2 × $7.900</small></span><b>$15.800</b></div>
+                     <div class="srv-ship"><span>Envío a domicilio<em>$3.500</em></span><span class="on">Retiro en el local<em>Gratis</em></span></div>
+                     <p class="srv-st__tot"><span>Total</span><span>$62.300</span></p>
+                     <p class="srv-mp">Pagar con Mercado Pago</p>
+                   </aside>
+                  </div>
                 </div>
               </div>
             </div>
+            </div>
             <div class="srv-item__cap">
-              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M6 44c4-14 10-26 26-38"/><path d="M20 6.5l12-.5-3 11.5"/></svg>
+              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 44c4-14 10-26 26-38"/><path pathLength="1" d="M20 6.5l12-.5-3 11.5"/></svg>
               <p class="srv-item__n">01</p>
               <h3 data-i18n-html="srv.5">Páginas <em>web</em></h3>
-              <p class="srv-item__t" data-i18n="srv.6">Tu negocio en internet: qué hacés, dónde estás y un botón para que te escriban. También tiendas online.</p>
+              <p class="srv-item__t" data-i18n="srv.6">Webs institucionales y tiendas online: qué hacés, dónde estás, tus productos con precio y un botón para comprar o escribirte.</p>
             </div>
           </li>
 
           <!-- 02 · App -->
-          <li class="srv-item srv-item--app" data-rv>
+          <li class="srv-item srv-item--app" data-rv data-srv-rot>
+            <div class="srv-rot">
+            <div class="srv-tabs" role="group" aria-label="Ejemplos de apps" data-i18n-attr="aria-label:srv.18"><button type="button" aria-pressed="true" data-i18n="srv.19">Turnos</button><button type="button" aria-pressed="false" data-i18n="srv.20">Menú QR</button><button type="button" aria-pressed="false" data-i18n="srv.21">Entradas</button></div>
             <div class="srv-obj" aria-hidden="true">
               <div class="srv-phone"><span class="srv-phone__isl"></span>
-                <div class="srv-phone__sc srv-ap">
+                <div class="srv-phone__sc srv-stack">
+                 <div class="srv-view srv-ap is-on">
                   <div class="srv-sbar"><span>9:41</span><span class="srv-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
                   <div class="srv-toast"><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i><span><b>Turno confirmado</b>Mié 11 · 10:30 con Juli</span></div>
                   <div class="srv-ap__in">
@@ -288,14 +320,50 @@
                     <span><svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h8"/></svg></span>
                     <span><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/></svg></span>
                   </div>
+                 </div>
+                  <div class="srv-view srv-mq">
+                   <div class="srv-sbar"><span>9:41</span><span class="srv-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                   <div class="srv-mq__h"><span class="srv-mq__qr"><svg viewBox="0 0 10 10"><path d="M0 0h4v4H0zM6 0h4v4H6zM0 6h4v4H0zM6 6h2v2H6zM8 8h2v2H8z"/></svg>Mesa 12 · menú por QR</span><p class="srv-mq__n">El Bodegón</p></div>
+                   <div class="srv-mq__in">
+                     <p class="srv-mq__cats"><span class="on">Principales</span><span>Entradas</span><span>Bebidas</span><span>Postres</span></p>
+                     <p class="srv-mq__f"><span class="on">Sin TACC</span><span>Veggie</span></p>
+                     <div class="srv-pdd"><span class="srv-pdd__k">Plato del día</span><div class="srv-dish"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#F3D9B1"/><ellipse cx="22" cy="24" rx="15" ry="11" fill="#C98A3B"/><ellipse cx="22" cy="23" rx="11" ry="7" fill="#D9482B"/><circle cx="18" cy="22" r="2.5" fill="#FFF3C4"/><circle cx="26" cy="24" r="2.5" fill="#FFF3C4"/><path d="M34 34l8-10M37 36l7-9" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/></svg><span><b>Milanesa napolitana</b><small>Con papas fritas</small></span><strong>$14.900</strong></div></div>
+                     <div class="srv-dish"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#F6E7C8"/><circle cx="19" cy="19" r="12" fill="#F2C14E"/><circle cx="19" cy="19" r="8" fill="#E9A23B"/><path d="M14 16l3 2M22 22l3-1" stroke="#7A4A12" stroke-width="1.5"/></svg><span><b>Provoleta<span class="srv-tg">Veggie</span></b><small>Con orégano y ají</small></span><strong>$7.500</strong></div>
+                     <div class="srv-dish"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#F3E2C8"/><path d="M6 24 C 8 12, 30 12, 32 24 Z" fill="#D9A15B"/><path d="M9 22 q3 -3 6 0 q3 -3 6 0 q3 -3 6 0" stroke="#B8763A" stroke-width="1.5" fill="none"/></svg><span><b>Empanadas × 3</b><small>Carne cortada a cuchillo</small></span><strong>$6.000</strong></div>
+                     <div class="srv-dish"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#FBEBD9"/><path d="M10 28 L13 14 H25 L28 28 Z" fill="#E7A94A"/><path d="M13 14 H25 L24 18 H14 Z" fill="#7A3E12"/></svg><span><b>Flan casero<span class="srv-tg">Sin TACC</span></b><small>Con dulce de leche</small></span><strong>$4.800</strong></div>
+                   </div>
+                   <div class="srv-mq__bar"><span>Llamar al mozo</span><span>Pedir la cuenta</span></div>
+                  </div>
+                  <div class="srv-view srv-tx">
+                   <div class="srv-sbar"><span>9:41</span><span class="srv-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                   <div class="srv-tx__poster">
+                     <svg viewBox="0 0 218 196" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="srv-neo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E5C"/><stop offset=".6" stop-color="#8A1F7A"/><stop offset="1" stop-color="#FF3EA5"/></linearGradient></defs><rect width="218" height="196" fill="url(#srv-neo)"/><circle cx="150" cy="70" r="34" fill="none" stroke="#34E0FF" stroke-width="2.5"/><circle cx="150" cy="70" r="22" fill="#FF3EA5" opacity=".55"/><g stroke="#34E0FF" stroke-width="1" opacity=".55"><path d="M0 150 L218 150M0 166 L218 166M0 184 L218 184M109 140 L0 196M109 140 L60 196M109 140 L160 196M109 140 L218 196"/></g><g fill="#fff"><circle cx="30" cy="30" r="1.5"/><circle cx="70" cy="50" r="1"/><circle cx="196" cy="24" r="1.5"/><circle cx="96" cy="18" r="1"/></g></svg>
+                     <div class="srv-tx__pt"><small>Lote 2 a la venta</small><b>NOCHE NEÓN</b><span>Sáb 21.03 · 00:30 · Boliche Andén</span></div>
+                   </div>
+                   <div class="srv-tx__in">
+                     <p class="srv-lot x"><span>Lote 1</span><span>$6.000 · agotado</span></p>
+                     <p class="srv-lot on"><span>Lote 2</span><span>$8.000</span></p>
+                     <p class="srv-lot"><span>Lote 3</span><span>$10.000</span></p>
+                     <p class="srv-stp">Cantidad<span><i>−</i>2<i>+</i></span></p>
+                     <p class="srv-tx__buy">Comprar 2 entradas · $16.000</p>
+                   </div>
+                   <div class="srv-tk2">
+                     <p class="srv-tk2__h"><i>✓</i>¡Listo! Tus entradas</p>
+                     <div class="srv-tk2__b">
+                       <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><g fill="#140B2E"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/></g><g fill="#fff"><path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/></g><g fill="#140B2E"><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h2v2H8zM11 0h2v3h-2zM8 4h1v3H8zM10 5h3v1h-3zM0 8h3v1H0zM4 9h2v2H4zM8 8h2v3H8zM12 8h3v1h-3zM16 9h2v1h-2zM19 8h2v3h-2zM9 12h3v2H9zM14 12h2v3h-2zM17 13h3v1h-3zM8 15h2v1H8zM11 16h2v3h-2zM15 17h3v1h-3zM19 16h2v2h-2zM8 19h2v2H8zM14 19h1v2h-1zM17 19h2v2h-2z"/></g></svg>
+                       <span><b>Noche Neón · Sáb 21.03</b><br>2 personas · Lote 2<br><span class="srv-tk2__go">Mostralo en la puerta</span></span>
+                     </div>
+                   </div>
+                  </div>
                 </div>
               </div>
             </div>
+            </div>
             <div class="srv-item__cap">
-              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M6 44c4-14 10-26 26-38"/><path d="M20 6.5l12-.5-3 11.5"/></svg>
+              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 44c4-14 10-26 26-38"/><path pathLength="1" d="M20 6.5l12-.5-3 11.5"/></svg>
               <p class="srv-item__n">02</p>
               <h3 data-i18n="srv.7">Apps</h3>
-              <p class="srv-item__t" data-i18n="srv.8">Tus clientes la instalan en el celu con un toque: turnos, pedidos, pagos o lo que tu negocio necesite.</p>
+              <p class="srv-item__t" data-i18n="srv.8">Tus clientes la instalan en el celu con un toque: turnos, menú QR para bares y restaurantes, venta de entradas para boliches y fiestas.</p>
             </div>
           </li>
 
@@ -319,7 +387,7 @@
               </div>
             </div>
             <div class="srv-item__cap">
-              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M6 44c4-14 10-26 26-38"/><path d="M20 6.5l12-.5-3 11.5"/></svg>
+              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 44c4-14 10-26 26-38"/><path pathLength="1" d="M20 6.5l12-.5-3 11.5"/></svg>
               <p class="srv-item__n">03</p>
               <h3 data-i18n-html="srv.9">Bots <em>de WhatsApp</em></h3>
               <p class="srv-item__t" data-i18n="srv.10">Responden lo de siempre y toman turnos o pedidos mientras vos trabajás.</p>
@@ -384,7 +452,7 @@
               </div>
             </div>
             <div class="srv-item__cap">
-              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M6 44c4-14 10-26 26-38"/><path d="M20 6.5l12-.5-3 11.5"/></svg>
+              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 44c4-14 10-26 26-38"/><path pathLength="1" d="M20 6.5l12-.5-3 11.5"/></svg>
               <p class="srv-item__n">04</p>
               <h3 data-i18n-html="srv.11">Sistemas <em>de gestión</em></h3>
               <p class="srv-item__t" data-i18n="srv.12">Para kioscos, almacenes o cualquier local: ventas con lector de código, caja del día, stock, fiado y medios de pago, en un solo lugar.</p>
@@ -453,7 +521,7 @@
               </div>
             </div>
             <div class="srv-item__cap">
-              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M6 44c4-14 10-26 26-38"/><path d="M20 6.5l12-.5-3 11.5"/></svg>
+              <svg class="srv-item__arr" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 44c4-14 10-26 26-38"/><path pathLength="1" d="M20 6.5l12-.5-3 11.5"/></svg>
               <p class="srv-item__n">05</p>
               <h3 data-i18n-html="srv.13">Invitaciones <em>digitales</em></h3>
               <p class="srv-item__t" data-i18n="srv.14">Para cumpleaños, casamientos y eventos: ubicación, entrada, precios, menú, las fotos de la fiesta y la música que querés que pasen.</p>
