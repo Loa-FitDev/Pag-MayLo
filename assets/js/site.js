@@ -263,19 +263,17 @@
   }
 
   /* ---------- Servicios: cinco pantallas de ejemplo ----------
-     El navegador y la compu se achican enteros para entrar en su columna; en celular no bajan de un tamaño legible
-     y se deslizan de costado. Cada pantalla se mueve sólo mientras está a la vista (con movimiento reducido, quieta en su estado final). */
+     El navegador y la compu se achican enteros para entrar siempre en el ancho de su columna, también en celular.
+     Cada pantalla se mueve sólo mientras está a la vista (con movimiento reducido, quieta en su estado final). */
   function initServicios() {
     var sec = $(".srv");
     if (!sec) return;
-    var fits = $$(".srv-fit", sec), objs = $$(".srv-obj", sec), MIN = 0.66;
+    var fits = $$(".srv-fit", sec), objs = $$(".srv-obj", sec);
     function fit() {
       fits.forEach(function (el) {
         var art = el.firstElementChild, w = parseFloat(el.getAttribute("data-w")) || 0, room = el.parentNode.clientWidth;
         if (!art || !w || !room) return;
-        var z = Math.min(1, (room - 12) / w), scroll = z < MIN;
-        el.classList.toggle("is-scroll", scroll);
-        art.style.zoom = scroll ? MIN : z;
+        art.style.zoom = Math.min(1, (room - 12) / w);
       });
     }
     fit();

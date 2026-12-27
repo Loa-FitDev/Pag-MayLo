@@ -202,18 +202,18 @@ html.fx .mani__l.is-past { color: rgba(19, 40, 90, .3); }
 .srv-item--inv { grid-column: 8 / 13; grid-row: 3 / span 2; }
 .srv-item--pos .srv-obj, .srv-item--inv .srv-obj { margin-top: 72px; }
 .srv-obj { align-self: end; justify-self: center; max-width: 100%; }
-.srv-item__cap { margin-top: 26px; padding-top: 16px; border-top: 1.5px solid var(--ink); }
+.srv-item__cap { position: relative; margin-top: 26px; padding-top: 16px; border-top: 1.5px solid var(--ink); }
+/* Flecha a mano: sale del número y sube hasta su pantalla, para saber de qué ejemplo habla cada texto */
+.srv-item__arr { position: absolute; left: 30px; top: -44px; width: 42px; height: 52px; fill: none; stroke: var(--mark); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .srv-item__n { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--ink-2); }
 .srv-item h3 { margin-top: 4px; font-size: clamp(30px, 2.6vw, 42px); line-height: 1; }
 .srv-item h3 em { font-style: italic; }
 .srv-item__t { margin-top: 8px; max-width: 40ch; font-size: 16px; line-height: 1.45; }
 
-/* Escala: el navegador y la compu se achican enteros para entrar en su columna (site.js pone el zoom).
-   En celular no bajan de un tamaño legible: se deslizan de costado adentro de su lugar. */
+/* Escala: el navegador y la compu se achican enteros para entrar en su columna, también en celular (site.js pone el zoom). */
 .srv { overflow-x: clip; }
 .srv-fit { padding: 0 12px 12px 0; }
 .srv-fit > * { width: max-content; }
-.srv-fit.is-scroll { justify-self: stretch; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--ink-2) transparent; }
 /* Las pantallas se mueven sólo mientras están a la vista (site.js marca .is-live) */
 html.js .srv-obj:not(.is-live) *, html.js .srv-obj:not(.is-live) *::before, html.js .srv-obj:not(.is-live) *::after { animation-play-state: paused; }
 
@@ -429,7 +429,6 @@ html.js .srv-obj:not(.is-live) *, html.js .srv-obj:not(.is-live) *::before, html
   .srv-item, .srv-item--web, .srv-item--app, .srv-item--bot, .srv-item--pos, .srv-item--inv { grid-row: auto; grid-column: auto; display: flex; flex-direction: column; margin-top: 0; }
   .srv-item--pos .srv-obj, .srv-item--inv .srv-obj { margin-top: 0; }
   .srv-obj { margin-top: auto; align-self: center; }
-  .srv-fit.is-scroll { align-self: stretch; }
   .srv-item--web, .srv-item--pos { grid-column: 1 / -1; }
 }
 @media (max-width: 759px) {
