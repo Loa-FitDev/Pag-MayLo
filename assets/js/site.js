@@ -640,7 +640,9 @@
       .to(ls[2], { opacity: 1, y: 0, duration: 0.6 }, 2)
       .to(".mk--mani path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 2.35)
       .set({}, {}, 3.2);
-    ST.create({ trigger: ".mani", start: "top 55%", end: "bottom 45%", onEnter: play, onEnterBack: play, onLeave: left, onLeaveBack: left });
+    ST.create({ trigger: ".mani", start: "top 55%", end: "bottom 45%", onEnter: play, onEnterBack: play });
+    // "Salió" sólo cuando la sección deja la pantalla entera: un reacomodo de unos píxeles al rearmar no cuenta
+    ST.create({ trigger: ".mani", start: "top bottom", end: "bottom top", onLeave: left, onLeaveBack: left });
     // Si ya se vio entera y la escena se rearma (cambio de idioma o de tamaño), vuelve directo al final
     if (maniDone) { gsap.set(ls[0], { opacity: 1, y: 0 }); tl.progress(1); }
   }
