@@ -605,7 +605,7 @@
 
   /* ---------- Manifiesto: tres frases, de a una ----------
      Se reproduce sola al entrar en pantalla (sin fijar la página), termina en "Tu web, no." y se repite al volver. */
-  var maniOpen = false, maniDone = false;
+  var maniOpen = false, maniDone = false, maniLeft = false;
   function maniLabel() { var stx = $("[data-mani-st]"); if (stx) stx.textContent = maniOpen ? T("js.webOpen", "Web abierta") : T("mani.2", "Local cerrado"); }
   function mani() {
     var ls = $$(".mani__l"), dot = $(".mani__dot"), cur = -1;
@@ -630,7 +630,9 @@
     });
     // 3,2 pasos en unos 7 segundos; con movimiento reducido, directo al final
     tl.timeScale(0.45);
-    function play() { if (RM) tl.progress(1); else tl.restart(); }
+    // Se repite sólo si la persona salió de la sección y volvió; un rearmado sin salir la deja en el final
+    function play() { if (maniDone && !maniLeft) return; maniLeft = false; if (RM) tl.progress(1); else tl.restart(); }
+    function left() { maniLeft = true; }
     // La primera frase entra antes de que la escena quede fija: nunca hay una pantalla vacía
     gsap.to(ls[0], { opacity: 1, y: 0, duration: RM ? 0.3 : 0.9, ease: "power3.out", scrollTrigger: { trigger: ".mani", start: "top 62%", once: true } });
     tl.to({}, { duration: 0.6 }, 0.05)
@@ -638,7 +640,7 @@
       .to(ls[2], { opacity: 1, y: 0, duration: 0.6 }, 2)
       .to(".mk--mani path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 2.35)
       .set({}, {}, 3.2);
-    ST.create({ trigger: ".mani", start: "top 55%", end: "bottom 45%", onEnter: play, onEnterBack: play });
+    ST.create({ trigger: ".mani", start: "top 55%", end: "bottom 45%", onEnter: play, onEnterBack: play, onLeave: left, onLeaveBack: left });
     // Si ya se vio entera y la escena se rearma (cambio de idioma o de tamaño), vuelve directo al final
     if (maniDone) { gsap.set(ls[0], { opacity: 1, y: 0 }); tl.progress(1); }
   }
