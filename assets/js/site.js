@@ -603,7 +603,8 @@
     if (heroTl) heroTl.play();
   }
 
-  /* ---------- Manifiesto: tres frases, de a una ---------- */
+  /* ---------- Manifiesto: tres frases, de a una ----------
+     Se reproduce sola al entrar en pantalla (sin fijar la página), termina en "Tu web, no." y se repite al volver. */
   var maniOpen = false;
   function maniLabel() { var stx = $("[data-mani-st]"); if (stx) stx.textContent = maniOpen ? T("js.webOpen", "Web abierta") : T("mani.2", "Local cerrado"); }
   function mani() {
@@ -611,21 +612,22 @@
     gsap.set(ls, { opacity: 0, y: RM ? 0 : 34 });
     gsap.set(".mk--mani path", { strokeDashoffset: 1 });
     var tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      scrollTrigger: {
-        trigger: ".mani", start: "top top", end: "+=" + (DESK ? 190 : 170) + "%", pin: ".mani__pin", scrub: SCRUB,
-        onUpdate: function () {
-          var t = tl.time(), i = t < 1 ? 0 : t < 2 ? 1 : 2;
-          if (noche) noche.set(t);
-          if (i !== cur) {
-            cur = i;
-            ls.forEach(function (l, k) { l.classList.toggle("is-past", k < i); });
-            if (dot) dot.classList.toggle("is-on", i === 2);
-            maniOpen = i === 2; maniLabel();
-          }
+      paused: true, defaults: { ease: "power3.out" },
+      onUpdate: function () {
+        var t = tl.time(), i = t < 1 ? 0 : t < 2 ? 1 : 2;
+        if (noche) noche.set(t);
+        if (i !== cur) {
+          cur = i;
+          ls.forEach(function (l, k) { l.classList.toggle("is-past", k < i); });
+          if (dot) dot.classList.toggle("is-on", i === 2);
+          maniOpen = i === 2; maniLabel();
         }
       }
     });
+    // 3,2 pasos en unos 7 segundos; con movimiento reducido, directo al final
+    tl.timeScale(0.45);
+    function play() { if (RM) tl.progress(1); else tl.restart(); }
+    ST.create({ trigger: ".mani", start: "top 55%", end: "bottom 45%", onEnter: play, onEnterBack: play });
     // La primera frase entra antes de que la escena quede fija: nunca hay una pantalla vacía
     gsap.to(ls[0], { opacity: 1, y: 0, duration: RM ? 0.3 : 0.9, ease: "power3.out", scrollTrigger: { trigger: ".mani", start: "top 62%", once: true } });
     tl.to({}, { duration: 0.6 }, 0.05)
