@@ -85,7 +85,7 @@
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20270101">
+    <link rel="stylesheet" href="assets/css/site.css?v=20270103">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
@@ -93,11 +93,11 @@
     <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
     <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
     <!-- Idiomas: el español está en la página; inglés y portugués se aplican sin recargar -->
-    <script src="assets/js/i18n.js?v=20270101" defer></script>
+    <script src="assets/js/i18n.js?v=20270103" defer></script>
     <script src="assets/js/lym3d.js?v=20261217" defer></script>
     <script src="assets/js/noche.js?v=20261214" defer></script>
     <script src="assets/js/resenas.js?v=20261228" defer></script>
-    <script src="assets/js/site.js?v=20270102" defer></script>
+    <script src="assets/js/site.js?v=20270103" defer></script>
     <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
@@ -537,7 +537,7 @@
           <h2 data-split data-i18n-html="proy.2">Mirá lo que ya <em>está funcionando.</em></h2>
         </header>
 
-        <article class="caso" data-caso>
+        <article id="caso-mvp" class="caso" data-caso>
           <div class="caso__pin">
             <div class="caso__text">
               <p class="tag mono" data-i18n="mvp.1">Caso 01 — MVP GYM · San Justo</p>
@@ -546,6 +546,7 @@
               <div class="caso__bar">
                 <a class="btn btn--sm caso__go" data-cursor="Abrir" href="https://mvpgym-sanjusto-8f72.azurewebsites.net/" target="_blank" rel="noopener" data-i18n-attr="data-cursor:mvp.4" data-i18n-html="mvp.5">Abrir MVP GYM <span aria-hidden="true">↗</span></a>
                 <p class="caso__count mono" aria-hidden="true"><b data-caso-n>01</b> / 10</p>
+                <a class="lnk mono caso__skip" href="#caso-cantina" data-i18n-html="proy.3">Saltar proyecto <span aria-hidden="true">↓</span></a>
               </div>
               <ol class="feat">
                 <li class="is-on"><h4 data-i18n-html="mvp.6"><span class="mono">01</span>Todo el gimnasio en una app</h4><p data-i18n="mvp.7">Abrís y ya sabés si está abierto y qué hay de nuevo. Se instala en el celu con un toque.</p></li>
@@ -585,7 +586,7 @@
           </div>
         </article>
 
-        <article class="caso caso--alt" data-caso>
+        <article id="caso-cantina" class="caso caso--alt" data-caso>
           <div class="caso__pin">
             <div class="caso__text">
               <p class="tag mono" data-i18n="cantina.1">Caso 02 — Cantina ISP Nº20 · Demostración</p>
@@ -594,6 +595,7 @@
               <div class="caso__bar">
                 <a class="btn btn--sm caso__go" data-cursor="Abrir" href="https://cantina-isp20-web.azurewebsites.net/" target="_blank" rel="noopener" data-i18n-attr="data-cursor:cantina.4" data-i18n-html="cantina.5">Abrir la Cantina <span aria-hidden="true">↗</span></a>
                 <p class="caso__count mono" aria-hidden="true"><b data-caso-n>01</b> / 08</p>
+                <a class="lnk mono caso__skip" href="#caso-sonrisas" data-i18n-html="proy.3">Saltar proyecto <span aria-hidden="true">↓</span></a>
               </div>
               <ol class="feat">
                 <li class="is-on"><h4 data-i18n-html="cantina.6"><span class="mono">01</span>El menú, con buscador y filtros</h4><p data-i18n="cantina.7">Más de cien productos con foto y precio. Buscás, filtrás por categoría y ves cuáles son sin TACC o vegetarianos.</p></li>
@@ -629,7 +631,7 @@
           </div>
         </article>
 
-        <article class="caso" data-caso>
+        <article id="caso-sonrisas" class="caso" data-caso>
           <div class="caso__pin">
             <div class="caso__text">
               <p class="tag mono" data-i18n="sonrisas.1">Caso 03 — Sonrisas de Luz · San Justo</p>
@@ -638,6 +640,7 @@
               <div class="caso__bar">
                 <a class="btn btn--sm caso__go" data-cursor="Abrir" href="https://terapias.mariainesfanton.com.ar/" target="_blank" rel="noopener" data-i18n-attr="data-cursor:sonrisas.4" data-i18n-html="sonrisas.5">Abrir Sonrisas de Luz <span aria-hidden="true">↗</span></a>
                 <p class="caso__count mono" aria-hidden="true"><b data-caso-n>01</b> / 10</p>
+                <a class="lnk mono caso__skip" href="#mas" data-i18n-html="proy.4">Saltar proyectos <span aria-hidden="true">↓</span></a>
               </div>
               <ol class="feat">
                 <li class="is-on"><h4 data-i18n-html="sonrisas.6"><span class="mono">01</span>Una puerta que invita a entrar</h4><p data-i18n="sonrisas.7">La portada recibe con una imagen que se mueve, frases que cambian y música suave que se activa con un toque.</p></li>
@@ -677,7 +680,7 @@
           </div>
         </article>
 
-        <section class="mas" aria-labelledby="mas-t">
+        <section id="mas" class="mas" aria-labelledby="mas-t">
           <h3 id="mas-t" class="mas__h" data-split data-i18n-html="mas.1">También <em>hicimos.</em></h3>
           <ul class="mas__grid">
             <li data-rv><a class="web" href="proyect/salon-belleza/" data-cursor="Abrir demo" data-i18n-attr="data-cursor:mas.2">

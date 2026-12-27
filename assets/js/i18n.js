@@ -91,6 +91,8 @@
 
     "proy.1": `Projects`,
     "proy.2": `See what's <em>already up and running.</em>`,
+    "proy.3": `Skip project <span aria-hidden="true">↓</span>`,
+    "proy.4": `Skip projects <span aria-hidden="true">↓</span>`,
     "mvp.1": `Case 01 — MVP GYM · San Justo`,
     "mvp.2": `A whole gym, <em>in your pocket.</em>`,
     "mvp.3": `An installable app (PWA) for the MVP GYM gym: it opens like any app, takes up no space and works on any phone. Members see their routine and pay their fee; the owner runs everything from a dashboard.`,
@@ -447,6 +449,8 @@
 
     "proy.1": `Projetos`,
     "proy.2": `Veja o que já <em>está funcionando.</em>`,
+    "proy.3": `Pular projeto <span aria-hidden="true">↓</span>`,
+    "proy.4": `Pular projetos <span aria-hidden="true">↓</span>`,
     "mvp.1": `Caso 01 — MVP GYM · San Justo`,
     "mvp.2": `Uma academia inteira, <em>no bolso.</em>`,
     "mvp.3": `Um app instalável (PWA) para a academia MVP GYM: abre como qualquer app, não ocupa espaço e funciona em qualquer celular. Os alunos veem o treino e pagam a mensalidade; o dono controla tudo pelo painel.`,

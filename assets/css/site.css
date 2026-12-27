@@ -568,7 +568,7 @@ html.js .srv-obj:not(.is-live) *, html.js .srv-obj:not(.is-live) *::before, html
 /* ---------- Escenas fijas: marco común ---------- */
 .caso__pin { position: relative; min-height: 100vh; min-height: 100svh; padding: calc(var(--top) + clamp(12px, 2.4vh, 28px)) var(--pad) var(--bot); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(28px, 4vw, 72px); align-items: center; }
 html.fx .caso__pin { height: 100vh; height: 100svh; overflow: hidden; }
-.caso__text .tag { margin-bottom: clamp(12px, 2.4vh, 22px); }
+.caso__text .tag { margin-bottom: clamp(10px, 1.8vh, 22px); }
 
 /* ---------- Proyectos ---------- */
 .proyectos { border-top: 1px solid var(--ink); }
@@ -577,14 +577,17 @@ html.fx .caso__pin { height: 100vh; height: 100svh; overflow: hidden; }
 .caso { border-top: 1px solid var(--ink); }
 .proy__head + .caso { border-top: 0; }
 .caso--alt { background: var(--paper-2); }
-.caso__h { font-size: clamp(36px, min(4.8vw, 8.4vh), 84px); line-height: .96; }
-.caso__p { margin-top: clamp(10px, 2vh, 20px); color: var(--ink-2); max-width: 46ch; font-size: clamp(15.5px, 1.15vw, 18px); }
+.caso__h { font-size: clamp(32px, min(4.4vw, 6vh), 80px); line-height: .96; }
+.caso__p { margin-top: clamp(8px, 1.6vh, 20px); color: var(--ink-2); max-width: 46ch; font-size: clamp(15px, min(1.1vw, 1.75vh), 18px); line-height: 1.45; }
 .caso__count { display: none; }
-.caso__bar { margin-top: clamp(10px, 2vh, 18px); display: flex; align-items: center; gap: 16px; }
+.caso__bar { margin-top: clamp(8px, 1.6vh, 18px); display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
 .caso__go { background: var(--ink); color: var(--paper); }
 .caso__go:hover, .caso__go:active { background: var(--mark); color: var(--navy); }
-.feat { margin-top: clamp(12px, 2.4vh, 24px); border-top: 1px solid var(--ink); max-width: 520px; }
-.feat li { padding: clamp(6px, 1.05vh, 11px) 0; border-bottom: 1px solid var(--line); }
+/* Saltar al proyecto siguiente sin recorrer todos los pasos */
+.caso__skip { color: var(--ink-2); text-decoration: underline; white-space: nowrap; }
+.caso__skip:hover { color: var(--ink); }
+.feat { margin-top: clamp(10px, 1.8vh, 24px); border-top: 1px solid var(--ink); max-width: 520px; }
+.feat li { padding: clamp(4px, .6vh, 11px) 0; border-bottom: 1px solid var(--line); }
 .feat h4 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(20px, min(1.9vw, 3.1vh), 28px); line-height: 1.1; transition: color .3s; }
 .feat h4 .mono { font-size: 11px; letter-spacing: .08em; color: var(--mark); flex: none; width: 20px; font-weight: 600; }
 .feat p { margin: 5px 0 2px 34px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); max-width: 44ch; }
@@ -811,6 +814,7 @@ html:not(.fine) .pie__hint { display: none; }
   .caso__p { display: none; }
   .caso__bar { margin-top: 8px; justify-content: space-between; }
   .caso__count { order: -1; }
+  .caso__skip { order: 2; flex-basis: 100%; min-height: 40px; }
   html:not(.fx) .caso__p { display: block; }
   .caso__count { display: block; font-size: 11.5px; letter-spacing: .08em; color: var(--mark); font-weight: 600; }
   html:not(.fx) .caso__count { display: none; }
@@ -873,9 +877,9 @@ html:not(.fine) .pie__hint { display: none; }
 
 /* ---------- Escritorio con poca altura: cada escena fija entra entera ---------- */
 @media (min-width: 900px) and (max-height: 840px) {
-  .caso__h { font-size: clamp(34px, min(4.2vw, 7.2vh), 70px); }
+  .caso__h { font-size: clamp(30px, min(3.8vw, 5.6vh), 60px); }
   .caso__p { font-size: 15px; line-height: 1.45; max-width: 52ch; }
-  .feat li { padding: 5px 0; }
+  .feat li { padding: 3px 0; }
   .feat h4 { font-size: clamp(18px, min(1.7vw, 2.8vh), 24px); }
   .feat p { margin-top: 3px; font-size: 14.5px; line-height: 1.4; }
 }
