@@ -953,8 +953,9 @@ blockquote.art__q::after { content: '\201D'; color: var(--mark); transition: col
 .insp__dl dd { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .insp__p { padding: 20px 16px 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .com.is-llena .insp__p { display: none; }
-.insp__cta { margin-top: auto; padding: 24px 16px 16px; display: grid; gap: 4px; justify-items: start; }
+.insp__cta { margin-top: auto; padding: 24px 16px 16px; display: grid; gap: 10px; justify-items: start; }
 .insp__cta .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+.insp__cta .btn[hidden] { display: none; }
 
 @media (max-width: 899px) {
   .com { padding-top: 76px; padding-bottom: 76px; }
