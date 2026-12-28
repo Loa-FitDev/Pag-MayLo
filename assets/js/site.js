@@ -316,9 +316,11 @@
       if (k === 0) return picked().length > 0;
       if (k === 1) return !!name.value.trim() && EMAIL.test(email.value.trim()) && PHONE.test(phone.value.trim()) && digits(phone.value) >= 8;
       if (k === 2) { var v = checked(has), s = site.value.trim(); return !!v && !(v === "si" && s && !WEB.test(s)); }
+      if (k === 3) return seen.when;
+      if (k === 4) return seen.budget;
       return true;
     }
-    function complete() { return quiet(0) && quiet(1) && quiet(2); }
+    function complete() { return quiet(0) && quiet(1) && quiet(2) && quiet(3) && quiet(4); }
     function firstError(k) { var p = $(".campo__err:not([hidden])", steps[k == null ? i : k]); return p ? p.textContent : ""; }
 
     // Textos de cada respuesta: "es" para el mensaje (siempre en español), sin "es" para la pantalla
@@ -507,8 +509,9 @@
     }
     function go(n, focus) {
       var from = i; i = n;
-      if (n >= 3) seen.when = true;
-      if (n >= 4) seen.budget = true;
+      // Plazo y presupuesto cuentan como respondidos sólo si se vio esa carta, nunca al saltarla
+      if (n === 3) seen.when = true;
+      if (n === 4) seen.budget = true;
       show(n, from);
       if (n !== from) inView();
       say(T("pq.say", "Carta {n} de {t}. {q}").replace("{n}", n + 1).replace("{t}", N).replace("{q}", $("legend", steps[n]).textContent));
