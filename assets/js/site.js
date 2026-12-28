@@ -102,7 +102,7 @@
   }
   function initNav() {
     var nav = $("[data-nav]"), links = $$("[data-nav-link]"), secs = $$("[data-sec]"), prog = $("[data-prog]");
-    var last = "", tick = false, lastY = window.pageYOffset;
+    var last = "", tick = false;
     var heroEl = $(".hero"), theme = $('meta[name="theme-color"]'), dark = true;
     function update() {
       tick = false;
@@ -118,12 +118,6 @@
       if (theme && d !== dark) { dark = d; theme.setAttribute("content", d ? "#0C1838" : "#ECE6DC"); }
       var max = html.scrollHeight - window.innerHeight;
       if (prog) prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
-      // En celular la barra se corre al bajar y vuelve apenas subís: más pantalla para el contenido
-      if (nav && !DESK && !menuOpen) {
-        if (y > lastY + 6 && y > 300) nav.classList.add("is-away");
-        else if (y < lastY - 6 || y < 300) nav.classList.remove("is-away");
-      }
-      lastY = y;
     }
     window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener("resize", update);
@@ -135,7 +129,6 @@
       if (menuOpen) { closeMenu(); return; }
       menuOpen = true;
       menuEl.hidden = false;
-      nav.classList.remove("is-away");
       menuBtn.setAttribute("aria-expanded", "true");
       $("[data-menu-label]").textContent = T("js.close", "Cerrar");
       $("#contenido").inert = true;

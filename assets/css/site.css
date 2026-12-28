@@ -87,7 +87,6 @@ em { font-style: italic; }
   background: rgba(247, 243, 236, .94); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 rgba(19, 40, 90, .14);
   backdrop-filter: blur(8px); transition: transform .45s var(--ease);
 }
-.nav.is-away { transform: translateY(calc(-100% - 24px)); }
 .nav__brand { display: flex; align-items: center; gap: 11px; text-decoration: none; min-height: 44px; flex: none; }
 .nav__brand img { width: 42px; height: 42px; transition: rotate .6s var(--ease); }
 .nav__brand:hover img { rotate: 360deg; }
