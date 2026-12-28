@@ -1,7 +1,14 @@
 /* LyM Desarrollo Web: idiomas (español por defecto, inglés y portugués).
    El español vive en el HTML; acá sólo están las traducciones. Cada nodo marcado con data-i18n (texto),
    data-i18n-html (texto con marcas) o data-i18n-attr="atributo:clave" cambia sin recargar la página.
-   Los textos son propios y fijos: nada que venga de la URL o del almacenamiento se escribe como HTML. */
+   Los textos son propios y fijos: nada que venga de la URL o del almacenamiento se escribe como HTML.
+
+   Páginas de servicio (/sistemas-de-gestion/, /paginas-web/, …): acá quedan las claves compartidas (nav, menú, pie,
+   cookies, textos legales y el molde "svc.*"). Las claves propias de cada página viven en assets/js/i18n/<slug>.js,
+   que se carga ANTES de este archivo y se suma así (todas sus claves llevan el prefijo "<slug>."):
+     (window.LYM_I18N_PAGES = window.LYM_I18N_PAGES || []).push({ en: { "<slug>.h1": `…` }, pt: { "<slug>.h1": `…` } });
+   El <title> y las descripciones de esa página salen de "<slug>.meta.title", "<slug>.meta.desc" y "<slug>.meta.ogdesc"
+   cuando el <html> lleva data-i18n-meta="<slug>.meta" (sin ese atributo se usan "meta.*", las de la principal). */
 (function () {
   "use strict";
 
@@ -453,7 +460,40 @@
     "cv.sellFull": `What you sell isn't on the internet`,
     "cv.webOpen": `Your website: open now`,
     "cv.width": `WIDTH · MADE TO FIT`,
-    "cv.24": `24 HRS`
+    "cv.24": `24 HRS`,
+
+    /* Páginas de servicio: molde compartido */
+    "svc.crumbs": `Breadcrumb`,
+    "svc.geo": `across Argentina and abroad.`,
+    "svc.cta": `Get a quote <span aria-hidden="true">↗</span>`,
+    "svc.proy": `See projects <span aria-hidden="true">→</span>`,
+    "svc.dt1": `Service`,
+    "svc.dt2": `For`,
+    "svc.dt3": `From`,
+    "svc.dd3": `San Justo, Santa Fe · online`,
+    "svc.inc": `What's included`,
+    "svc.note": `Sample screens · made-up data`,
+    "svc.neg": `Which businesses`,
+    "svc.libre.h": `Yours isn't listed?`,
+    "svc.libre.a": `Tell us about your business ↗`,
+    "svc.q.time": `How long does it take?`,
+    "svc.a.time": `Usually about 4 weeks. It depends on the project and on what we have in progress.`,
+    "svc.q.where": `Do you work with businesses in other cities?`,
+    "svc.a.where": `Yes. We're 100% online: we work with clients all over Argentina and abroad too.`,
+    "svc.q.start": `What should I send you to get started?`,
+    "svc.otros": `Other services`,
+    "svc.otros.h": `We also <em>build.</em>`,
+    "svc.go": `See page`,
+    "svc.web.t": `Web<em>sites</em>`,
+    "svc.web.p": `Business websites and online stores, with your products and a button to buy or message you.`,
+    "svc.apps.t": `<em>Apps</em>`,
+    "svc.apps.p": `Installed on the phone with one tap: bookings, QR menus, ticket sales.`,
+    "svc.bots.t": `WhatsApp <em>bots</em>`,
+    "svc.bots.p": `They answer the usual questions and take bookings or orders while you work.`,
+    "svc.inv.t": `Digital <em>invitations</em>`,
+    "svc.inv.p": `For birthdays, weddings and events: location, ticket, menu and the music.`,
+    "svc.sdg.t": `Management <em>systems</em>`,
+    "svc.sdg.p": `For corner shops, grocery stores and retailers: barcode sales, the day's cash register, stock and payment methods.`
   };
 
   /* ---------- Português (Brasil) ---------- */
@@ -897,11 +937,61 @@
     "cv.sellFull": `O que você vende não está na internet`,
     "cv.webOpen": `Seu site: aberto agora`,
     "cv.width": `LARGURA · SOB MEDIDA`,
-    "cv.24": `24 H`
+    "cv.24": `24 H`,
+
+    /* Páginas de serviço: molde compartilhado */
+    "svc.crumbs": `Trilha de navegação`,
+    "svc.geo": `em todo o país e no exterior.`,
+    "svc.cta": `Peça seu orçamento <span aria-hidden="true">↗</span>`,
+    "svc.proy": `Ver projetos <span aria-hidden="true">→</span>`,
+    "svc.dt1": `Serviço`,
+    "svc.dt2": `Para`,
+    "svc.dt3": `De`,
+    "svc.dd3": `San Justo, Santa Fe · online`,
+    "svc.inc": `O que inclui`,
+    "svc.note": `Telas de exemplo · dados fictícios`,
+    "svc.neg": `Para quais negócios`,
+    "svc.libre.h": `O seu não está aqui?`,
+    "svc.libre.a": `Conte sobre o seu negócio ↗`,
+    "svc.q.time": `Quanto tempo leva?`,
+    "svc.a.time": `Em geral, cerca de 4 semanas. Depende do projeto e do que tivermos em andamento.`,
+    "svc.q.where": `Vocês trabalham com negócios de outras cidades?`,
+    "svc.a.where": `Sim. Somos 100% online: trabalhamos com todo o país e também com o exterior.`,
+    "svc.q.start": `O que eu mando para começar?`,
+    "svc.otros": `Outros serviços`,
+    "svc.otros.h": `Também <em>fazemos.</em>`,
+    "svc.go": `Ver página`,
+    "svc.web.t": `Sites`,
+    "svc.web.p": `Sites institucionais e lojas virtuais, com seus produtos e um botão para comprar ou te chamar.`,
+    "svc.apps.t": `<em>Apps</em>`,
+    "svc.apps.p": `Instalam no celular com um toque: agendamentos, cardápio por QR, venda de ingressos.`,
+    "svc.bots.t": `Bots <em>de WhatsApp</em>`,
+    "svc.bots.p": `Respondem o de sempre e marcam horários ou pedidos enquanto você trabalha.`,
+    "svc.inv.t": `Convites <em>digitais</em>`,
+    "svc.inv.p": `Para aniversários, casamentos e eventos: local, ingresso, cardápio e a música.`,
+    "svc.sdg.t": `Sistemas <em>de gestão</em>`,
+    "svc.sdg.p": `Para bancas, mercadinhos e lojas: vendas com leitor de código, caixa do dia, estoque e formas de pagamento.`
   };
 
   /* ---------- Motor ---------- */
-  var lang = "es", nodes = [], attrs = [], before = [], after = [], missing = {}, seen = {}, head = null, ready = false;
+  var lang = "es", nodes = [], attrs = [], before = [], after = [], missing = {}, seen = {}, head = null, ready = false, MK = "meta";
+
+  /* ---------- Claves de cada página de servicio (assets/js/i18n/<slug>.js) ----------
+     Se suman a D.en y D.pt; una clave repetida no pisa la compartida y avisa en la consola. */
+  function extend(p) {
+    ["en", "pt"].forEach(function (l) {
+      var src = p && p[l];
+      if (!src) return;
+      for (var k in src) {
+        if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+        if (Object.prototype.hasOwnProperty.call(D[l], k)) { if (window.console) console.warn("[LyM i18n] clave repetida '" + k + "' en " + l); continue; }
+        D[l][k] = src[k];
+      }
+    });
+  }
+  (Array.isArray(window.LYM_I18N_PAGES) ? window.LYM_I18N_PAGES : []).forEach(extend);
+  // Si un archivo de página llega tarde, igual se suma y la página se vuelve a traducir
+  window.LYM_I18N_PAGES = { push: function (p) { extend(p); if (ready && lang !== "es") apply(); } };
 
   function valid(l) { return LANGS.indexOf(l) > -1; }
   function stored() { try { return window.localStorage.getItem(STORE); } catch (e) { return null; } }
@@ -942,6 +1032,7 @@
         attrs.push({ el: el, attr: a, key: key, es: el.getAttribute(a) });
       });
     });
+    MK = document.documentElement.getAttribute("data-i18n-meta") || "meta";
     var ogd = meta('meta[property="og:description"]');
     head = {
       title: document.title,
@@ -962,7 +1053,7 @@
       if (n.html) n.el.innerHTML = v; else n.el.textContent = v;
     });
     attrs.forEach(function (a) { a.el.setAttribute(a.attr, val(a.key, a.es)); });
-    var title = val("meta.title", head.title), desc = val("meta.desc", head.desc), ogd = val("meta.ogdesc", head.ogdesc);
+    var title = val(MK + ".title", head.title), desc = val(MK + ".desc", head.desc), ogd = val(MK + ".ogdesc", head.ogdesc);
     document.title = title;
     setMeta('meta[name="description"]', desc);
     setMeta('meta[property="og:title"]', title);
