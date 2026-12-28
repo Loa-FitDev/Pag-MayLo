@@ -247,81 +247,181 @@
     });
   }
 
-  /* ---------- Contacto: una hoja acotada para dibujar, con lápiz y goma ----------
-     Sólo se dibuja adentro de la hoja y con una herramienta elegida; sin herramienta, la página se desliza normal. */
-  function initPad() {
-    var pad = $("[data-pad]");
-    if (!pad) return;
-    var cv = $("[data-pad-cv]", pad), ctx = null;
-    try { ctx = cv.getContext("2d"); } catch (e) { ctx = null; }
-    if (!ctx) { pad.hidden = true; return; }
-    var tools = $$("[data-tool]", pad), clear = $("[data-pad-clear]", pad), hint = $("[data-pad-hint]", pad), note = $("[data-pad-note]", pad);
-    var tool = null, strokes = [], cur = null, down = false, dpr = 1, W = 1, H = 1, NOTE = note ? note.textContent : "";
-    function draw() {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = "#13285A"; ctx.fillStyle = "#13285A"; ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round";
-      strokes.forEach(function (s) {
-        ctx.beginPath();
-        if (s.length === 1) { ctx.arc(s[0][0] * W, s[0][1] * W, 1.6, 0, Math.PI * 2); ctx.fill(); return; }
-        for (var i = 0; i < s.length; i++) { if (i) ctx.lineTo(s[i][0] * W, s[i][1] * W); else ctx.moveTo(s[i][0] * W, s[i][1] * W); }
-        ctx.stroke();
+  /* ---------- Contacto: pedido de presupuesto paso a paso ----------
+     Las respuestas arman un mensaje de WhatsApp en el navegador: no se guardan ni se envían a ningún otro lado.
+     El mensaje va siempre en español, que es como lo leemos nosotros. */
+  var WA_NUM = "5493498449229";
+  var WHEN = [
+    ["qz.w0", "Lo antes posible (menos de 2 semanas)"], ["qz.w1", "1 mes"], ["qz.w2", "2 meses"],
+    ["qz.w3", "3 meses o más"], ["qz.w4", "Sin apuro"]
+  ];
+  function money(v) { return "$" + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function initQuiz() {
+    var f = $("[data-qz]");
+    if (!f) return;
+    var steps = $$("[data-qz-step]", f), N = steps.length, i = 0;
+    var back = $("[data-qz-back]", f), next = $("[data-qz-next]", f), go = $("[data-qz-go]", f);
+    var num = $("[data-qz-n]", f), bar = $("[data-qz-prog]", f), live = $("[data-qz-live]", f);
+    var done = $("[data-qz-done]", f), link = $("[data-qz-link]", f);
+    var name = $("#qz-name"), email = $("#qz-email"), phone = $("#qz-phone"), site = $("#qz-url"), siteBox = $("[data-qz-url]", f);
+    var when = $("#qz-when"), budget = $("#qz-budget"), idea = $("#qz-idea");
+    var skip = { when: $("[data-qz-skip=when]", f), budget: $("[data-qz-skip=budget]", f) };
+    var out = { when: $("[data-qz-out=when]", f), budget: $("[data-qz-out=budget]", f) };
+    var needs = $$("[name=need]", f), has = $$("[name=has]", f);
+    var MIN = +budget.min, MAX = +budget.max;
+    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, PHONE = /^[\d\s+\-]+$/, WEB = /^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i;
+    var shown = {};   // errores a la vista: se vuelven a escribir al cambiar el idioma
+
+    function say(s) { if (live) { live.textContent = ""; live.textContent = s; } }
+    // Muestra (o borra, sin mensaje) el error de un campo y lo marca para los lectores de pantalla
+    function err(id, msg, els) {
+      var p = $("#" + id);
+      if (msg) shown[id] = msg; else delete shown[id];
+      p.textContent = msg ? T(msg[0], msg[1]) : "";
+      p.hidden = !msg;
+      els.forEach(function (el) { if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); });
+      return msg ? els[0] : null;
+    }
+    function checked(list) { for (var k = 0; k < list.length; k++) if (list[k].checked) return list[k].value; return ""; }
+    function digits(s) { return s.replace(/\D/g, "").length; }
+    // Cada paso devuelve el primer campo con problemas (o nada si está todo bien)
+    var CHECK = [
+      function () { return err("qz-e-need", !checked(needs) && ["qz.eNeed", "Elegí al menos una opción."], needs); },
+      function () {
+        var n = name.value.trim(), m = email.value.trim(), w = phone.value.trim();
+        var bad = [
+          err("qz-e-name", !n && ["qz.eName", "Escribí tu nombre."], [name]),
+          err("qz-e-email", !m ? ["qz.eEmail", "Escribí tu correo."] : !EMAIL.test(m) && ["qz.eEmail2", "Revisá el correo: tiene que ser como nombre@gmail.com."], [email]),
+          err("qz-e-phone", !w ? ["qz.ePhone", "Escribí tu número de WhatsApp."] : (!PHONE.test(w) || digits(w) < 8) && ["qz.ePhone2", "Revisá el número: sólo números, espacios, + o -, y al menos 8 dígitos."], [phone])
+        ];
+        return bad[0] || bad[1] || bad[2];
+      },
+      function () {
+        var v = checked(has), s = site.value.trim();
+        var a = err("qz-e-has", !v && ["qz.eHas", "Elegí Sí o No."], has);
+        var b = err("qz-e-url", v === "si" && s && !WEB.test(s) && ["qz.eUrl", "Revisá el link: tiene que ser como tusitio.com.ar."], [site]);
+        return a || b;
+      },
+      function () { return null; }, function () { return null; }, function () { return null; }
+    ];
+    function firstError() { var p = $(".qz__err:not([hidden])", steps[i]); return p ? p.textContent : ""; }
+
+    function count() {
+      num.textContent = T("qz.step", "Paso {n} de {t}").replace("{n}", i + 1).replace("{t}", N);
+      bar.style.transform = "scaleX(" + (i + 1) / N + ")";
+    }
+    function show(n, dir, focus) {
+      var s = steps[n], moved = n !== i;
+      i = n;
+      steps.forEach(function (el) { el.hidden = el !== s; el.classList.remove("is-in", "is-back"); });
+      if (moved) { void s.offsetWidth; s.classList.add(dir < 0 ? "is-back" : "is-in"); }
+      back.hidden = n === 0; next.hidden = n === N - 1; go.hidden = n !== N - 1;
+      count();
+      if (moved) say(num.textContent + ". " + $("legend", s).textContent);
+      if (focus) {
+        var t = $$("input, textarea", s).filter(function (el) { return !el.disabled && el.offsetParent; })[0];
+        if (t) t.focus();
+      }
+    }
+    function step(d) {
+      if (d > 0) {
+        var bad = CHECK[i]();
+        if (bad) { bad.focus(); say(firstError()); return; }
+      }
+      show(i + d, d, true);
+    }
+
+    // Barras: la etiqueta de arriba y la que leen los lectores de pantalla dicen lo mismo
+    function whenText() { return skip.when.checked ? T("qz.30", "Prefiero no decirlo") : T(WHEN[+when.value][0], WHEN[+when.value][1]); }
+    function budgetText() {
+      if (skip.budget.checked) return T("qz.30", "Prefiero no decirlo");
+      var v = Math.max(MIN, +budget.value);
+      return v >= MAX ? T("qz.max", "{v} o más").replace("{v}", money(v)) : money(v);
+    }
+    function sliders() {
+      [[when, "when", whenText()], [budget, "budget", budgetText()]].forEach(function (r) {
+        var el = r[0], off = skip[r[1]].checked;
+        el.disabled = off;
+        el.setAttribute("aria-valuetext", r[2]);
+        el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
+        out[r[1]].textContent = r[2];
+        out[r[1]].classList.toggle("is-off", off);
+        el.closest("[data-qz-step]").classList.toggle("is-skip", off);
       });
     }
-    function size() {
-      var r = cv.getBoundingClientRect();
-      if (!r.width) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      draw();
+    // La caja de texto crece con lo que se escribe hasta su alto máximo; recién ahí aparece la barra
+    function grow() {
+      var edge = idea.offsetHeight - idea.clientHeight, max = parseFloat(getComputedStyle(idea).maxHeight) || 320;
+      idea.style.height = "auto";
+      var h = idea.scrollHeight + edge;
+      idea.style.height = Math.min(h, max) + "px";
+      idea.style.overflowY = h > max ? "auto" : "hidden";
     }
-    // Los puntos se guardan en proporción al ancho: el dibujo sobrevive a un cambio de tamaño
-    function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / W, (e.clientY - r.top) / W]; }
-    function sync() {
-      if (clear) clear.disabled = !strokes.length;
-      if (hint) hint.classList.toggle("is-off", strokes.length > 0);
+
+    function message() {
+      var v = checked(has), s = site.value.trim(), d = idea.value.trim(), b = Math.max(MIN, +budget.value);
+      var lines = [
+        "Hola, soy " + name.value.trim() + ". Quiero pedir un presupuesto.",
+        "• Necesito: " + needs.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }).join(", "),
+        "• Correo: " + email.value.trim(),
+        "• WhatsApp: " + phone.value.trim(),
+        "• Sitio web actual: " + (v === "si" ? (s ? "Sí, " + s : "Sí") : "No"),
+        "• Plazo: " + (skip.when.checked ? "prefiero no decirlo" : WHEN[+when.value][1]),
+        "• Presupuesto aproximado: " + (skip.budget.checked ? "prefiero no decirlo" : b >= MAX ? money(MAX) + " o más" : money(b))
+      ];
+      if (d) lines.push("• Idea: " + d);
+      return lines.join("\n");
     }
-    function erase(p) {
-      var R = (FINE ? 14 : 22) / W, n = strokes.length;
-      strokes = strokes.filter(function (s) {
-        for (var i = 0; i < s.length; i++) if (Math.hypot(s[i][0] - p[0], s[i][1] - p[1]) < R) return false;
-        return true;
-      });
-      if (strokes.length !== n) { draw(); sync(); }
+    function send() {
+      for (var k = 0; k < N; k++) {
+        var bad = CHECK[k]();
+        if (bad) { show(k, -1, false); bad.focus(); say(firstError()); return; }
+      }
+      var url = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(message());
+      link.href = url;
+      done.hidden = false;
+      say(T("qz.40", "Listo: abrimos WhatsApp con tu mensaje."));
+      window.open(url, "_blank", "noopener");
     }
-    function setTool(t) {
-      tool = tool === t ? null : t;   // tocar de nuevo la herramienta activa la suelta
-      tools.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool ? "true" : "false"); });
-      pad.classList.toggle("is-pen", tool === "pen");
-      pad.classList.toggle("is-eraser", tool === "eraser");
-      tell();
-    }
-    function tell() {
-      if (!note) return;
-      note.textContent = tool === "pen" ? (FINE ? T("js.penFine", "Lápiz listo: mantené apretado y dibujá adentro de la hoja.") : T("js.penTouch", "Lápiz listo. Para seguir bajando, deslizá fuera de la hoja o soltá el lápiz."))
-        : tool === "eraser" ? T("js.eraser", "Goma lista: pasala por encima de un trazo para borrarlo.") : NOTE;
-    }
-    // Al cambiar el idioma la nota ya quedó traducida: se guarda y se repone el aviso de la herramienta en uso
-    padLang = function () { if (note) { NOTE = note.textContent; tell(); } };
-    tools.forEach(function (b) { b.addEventListener("click", function () { setTool(b.getAttribute("data-tool")); }); });
-    if (clear) clear.addEventListener("click", function () { strokes = []; cur = null; draw(); sync(); });
-    cv.addEventListener("pointerdown", function (e) {
-      if (!tool || (e.pointerType === "mouse" && e.button !== 0)) return;
+
+    next.addEventListener("click", function () { step(1); });
+    back.addEventListener("click", function () { step(-1); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); if (i < N - 1) step(1); else send(); });
+    // Enter en un campo avanza si el paso está completo (en la caja de texto sigue siendo un salto de línea)
+    f.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (e["key"] !== "Enter" || t.tagName !== "INPUT" || e.isComposing) return;
       e.preventDefault();
-      down = true;
-      try { cv.setPointerCapture(e.pointerId); } catch (x) {}
-      var p = pos(e);
-      if (tool === "pen") { cur = [p]; strokes.push(cur); draw(); sync(); } else erase(p);
+      if (i < N - 1) step(1); else send();
     });
-    cv.addEventListener("pointermove", function (e) {
-      if (!down) return;
-      var p = pos(e);
-      if (tool === "pen" && cur) { cur.push(p); draw(); } else if (tool === "eraser") erase(p);
+    // Con un error a la vista, se vuelve a revisar mientras se corrige
+    function recheck() { if ($(".qz__err:not([hidden])", steps[i])) CHECK[i](); }
+    f.addEventListener("input", recheck);
+    f.addEventListener("change", recheck);
+    has.forEach(function (r) {
+      r.addEventListener("change", function () {
+        siteBox.hidden = checked(has) !== "si";
+        if (siteBox.hidden) err("qz-e-url", null, [site]);
+      });
     });
-    function end() { down = false; cur = null; }
-    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-    size();
-    if ("ResizeObserver" in window) new ResizeObserver(size).observe(cv); else window.addEventListener("resize", size);
+    when.addEventListener("input", sliders); budget.addEventListener("input", sliders);
+    skip.when.addEventListener("change", sliders); skip.budget.addEventListener("change", sliders);
+    $$("[data-qz-tick]", f).forEach(function (t) {
+      t.addEventListener("click", function () {
+        var el = t.parentNode.previousElementSibling;
+        if (el.disabled) return;
+        el.value = t.getAttribute("data-qz-tick");
+        sliders();
+      });
+    });
+    idea.addEventListener("input", grow);
+    window.addEventListener("resize", function () { if (!steps[N - 1].hidden) grow(); });
+    // Al cambiar el idioma: contador, barras y errores a la vista en el idioma nuevo
+    quizLang = function () {
+      count(); sliders();
+      for (var id in shown) $("#" + id).textContent = T(shown[id][0], shown[id][1]);
+    };
+    count(); sliders();
   }
 
   /* ---------- Servicios: cinco pantallas de ejemplo ----------
@@ -839,7 +939,7 @@
     back(m);
   }
   /* ---------- Cambio de idioma: sin recargar y sin perder el lugar ---------- */
-  var padLang = null, faqLang = null, heroFit = null, langM = null, langLater = false, again = [];
+  var quizLang = null, faqLang = null, heroFit = null, langM = null, langLater = false, again = [];
   // Antes de cambiar los textos: los titulares partidos por las animaciones vuelven a ser texto común
   function langBefore() {
     langM = mark();
@@ -872,7 +972,7 @@
     var lab = $("[data-menu-label]");
     if (lab && menuOpen) lab.textContent = T("js.close", "Cerrar");
     maniLabel();
-    if (padLang) padLang();
+    if (quizLang) quizLang();
     if (faqLang) faqLang();
     if (comLang) comLang();
     again.forEach(function (el) { splitIn(el); });
@@ -916,7 +1016,7 @@
     if (L3 && pcv) L3.create(pcv, { mode: "pie", dark: true, autostart: true });
     var fit = heroFit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
     fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    initScroll(); initHold(); initNav(); initDialogs(); initPointer(); initPad(); initFaq(); initServicios();
+    initScroll(); initHold(); initNav(); initDialogs(); initPointer(); initQuiz(); initFaq(); initServicios();
     // Si los comentarios fallan, la sección se oculta y el resto de la página sigue igual
     try { initComentarios(); } catch (e) { if (window.console) console.error("[LyM] comentarios", e); var cs = $("[data-com]"); if (cs) cs.hidden = true; $$("[data-com-nav]").forEach(function (el) { el.hidden = true; }); menuNums(); comLang = null; }
     if (I18N) { I18N.before(langBefore); I18N.on(langAfter); }
