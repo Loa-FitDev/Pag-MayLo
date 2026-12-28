@@ -298,7 +298,7 @@
         var n = name.value.trim(), m = email.value.trim(), w = phone.value.trim();
         var bad = [
           err("pq-e-name", !n && ["pq.eName", "Escribí tu nombre."], [name]),
-          err("pq-e-email", !m ? ["pq.eEmail", "Escribí tu correo."] : !EMAIL.test(m) && ["pq.eEmail2", "Revisá el correo: tiene que ser como nombre@gmail.com."], [email]),
+          err("pq-e-email", m && !EMAIL.test(m) && ["pq.eEmail2", "Revisá el correo: tiene que ser como nombre@gmail.com."], [email]),
           err("pq-e-phone", !w ? ["pq.ePhone", "Escribí tu número de WhatsApp."] : (!PHONE.test(w) || digits(w) < 8) && ["pq.ePhone2", "Revisá el número: sólo números, espacios, + o -, y al menos 8 dígitos."], [phone])
         ];
         return bad[0] || bad[1] || bad[2];
@@ -314,7 +314,7 @@
     // Revisa una carta sin mostrar errores
     function quiet(k) {
       if (k === 0) return picked().length > 0;
-      if (k === 1) return !!name.value.trim() && EMAIL.test(email.value.trim()) && PHONE.test(phone.value.trim()) && digits(phone.value) >= 8;
+      if (k === 1) return !!name.value.trim() && (!email.value.trim() || EMAIL.test(email.value.trim())) && PHONE.test(phone.value.trim()) && digits(phone.value) >= 8;
       if (k === 2) { var v = checked(has), s = site.value.trim(); return !!v && !(v === "si" && s && !WEB.test(s)); }
       if (k === 3) return seen.when;
       if (k === 4) return seen.budget;
@@ -360,12 +360,13 @@
       var m = [
         "Hola, soy " + name.value.trim() + ". Quiero pedir un presupuesto.",
         "• Necesito: " + picked().map(function (c) { return c.value; }).join(", "),
-        "• Correo: " + email.value.trim(),
         "• WhatsApp: " + phone.value.trim(),
         "• Sitio web actual: " + siteText(true),
         "• Plazo: " + whenText(true),
         "• Presupuesto aproximado: " + budgetText(true)
       ];
+      // El correo es opcional: si no lo escribió, el renglón no va
+      if (email.value.trim()) m.splice(2, 0, "• Correo: " + email.value.trim());
       if (d) m.push("• Idea: " + d);
       return m.join("\n");
     }
