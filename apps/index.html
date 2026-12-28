@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<!--
+  Página de servicio /apps/. Armada con la receta del comentario de la página de referencia (sistemas-de-gestion/index.html).
+  Traducciones: assets/js/i18n/apps.js (claves "apps."). Dibujos propios: apps/pagina.css.
+-->
+<html lang="es-AR" data-i18n-meta="apps.meta">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Apps para negocios, instalables en el celular | LyM Desarrollo Web</title>
+    <meta name="description" content="Apps a medida que se instalan en el celular con un toque: turnos y reservas, menú QR y pedidos, pagos, avisos y panel para el dueño. Todo el país y el exterior.">
+    <meta name="author" content="LyM | Desarrollo Web">
+    <meta name="theme-color" content="#ECE6DC">
+
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Apps para negocios, instalables en el celular | LyM Desarrollo Web">
+    <meta property="og:description" content="Una app para tu negocio que tus clientes instalan en el celular con un toque: turnos, menú QR, pedidos, pagos y avisos. Trabajamos 100% online con todo el país y el exterior.">
+    <meta property="og:url" content="https://lymdesarrolloweb.com.ar/apps/">
+    <meta property="og:site_name" content="LyM Desarrollo Web">
+    <meta property="og:image" content="https://lymdesarrolloweb.com.ar/assets/img/og-hero.jpg">
+    <meta property="og:image:alt" content="LyM Desarrollo Web: «Hacemos webs. Mirá cómo.» junto al logotipo LyM en 3D">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Apps para negocios, instalables en el celular | LyM Desarrollo Web">
+    <meta name="twitter:description" content="Una app para tu negocio que tus clientes instalan en el celular con un toque: turnos, menú QR, pedidos, pagos y avisos. Trabajamos 100% online con todo el país y el exterior.">
+    <meta name="twitter:image" content="https://lymdesarrolloweb.com.ar/assets/img/og-hero.jpg">
+    <meta name="twitter:image:alt" content="LyM Desarrollo Web: «Hacemos webs. Mirá cómo.» junto al logotipo LyM en 3D">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://lymdesarrolloweb.com.ar/apps/#servicio",
+            "name": "Apps instalables a medida (PWA)",
+            "serviceType": "Aplicación web progresiva (PWA) para negocios",
+            "description": "Apps a medida que los clientes instalan en el celular desde el navegador, sin pasar por una tienda de apps: turnos y reservas, menú QR y pedidos, pagos, avisos al celular y panel para el dueño.",
+            "url": "https://lymdesarrolloweb.com.ar/apps/",
+            "provider": {
+              "@type": "ProfessionalService",
+              "@id": "https://lymdesarrolloweb.com.ar/#negocio",
+              "name": "LyM Desarrollo Web",
+              "url": "https://lymdesarrolloweb.com.ar/"
+            },
+            "areaServed": [
+              { "@type": "Country", "name": "Argentina" },
+              { "@type": "Place", "name": "Worldwide" }
+            ],
+            "audience": { "@type": "BusinessAudience", "audienceType": "Gimnasios, restaurantes, bares, cantinas, consultorios, boliches y eventos" },
+            "availableLanguage": ["es", "en", "pt"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lymdesarrolloweb.com.ar/" },
+              { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://lymdesarrolloweb.com.ar/#servicios" },
+              { "@type": "ListItem", "position": 3, "name": "Apps", "item": "https://lymdesarrolloweb.com.ar/apps/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="/assets/img/logo/logo-32.png?v=20261205" type="image/png" sizes="32x32">
+    <link rel="icon" href="/assets/img/logo/logo-96.png?v=20261205" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/assets/img/logo/logo-180.png?v=20261205">
+    <link rel="canonical" href="https://lymdesarrolloweb.com.ar/apps/">
+    <link rel="alternate" hreflang="es" href="https://lymdesarrolloweb.com.ar/apps/">
+    <link rel="alternate" hreflang="en" href="https://lymdesarrolloweb.com.ar/apps/?lang=en">
+    <link rel="alternate" hreflang="pt" href="https://lymdesarrolloweb.com.ar/apps/?lang=pt">
+    <link rel="alternate" hreflang="x-default" href="https://lymdesarrolloweb.com.ar/apps/">
+    <link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20270109">
+    <link rel="stylesheet" href="/assets/css/servicio.css?v=20270110">
+    <link rel="stylesheet" href="/apps/pagina.css?v=20270111">
+    <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
+    <script src="/assets/js/consent.js?v=20261204" defer></script>
+    <!-- Idiomas: primero las claves de esta página, después el módulo que traduce -->
+    <script src="/assets/js/i18n/apps.js?v=20270111" defer></script>
+    <script src="/assets/js/i18n.js?v=20270110" defer></script>
+    <script src="/assets/js/lym3d.js?v=20261217" defer></script>
+    <script src="/assets/js/resenas.js?v=20261228" defer></script>
+    <script src="/assets/js/site.js?v=20270109" defer></script>
+    <script src="/assets/js/servicio.js?v=20270110" defer></script>
+  </head>
+  <body class="svc">
+    <a class="skip" href="#contenido" data-i18n="ui.1">Saltar al contenido</a>
+
+    <!-- Navegación: la misma de la principal; los enlaces vuelven a sus secciones -->
+    <header class="nav" data-nav>
+      <a class="nav__brand" href="/" aria-label="LyM Desarrollo Web, ir al inicio" data-i18n-attr="aria-label:nav.1">
+        <img src="/assets/img/logo/logo-96.png" alt="" width="96" height="96">
+        <span class="nav__name mono" data-i18n="nav.2">Desarrollo web</span>
+      </a>
+      <nav class="nav__links" aria-label="Secciones" data-i18n-attr="aria-label:nav.3">
+        <a href="/" data-i18n="nav.4">Inicio</a>
+        <a href="/#servicios" aria-current="true" data-i18n="nav.6">Servicios</a>
+        <a href="/#proyectos" data-i18n="nav.7">Proyectos</a>
+        <a href="/#comentarios" data-com-nav hidden data-i18n="nav.13">Comentarios</a>
+        <a href="/#rubros" data-i18n="nav.8">Rubros</a>
+        <a href="/#nosotros" data-i18n="nav.9">Nosotros</a>
+        <a href="/#preguntas" data-i18n="nav.10">Preguntas</a>
+        <a href="/#contacto" data-i18n="nav.11">Contacto</a>
+      </nav>
+      <div class="lang lang--nav" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="lang__b mono" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" class="lang__b mono" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" class="lang__b mono" data-lang="pt" lang="pt-BR" aria-pressed="false" aria-label="Português">PT</button>
+      </div>
+      <button class="nav__toggle mono" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span data-menu-label data-i18n="nav.12">Menú</span><i aria-hidden="true"></i>
+      </button>
+      <span class="nav__prog" aria-hidden="true"><i data-prog></i></span>
+    </header>
+
+    <nav id="menu" class="menu" aria-label="Secciones" hidden data-i18n-attr="aria-label:menu.1">
+      <ol class="menu__list">
+        <li><a href="/" data-i18n-html="menu.2"><span class="mono">01</span>Inicio</a></li>
+        <li><a href="/#servicios" data-i18n-html="menu.4"><span class="mono">02</span>Servicios</a></li>
+        <li><a href="/#proyectos" data-i18n-html="menu.5"><span class="mono">03</span>Proyectos</a></li>
+        <li data-com-nav hidden><a href="/#comentarios" data-i18n-html="menu.11"><span class="mono">04</span>Comentarios</a></li>
+        <li><a href="/#rubros" data-i18n-html="menu.6"><span class="mono">04</span>Rubros</a></li>
+        <li><a href="/#nosotros" data-i18n-html="menu.7"><span class="mono">05</span>Nosotros</a></li>
+        <li><a href="/#preguntas" data-i18n-html="menu.8"><span class="mono">06</span>Preguntas</a></li>
+        <li><a href="/#contacto" data-i18n-html="menu.9"><span class="mono">07</span>Contacto</a></li>
+      </ol>
+      <div class="lang lang--menu" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="lang__b mono" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" class="lang__b mono" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" class="lang__b mono" data-lang="pt" lang="pt-BR" aria-pressed="false" aria-label="Português">PT</button>
+      </div>
+      <p class="mono menu__foot" data-i18n="menu.10">San Justo · Santa Fe · Argentina — 100% online</p>
+    </nav>
+
+    <main id="contenido">
+      <!-- Inicio de la página: dónde estás, qué es y para quién -->
+      <section class="top wrap" aria-labelledby="h1">
+        <nav class="crumbs" aria-label="Migas de pan" data-i18n-attr="aria-label:svc.crumbs">
+          <ol>
+            <li><a href="/" data-i18n="nav.4">Inicio</a></li>
+            <li><a href="/#servicios" data-i18n="nav.6">Servicios</a></li>
+            <li><span aria-current="page" data-i18n="apps.crumb">Apps</span></li>
+          </ol>
+        </nav>
+        <h1 id="h1"><span data-i18n="apps.h1">Apps para tu negocio, instalables en el celular,</span> <em><span data-i18n="svc.geo">en todo el país y el exterior.</span><svg class="mk" aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="1" d="M3 13 C 60 4, 120 17, 180 9 S 270 6, 297 12"/></svg></em></h1>
+        <div class="top__grid">
+          <div class="top__text">
+            <p class="top__p" data-i18n="apps.intro">Una app a medida que tus clientes instalan en el celular con un toque, sin pasar por una tienda: sacan turno, piden desde la mesa, pagan y reciben avisos. Vos manejás todo desde tu panel. La diseñamos y programamos desde San Justo, Santa Fe, y trabajamos 100% online con todo el país y el exterior.</p>
+            <div class="top__cta">
+              <a class="btn btn--mark" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20por%20una%20app" target="_blank" rel="noopener" data-i18n-html="svc.cta" data-i18n-attr="href:apps.wa">Pedí tu presupuesto <span aria-hidden="true">↗</span></a>
+              <a class="lnk mono" href="/#proyectos" data-i18n-html="svc.proy">Ver proyectos <span aria-hidden="true">→</span></a>
+            </div>
+            <dl class="top__dl mono">
+              <div><dt data-i18n="svc.dt1">Servicio</dt><dd data-i18n="apps.dd1">App instalable (PWA) a medida</dd></div>
+              <div><dt data-i18n="svc.dt2">Para</dt><dd data-i18n="apps.dd2">Gimnasios · restaurantes · boliches · etc.</dd></div>
+              <div><dt data-i18n="svc.dt3">Desde</dt><dd data-i18n="svc.dd3">San Justo, Santa Fe · online</dd></div>
+            </dl>
+          </div>
+          <figure class="top__dev">
+            <!-- El celular de la principal: rota solo entre turnos, menú QR y entradas (con movimiento reducido, queda en turnos) -->
+            <div class="apm" data-svc-live aria-hidden="true">
+              <div class="apm-tabs"><span data-i18n="srv.19">Turnos</span><span data-i18n="srv.20">Menú QR</span><span data-i18n="srv.21">Entradas</span></div>
+                <div class="apm-phone"><span class="apm-phone__isl"></span>
+                  <div class="apm-phone__sc apm-stack">
+                   <div class="apm-view apm-ap">
+                    <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                    <div class="apm-toast"><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i><span><b>Turno confirmado</b>Mié 11 · 10:30 con Juli</span></div>
+                    <div class="apm-ap__in">
+                      <div class="apm-ap__hi"><span><small>Hola, Caro</small><b>Reservá tu turno</b></span><span class="apm-ava">CA</span></div>
+                      <div class="apm-ap__svc"><i><svg viewBox="0 0 16 16"><circle cx="4" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><path d="M5.6 10.4L13 2M10.4 10.4L3 2"/></svg></i><span><b>Corte + barba</b>45 min · $9.000</span></div>
+                      <p class="apm-ap__lbl">Elegí el día</p>
+                      <div class="apm-ap__days"><span>Lun<b>9</b></span><span>Mar<b>10</b></span><span class="on">Mié<b>11</b></span><span>Jue<b>12</b></span><span>Vie<b>13</b></span></div>
+                      <p class="apm-ap__lbl">Horarios libres</p>
+                      <div class="apm-ap__slots"><span class="x">09:00</span><span>09:45</span><span class="on">10:30</span><span>11:15</span><span class="x">12:00</span><span>16:00</span></div>
+                      <p class="apm-ap__go">Confirmar turno</p>
+                    </div>
+                    <div class="apm-ap__tabs">
+                      <span class="on"><svg viewBox="0 0 20 20"><path d="M3 9l7-6 7 6v8H3z"/></svg></span>
+                      <span><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></span>
+                      <span><svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h8"/></svg></span>
+                      <span><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/></svg></span>
+                    </div>
+                   </div>
+                    <div class="apm-view apm-mq">
+                     <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                     <div class="apm-mq__h"><span class="apm-mq__qr"><svg viewBox="0 0 10 10"><path d="M0 0h4v4H0zM6 0h4v4H6zM0 6h4v4H0zM6 6h2v2H6zM8 8h2v2H8z"/></svg>Mesa 12 · menú por QR</span><p class="apm-mq__n">El Bodegón</p></div>
+                     <div class="apm-mq__in">
+                       <p class="apm-mq__cats"><span class="on">Principales</span><span>Entradas</span><span>Bebidas</span><span>Postres</span></p>
+                       <p class="apm-mq__f"><span class="on">Sin TACC</span><span>Veggie</span></p>
+                       <div class="apm-pdd"><span class="apm-pdd__k">Plato del día</span><div class="apm-dish"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#F3D9B1"/><ellipse cx="22" cy="24" rx="15" ry="11" fill="#C98A3B"/><ellipse cx="22" cy="23" rx="11" ry="7" fill="#D9482B"/><circle cx="18" cy="22" r="2.5" fill="#FFF3C4"/><circle cx="26" cy="24" r="2.5" fill="#FFF3C4"/><path d="M34 34l8-10M37 36l7-9" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/></svg><span><b>Milanesa napolitana</b><small>Con papas fritas</small></span><strong>$14.900</strong></div></div>
+                       <div class="apm-dish"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#F6E7C8"/><circle cx="19" cy="19" r="12" fill="#F2C14E"/><circle cx="19" cy="19" r="8" fill="#E9A23B"/><path d="M14 16l3 2M22 22l3-1" stroke="#7A4A12" stroke-width="1.5"/></svg><span><b>Provoleta<span class="apm-tg">Veggie</span></b><small>Con orégano y ají</small></span><strong>$7.500</strong></div>
+                       <div class="apm-dish"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#F3E2C8"/><path d="M6 24 C 8 12, 30 12, 32 24 Z" fill="#D9A15B"/><path d="M9 22 q3 -3 6 0 q3 -3 6 0 q3 -3 6 0" stroke="#B8763A" stroke-width="1.5" fill="none"/></svg><span><b>Empanadas × 3</b><small>Carne cortada a cuchillo</small></span><strong>$6.000</strong></div>
+                       <div class="apm-dish"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#FBEBD9"/><path d="M10 28 L13 14 H25 L28 28 Z" fill="#E7A94A"/><path d="M13 14 H25 L24 18 H14 Z" fill="#7A3E12"/></svg><span><b>Flan casero<span class="apm-tg">Sin TACC</span></b><small>Con dulce de leche</small></span><strong>$4.800</strong></div>
+                     </div>
+                     <div class="apm-mq__bar"><span>Llamar al mozo</span><span>Pedir la cuenta</span></div>
+                    </div>
+                    <div class="apm-view apm-tx">
+                     <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                     <div class="apm-tx__poster">
+                       <svg viewBox="0 0 218 196" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="apm-neo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E5C"/><stop offset=".6" stop-color="#8A1F7A"/><stop offset="1" stop-color="#FF3EA5"/></linearGradient></defs><rect width="218" height="196" fill="url(#apm-neo)"/><circle cx="150" cy="70" r="34" fill="none" stroke="#34E0FF" stroke-width="2.5"/><circle cx="150" cy="70" r="22" fill="#FF3EA5" opacity=".55"/><g stroke="#34E0FF" stroke-width="1" opacity=".55"><path d="M0 150 L218 150M0 166 L218 166M0 184 L218 184M109 140 L0 196M109 140 L60 196M109 140 L160 196M109 140 L218 196"/></g><g fill="#fff"><circle cx="30" cy="30" r="1.5"/><circle cx="70" cy="50" r="1"/><circle cx="196" cy="24" r="1.5"/><circle cx="96" cy="18" r="1"/></g></svg>
+                       <div class="apm-tx__pt"><small>Lote 2 a la venta</small><b>NOCHE NEÓN</b><span>Sáb 21.03 · 00:30 · Boliche Andén</span></div>
+                     </div>
+                     <div class="apm-tx__in">
+                       <p class="apm-lot x"><span>Lote 1</span><span>$6.000 · agotado</span></p>
+                       <p class="apm-lot on"><span>Lote 2</span><span>$8.000</span></p>
+                       <p class="apm-lot"><span>Lote 3</span><span>$10.000</span></p>
+                       <p class="apm-stp">Cantidad<span><i>−</i>2<i>+</i></span></p>
+                       <p class="apm-tx__buy">Comprar 2 entradas · $16.000</p>
+                     </div>
+                     <div class="apm-tk2">
+                       <p class="apm-tk2__h"><i>✓</i>¡Listo! Tus entradas</p>
+                       <div class="apm-tk2__b">
+                         <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><g fill="#140B2E"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/></g><g fill="#fff"><path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/></g><g fill="#140B2E"><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h2v2H8zM11 0h2v3h-2zM8 4h1v3H8zM10 5h3v1h-3zM0 8h3v1H0zM4 9h2v2H4zM8 8h2v3H8zM12 8h3v1h-3zM16 9h2v1h-2zM19 8h2v3h-2zM9 12h3v2H9zM14 12h2v3h-2zM17 13h3v1h-3zM8 15h2v1H8zM11 16h2v3h-2zM15 17h3v1h-3zM19 16h2v2h-2zM8 19h2v2H8zM14 19h1v2h-1zM17 19h2v2h-2z"/></g></svg>
+                         <span><b>Noche Neón · Sáb 21.03</b><br>2 personas · Lote 2<br><span class="apm-tk2__go">Mostralo en la puerta</span></span>
+                       </div>
+                     </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+            <figcaption class="top__cap" data-i18n="apps.cap">Pantallas de ejemplo: turnos, menú QR y entradas · datos inventados</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Qué incluye: cada parte con su pantalla de ejemplo (celular para lo que ve el cliente, computadora para el panel) -->
+      <section class="sec sec--2 wrap" aria-labelledby="inc-t">
+        <header class="inc__head">
+          <div>
+            <p class="tag mono" data-i18n="svc.inc">Qué incluye</p>
+            <h2 id="inc-t" data-i18n-html="apps.inc.h">Tu negocio, <em>en el celular de tus clientes.</em></h2>
+            <p class="lead" data-i18n="apps.inc.p">Estas son las partes que puede tener una app para un negocio. Como la hacemos a medida, armamos sólo lo que tu negocio usa y sumamos lo que falte.</p>
+          </div>
+          <p class="inc__note" data-i18n="svc.note">Recortes de ejemplo · datos inventados</p>
+        </header>
+        <ul class="inc">
+          <li class="f f--ins">
+            <p class="f__tab" data-i18n="apps.f1.tab">01 · Instalación</p>
+            <h3 data-i18n-html="apps.f1.h">Se instala <em>con un toque</em></h3>
+            <p class="f__p" data-i18n="apps.f1.p">Es una app web instalable (PWA): tus clientes la agregan a la pantalla de inicio desde el navegador, sin pasar por una tienda, y se abre como cualquier app.</p>
+            <div class="fxp" data-svc-live aria-hidden="true">
+              <div class="fxp__sc ins">
+                <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                <p class="ins__url"><svg viewBox="0 0 10 10"><path d="M2 4.5V3a3 3 0 0 1 6 0v1.5h.5V10h-7V4.5zm1.3 0h3.4V3a1.7 1.7 0 0 0-3.4 0z"/></svg>tunegocio.com.ar</p>
+                <div class="ins__pg">
+                  <p class="ins__logo"><i>TN</i>Tu negocio</p>
+                  <p class="ins__h">Reservá, pedí y pagá desde el celu</p>
+                  <span class="ins__ln"></span><span class="ins__ln ins__ln--s"></span>
+                  <span class="ins__btn">Sacar turno</span>
+                </div>
+                <div class="ins__sheet">
+                  <p class="ins__t">Agregar a la pantalla de inicio</p>
+                  <p class="ins__app"><i>TN</i><span><b>Tu negocio</b>tunegocio.com.ar</span></p>
+                  <p class="ins__go"><span>Cancelar</span><span class="on">Instalar</span></p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="f f--tur">
+            <p class="f__tab" data-i18n="apps.f2.tab">02 · Turnos</p>
+            <h3 data-i18n-html="apps.f2.h">Turnos <em>y reservas</em></h3>
+            <p class="f__p" data-i18n="apps.f2.p">Tus clientes ven los horarios libres y reservan solos, a cualquier hora. Vos ves la agenda del día sin anotar nada a mano.</p>
+            <div class="fxp" data-svc-live aria-hidden="true">
+              <div class="fxp__sc agd">
+                <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                <p class="agd__h"><small>Consultorio · Turnos</small><b>Jueves 12</b></p>
+                <ul class="agd__l">
+                  <li><em>09:00</em><span>Control<small>Dra. Paz</small></span><i class="ok">Confirmado</i></li>
+                  <li><em>09:45</em><span>Libre</span><i>Reservar</i></li>
+                  <li class="is-new"><em>10:30</em><span>Consulta<small>Dra. Paz</small></span><i class="ok">Reservado</i></li>
+                  <li><em>11:15</em><span>Libre</span><i>Reservar</i></li>
+                  <li><em>16:00</em><span>Libre</span><i>Reservar</i></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="f f--ped">
+            <p class="f__tab" data-i18n="apps.f3.tab">03 · Pedidos</p>
+            <h3 data-i18n-html="apps.f3.h">Pedidos <em>y menú QR</em></h3>
+            <p class="f__p" data-i18n="apps.f3.p">Escanean el QR de la mesa o abren la app, eligen del menú y hacen el pedido. Después siguen su estado hasta que está listo.</p>
+            <div class="fxp" data-svc-live aria-hidden="true">
+              <div class="fxp__sc ped">
+                <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                <p class="ped__h"><small>Mesa 7 · menú por QR</small><b>El Bodegón</b></p>
+                <ul class="ped__it">
+                  <li><span>Milanesa napolitana</span><span>$14.900</span></li>
+                  <li><span>Provoleta</span><span>$7.500</span></li>
+                  <li class="ped__tot"><span>Tu pedido</span><span>$22.400</span></li>
+                </ul>
+                <ol class="ped__st">
+                  <li class="done"><i>✓</i>Recibido</li>
+                  <li class="done"><i>✓</i>En la cocina</li>
+                  <li class="ped__go"><i>✓</i>Listo · va a tu mesa</li>
+                </ol>
+                <p class="ped__bar"><span>Llamar al mozo</span><span>Pedir la cuenta</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="f f--pag">
+            <p class="f__tab" data-i18n="apps.f4.tab">04 · Pagos</p>
+            <h3 data-i18n-html="apps.f4.h">Pagos <em>y cuotas</em></h3>
+            <p class="f__p" data-i18n="apps.f4.p">Cada cliente ve lo que tiene que pagar, como la cuota del mes o un pedido, y elige cómo: Mercado Pago, transferencia o en el local, según cómo cobres vos.</p>
+            <div class="fxp" data-svc-live aria-hidden="true">
+              <div class="fxp__sc cuo">
+                <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                <p class="cuo__h"><small>Gimnasio · Mi cuenta</small><b>Cuota de diciembre</b></p>
+                <div class="cuo__card"><span>Plan 3 veces por semana</span><b>$25.000</b><span class="cuo__st"><span class="cuo__a">Vence el 10/12</span><span class="cuo__b">Pagada ✓</span></span></div>
+                <p class="cuo__lbl">Elegí cómo pagar</p>
+                <p class="cuo__m on">Mercado Pago</p>
+                <p class="cuo__m">Transferencia</p>
+                <p class="cuo__m">En el mostrador</p>
+                <p class="cuo__go">Pagar $25.000</p>
+              </div>
+            </div>
+          </li>
+          <li class="f f--avi">
+            <p class="f__tab" data-i18n="apps.f5.tab">05 · Avisos</p>
+            <h3 data-i18n-html="apps.f5.h">Avisos <em>al celular</em></h3>
+            <p class="f__p" data-i18n="apps.f5.p">La app les avisa a tus clientes lo que importa: que salió el menú del día, que su pedido está listo o que se acerca su turno.</p>
+            <div class="fxp" data-svc-live aria-hidden="true">
+              <div class="fxp__sc avi">
+                <div class="apm-sbar"><span>9:41</span><span class="apm-sbar__i"><svg viewBox="0 0 15 10"><rect x="0" y="7" width="2.5" height="3"/><rect x="4" y="5" width="2.5" height="5"/><rect x="8" y="2.5" width="2.5" height="7.5"/><rect x="12" y="0" width="2.5" height="10"/></svg><svg viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="12" height="6" rx="1.2"/><rect x="19.5" y="3.5" width="1.5" height="3" rx=".7"/></svg></span></div>
+                <p class="avi__clock"><small>Jueves 12 de diciembre</small><b>12:41</b></p>
+                <div class="avi__n avi__n--1"><i>C</i><span><b>Cantina</b>Ya salió el menú del día</span><small>ahora</small></div>
+                <div class="avi__n avi__n--2"><i>B</i><span><b>El Bodegón</b>Tu pedido está listo</span><small>ahora</small></div>
+                <div class="avi__n avi__n--3"><i>CP</i><span><b>Consultorio</b>Mañana 10:30 · tu turno</span><small>1 h</small></div>
+              </div>
+            </div>
+          </li>
+          <li class="f f--pan">
+            <p class="f__tab" data-i18n="apps.f6.tab">06 · Panel</p>
+            <h3 data-i18n-html="apps.f6.h">Panel <em>para el dueño</em></h3>
+            <p class="f__p" data-i18n-html="apps.f6.p">Desde tu panel manejás todo: clientes, turnos, pedidos, pagos y estadísticas. Así funciona el panel de <a href="/#caso-mvp">MVP GYM</a>.</p>
+            <div class="fx" data-app="Tu negocio · Panel" data-svc-live aria-hidden="true">
+              <div class="fx__box pan">
+                <p class="fx__h"><span>Hoy</span><span>Jueves 12</span></p>
+                <div class="pan__k"><div><small>Turnos</small><b class="num">14</b></div><div><small>Pedidos</small><b class="num">23</b></div><div><small>Pagos</small><b class="num">9</b></div></div>
+                <ul class="pan__l">
+                  <li class="is-new"><span>Pedido · Mesa 7</span><span class="chip chip--mark">Nuevo</span></li>
+                  <li><span>Turno 10:30 · Caro A.</span><span class="chip chip--ok">Confirmado</span></li>
+                  <li><span>Cuota · Julián P.</span><span class="chip chip--ok">Pagada</span></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Para qué negocios: "· etc." porque la lista no es completa -->
+      <section class="sec wrap" aria-labelledby="neg-t">
+        <p class="tag mono" data-i18n="svc.neg">Para qué negocios</p>
+        <h2 id="neg-t" data-i18n-html="apps.neg.h">Para el negocio <em>que tengas.</em></h2>
+        <ul class="neg">
+          <li><span class="neg__n mono">01</span><h3 data-i18n="apps.n1.h">Gimnasios</h3><p data-i18n-html="apps.n1.p">Los socios ven su rutina y pagan la cuota desde el celular; el dueño maneja todo desde su panel. Así funciona <a href="/#caso-mvp">MVP GYM</a>.</p></li>
+          <li><span class="neg__n mono">02</span><h3 data-i18n="apps.n2.h">Restaurantes y bares</h3><p data-i18n="apps.n2.p">Menú por QR en cada mesa, pedidos desde el celular y el plato del día siempre al día.</p></li>
+          <li><span class="neg__n mono">03</span><h3 data-i18n="apps.n3.h">Cantinas</h3><p data-i18n-html="apps.n3.p">Pedir con anticipación y pasar a retirar, sin hacer fila. Como la <a href="/#caso-cantina">Cantina ISP Nº20</a>, publicada como demostración.</p></li>
+          <li><span class="neg__n mono">04</span><h3 data-i18n="apps.n4.h">Consultorios</h3><p data-i18n="apps.n4.p">Turnos online con los horarios libres de cada profesional y la agenda del día a la vista.</p></li>
+          <li><span class="neg__n mono">05</span><h3 data-i18n="apps.n5.h">Boliches y eventos</h3><p data-i18n="apps.n5.p">Venta de entradas por lote, con un QR para mostrar en la puerta.</p></li>
+          <li class="neg--libre"><span class="neg__n mono">··</span><h3 data-i18n="svc.libre.h">¿El tuyo no está?</h3><p><span data-i18n="apps.n6.p">La hacemos igual. Si tu negocio no se parece a ningún ejemplo, la armamos desde cero.</span> <a href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20por%20una%20app" target="_blank" rel="noopener" data-i18n="svc.libre.a" data-i18n-attr="href:apps.wa">Contanos de tu negocio ↗</a></p></li>
+        </ul>
+      </section>
+
+      <!-- Preguntas: sólo con lo que ya dice el sitio -->
+      <section class="sec sec--2 wrap" aria-labelledby="faq-t">
+        <div class="sfaq">
+          <header>
+            <p class="tag mono" data-i18n="faq.1">Preguntas</p>
+            <h2 id="faq-t" data-i18n-html="faq.2">Lo que siempre <em>nos preguntan.</em></h2>
+          </header>
+          <div class="sfaq__list">
+            <details open><summary data-i18n="apps.q1">¿Cuánto cuesta una app?</summary><p data-i18n="apps.a1">Depende de lo que necesite tu negocio. Contanos tu idea por WhatsApp o pedí tu presupuesto: te respondemos a la brevedad.</p></details>
+            <details><summary data-i18n="apps.q2">¿Hay que bajarla de una tienda?</summary><p data-i18n="apps.a2">No. Es una app web instalable (PWA): se abre desde un link o un QR y se agrega a la pantalla de inicio con un toque, sin pasar por Google Play ni App Store. No ocupa lugar y funciona en cualquier celular.</p></details>
+            <details><summary data-i18n="svc.q.time">¿Cuánto tarda?</summary><p data-i18n="svc.a.time">En general, unas 4 semanas. Depende del proyecto y de lo que tengamos en curso.</p></details>
+            <details><summary data-i18n="svc.q.where">¿Trabajan con negocios de otras ciudades?</summary><p data-i18n="svc.a.where">Sí. Somos 100% online: trabajamos con todo el país y también con el exterior.</p></details>
+            <details><summary data-i18n="svc.q.start">¿Qué les mando para empezar?</summary><p data-i18n="apps.a5">Contanos de tu negocio y qué querés que tus clientes hagan desde el celular: sacar turno, pedir, pagar o comprar entradas. Si ya tenés logo, fotos o el menú armado, mejor; si no, lo resolvemos igual.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Otros servicios: cada uno con su página -->
+      <section class="sec wrap" aria-labelledby="otros-t">
+        <p class="tag mono" data-i18n="svc.otros">Otros servicios</p>
+        <h2 id="otros-t" data-i18n-html="svc.otros.h">También <em>hacemos.</em></h2>
+        <ul class="otros">
+          <li><a class="otro" href="/paginas-web/"><span class="otro__art" aria-hidden="true"><svg viewBox="0 0 220 136" preserveAspectRatio="xMidYMid meet"><rect class="p" x="36" y="14" width="148" height="98" rx="4"/><path d="M36 30h148"/><circle class="af" cx="47" cy="22" r="3"/><circle cx="57" cy="22" r="3"/><circle cx="67" cy="22" r="3"/><path class="ln" d="M48 44h52M48 53h38"/><g class="web-cta"><rect class="af" x="48" y="62" width="34" height="11" rx="5.5"/></g><g class="web-card"><rect class="as" x="116" y="40" width="28" height="34" rx="2"/></g><g class="web-card"><rect class="p" x="148" y="40" width="26" height="34" rx="2"/><path class="ln" d="M153 66h15"/></g><path class="ln" d="M48 86h126M48 95h88"/></svg><span class="otro__url">/paginas-web/</span></span><h3 data-i18n-html="svc.web.t">Páginas <em>web</em></h3><p data-i18n="svc.web.p">Webs institucionales y tiendas online, con tus productos y un botón para comprar o escribirte.</p><span class="otro__go"><span data-i18n="svc.go">Ver página</span><span class="otro__arr" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li>
+          <li><a class="otro" href="/bots-de-whatsapp/"><span class="otro__art" aria-hidden="true"><svg viewBox="0 0 220 136" preserveAspectRatio="xMidYMid meet"><g class="wa-in"><path class="p" d="M46 14h86a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H54l-14 9V20a6 6 0 0 1 6-6z"/><path class="ln" d="M52 25h62M52 34h38"/></g><g class="wa-out"><path class="as" d="M172 54H88a6 6 0 0 0-6 6v18a6 6 0 0 0 6 6h78l12 8V60a6 6 0 0 0-6-6z"/><path class="ln" d="M94 65h52M94 74h30"/><path class="a" d="M146 77l3 3 6-6M153 77l3 3 6-6"/></g><path class="p" d="M46 94h38a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6H40v-12a6 6 0 0 1 6-6z"/><g class="wa-dots"><circle class="i" cx="54" cy="103" r="2.8" stroke="none"/><circle class="i" cx="64" cy="103" r="2.8" stroke="none"/><circle class="i" cx="74" cy="103" r="2.8" stroke="none"/></g></svg><span class="otro__url">/bots-de-whatsapp/</span></span><h3 data-i18n-html="svc.bots.t">Bots <em>de WhatsApp</em></h3><p data-i18n="svc.bots.p">Responden lo de siempre y toman turnos o pedidos mientras vos trabajás.</p><span class="otro__go"><span data-i18n="svc.go">Ver página</span><span class="otro__arr" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li>
+          <li><a class="otro" href="/sistemas-de-gestion/"><span class="otro__art" aria-hidden="true"><svg viewBox="0 0 220 136" preserveAspectRatio="xMidYMid meet"><rect class="p" x="44" y="14" width="132" height="84" rx="4"/><path class="p" d="M30 106h160l-8 10H38z"/><path d="M110 98v8"/><path class="ln" d="M56 28h44M56 37h28"/><g class="sdg-code"><path d="M58 52v30M62 52v30M67 52v30M70 52v30M75 52v30M80 52v30M84 52v30M89 52v30"/></g><path class="a" d="M52 67h44"/><g class="sdg-bars"><rect class="i" x="112" y="58" width="10" height="28" stroke="none"/><rect class="af" x="128" y="44" width="10" height="42"/><rect class="i" x="144" y="64" width="10" height="22" stroke="none"/></g></svg><span class="otro__url">/sistemas-de-gestion/</span></span><h3 data-i18n-html="svc.sdg.t">Sistemas <em>de gestión</em></h3><p data-i18n="svc.sdg.p">Para kioscos, almacenes y comercios: ventas con lector, caja del día, stock y medios de pago.</p><span class="otro__go"><span data-i18n="svc.go">Ver página</span><span class="otro__arr" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li>
+          <li><a class="otro" href="/invitaciones-digitales/"><span class="otro__art" aria-hidden="true"><svg viewBox="0 0 220 136" preserveAspectRatio="xMidYMid meet"><rect class="p" x="58" y="58" width="104" height="56" rx="3"/><g class="inv-card"><rect class="p" x="70" y="24" width="80" height="62" rx="2"/><path class="af" d="M110 47c-3-6-12-4-10 3 1 4 10 10 10 10s9-6 10-10c2-7-7-9-10-3z" stroke-width="1.2"/><path class="ln" d="M88 35h44M94 72h32"/></g><path class="p" d="M58 66l52 28 52-28v48H58z"/><path d="M58 114l40-28M162 114l-40-28"/><path class="a" d="M42 40l5 5m0-5l-5 5M172 24l4 4m0-4l-4 4M178 52l5 5m0-5l-5 5"/></svg><span class="otro__url">/invitaciones-digitales/</span></span><h3 data-i18n-html="svc.inv.t">Invitaciones <em>digitales</em></h3><p data-i18n="svc.inv.p">Para cumpleaños, casamientos y eventos: ubicación, entrada, menú y la música.</p><span class="otro__go"><span data-i18n="svc.go">Ver página</span><span class="otro__arr" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="pie__top">
+        <canvas class="pie__canvas" data-pie-3d aria-hidden="true"></canvas>
+        <p class="pie__hint mono" aria-hidden="true" data-i18n="pie.1">Movelo con el mouse</p>
+      </div>
+      <div class="pie__grid">
+        <div class="pie__brand">
+          <p class="pie__claim" data-i18n-html="pie.2">Webs que no cierran <em>nunca.</em></p>
+          <p class="pie__logo"><img src="/assets/img/logo/logo-360.png" alt="" width="360" height="360" loading="lazy"><span>LyM Desarrollo Web</span></p>
+        </div>
+        <ul class="pie__col pie__col--red">
+          <li><a href="https://www.instagram.com/lym_desarrollo_web" target="_blank" rel="noopener"><svg class="gl gl--line" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.6"></circle><circle class="gl__dot" cx="17.6" cy="6.4" r="1.3"></circle></svg>Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20sobre%20un%20proyecto%20web" target="_blank" rel="noopener" data-i18n-attr="href:wa.href"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>WhatsApp <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lymdesarrolloweb@gmail.com&amp;su=Consulta%20por%20un%20proyecto" target="_blank" rel="noopener" data-i18n-attr="href:gmail.href"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"></path></svg>Gmail <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <ul class="pie__col">
+          <li><button class="link-btn" type="button" data-dialog-open="terms-dialog" data-i18n="pie.3">Términos y Condiciones</button></li>
+          <li><button class="link-btn" type="button" data-dialog-open="privacy-dialog" data-i18n="pie.4">Política de Privacidad</button></li>
+          <li><button class="link-btn" type="button" data-cookie-preferences data-i18n="pie.5">Preferencias de cookies</button></li>
+        </ul>
+      </div>
+      <div class="pie__copy">
+        <p class="pie__by"><span data-i18n="pie.7">Desarrollado por</span> <a href="https://lymdesarrolloweb.com.ar/"><img src="/assets/img/logo/logo-96.png" alt="" width="22" height="22" loading="lazy">LyM Desarrollo Web</a></p>
+        <p data-i18n="pie.6">© 2026 LyM Desarrollo Web. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <div class="cur" aria-hidden="true" data-cur><i></i><span class="mono" data-cur-l></span></div>
+
+    <!-- Aviso de cookies: consent.js lo muestra si no hay elección guardada -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden data-i18n-attr="aria-label:cookie.1">
+      <div class="cookie-banner__body">
+        <p class="cookie-banner__text" data-i18n="cookie.2">Usamos cookies de Microsoft Clarity y de los servicios que carga Google Tag Manager para entender cómo se usa el sitio. Clarity puede registrar tu navegación (clics y desplazamiento). Solo se activan si aceptás.</p>
+        <button class="link-btn cookie-banner__link" type="button" data-dialog-open="privacy-dialog" data-i18n="cookie.3">Leer la Política de Privacidad</button>
+      </div>
+      <div class="cookie-banner__actions">
+        <button class="pill-btn cap" type="button" data-consent-choice="denied" data-i18n="cookie.4">Rechazar</button>
+        <button class="pill-btn pill-btn--accent cap" type="button" data-consent-choice="granted" data-i18n="cookie.5">Aceptar</button>
+      </div>
+    </div>
+    <!-- WhatsApp siempre a mano -->
+    <a class="fab" href="https://wa.me/5493498449229?text=Hola,%20quiero%20consultar%20por%20una%20app" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" data-cursor="WhatsApp" data-i18n-attr="aria-label:ui.2;href:apps.wa">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+    </a>
+
+    <dialog id="terms-dialog" class="legal-dialog" aria-labelledby="terms-title">
+      <div class="legal-dialog__head">
+        <h2 id="terms-title" data-i18n="terms.1">Términos y Condiciones de Uso</h2>
+        <button class="legal-dialog__close" type="button" data-dialog-close aria-label="Cerrar Términos y Condiciones" data-i18n-attr="aria-label:terms.2">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="legal-dialog__body">
+        <p data-i18n-html="terms.3"><strong>1. Objeto y Aceptación</strong><br>
+          Estos Términos y Condiciones regulan el uso del sitio web de L&amp;M Studio y la prestación de nuestros servicios de diseño y desarrollo web. Al navegar o contratar nuestros servicios, usted acepta estos términos.</p>
+        <p data-i18n-html="terms.4"><strong>2. Uso del Sitio Web</strong><br>
+          Usted se compromete a utilizar nuestro sitio web de forma lícita y no realizar actividades que dañen, inutilicen o sobrecarguen nuestra plataforma. Queda prohibida la copia, reproducción o distribución de cualquier contenido de este sitio sin nuestro permiso explícito.</p>
+        <p data-i18n-html="terms.5"><strong>3. Propiedad Intelectual</strong><br>
+          L&amp;M Studio: El contenido (textos, gráficos, logo, código) de este sitio web es propiedad exclusiva de L&amp;M Studio y está protegido.</p>
+        <p data-i18n="terms.6">Entrega al Cliente: Una vez finalizado y pagado el proyecto, la propiedad intelectual sobre el código y el diseño específico desarrollado se transfiere al cliente, salvo acuerdo explícito en contrario (detallado en el contrato de servicio).</p>
+        <p data-i18n-html="terms.7"><strong>4. Limitación de Responsabilidad</strong><br>
+          L&amp;M Studio no garantiza la disponibilidad ininterrumpida del sitio web.</p>
+        <p data-i18n="terms.8">No somos responsables por los daños derivados del uso indebido de los servicios por parte del cliente o por factores externos (caídas de hosting, ataques informáticos, etc.).</p>
+        <p data-i18n-html="terms.9"><strong>5. Ley Aplicable</strong><br>
+          Estos Términos y Condiciones se rigen por las leyes de la República Argentina y la jurisdicción de la Provincia de Santa Fe.</p>
+      </div>
+    </dialog>
+
+    <dialog id="privacy-dialog" class="legal-dialog" aria-labelledby="privacy-title">
+      <div class="legal-dialog__head">
+        <h2 id="privacy-title" data-i18n-html="priv.1">Política de Privacidad de L&amp;M Studio</h2>
+        <button class="legal-dialog__close" type="button" data-dialog-close aria-label="Cerrar Política de Privacidad" data-i18n-attr="aria-label:priv.2">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="legal-dialog__body">
+        <p data-i18n-html="priv.3"><strong>Introducción y Responsable</strong><br>
+          Somos Loana y Marcos (L&amp;M Studio), con domicilio en San Justo, Santa Fe. Nos comprometemos a proteger la privacidad de los usuarios y clientes que visitan nuestro sitio web. Esta política describe cómo recogemos, utilizamos y protegemos la información personal que usted nos proporciona.</p>
+        <p data-i18n-html="priv.4"><strong>Finalidad del Tratamiento</strong><br>
+          Gestión de Consultas: Usamos sus datos para responder sus preguntas, enviar cotizaciones y gestionar las solicitudes de proyecto.</p>
+        <p data-i18n="priv.5">Mejora del Servicio: Los datos de navegación nos ayudan a optimizar la estructura y el contenido de nuestro sitio web.</p>
+        <p data-i18n-html="priv.6"><strong>Cookies y Herramientas de Análisis</strong><br>
+          Para medir cómo se usa el sitio utilizamos dos servicios de terceros. Solo se cargan si usted acepta el aviso de cookies; si los rechaza o no elige ninguna opción, no se cargan.</p>
+        <ul>
+          <li data-i18n="priv.7">Google Tag Manager (Google LLC): administra las etiquetas del sitio y nos permite medir su uso, por ejemplo qué secciones se visitan.</li>
+          <li data-i18n="priv.8">Microsoft Clarity (Microsoft Corporation): mide el uso del sitio y puede grabar la sesión de navegación, incluidos clics, desplazamiento y recorrido entre secciones.</li>
+        </ul>
+        <p data-i18n="priv.9">Estos proveedores pueden tratar los datos fuera de Argentina. Puede cambiar su elección en cualquier momento con el botón "Preferencias de cookies", al pie de la página.</p>
+        <p data-i18n-html="priv.10"><strong>Sus Derechos</strong><br>
+          Usted tiene el derecho de acceder, rectificar, cancelar u oponerse al tratamiento de sus datos. Para ejercer estos derechos, puede escribirnos a nuestro correo electrónico: <a href="mailto:lymdesarrolloweb@gmail.com">lymdesarrolloweb@gmail.com</a></p>
+        <p data-i18n-html="priv.11"><strong>Enlaces a Terceros</strong><br>
+          Nuestro sitio puede contener enlaces a sitios externos (como Instagram o WhatsApp). Nosotros no somos responsables de las políticas de privacidad de esos sitios web.</p>
+      </div>
+    </dialog>
+  </body>
+</html>
