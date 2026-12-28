@@ -98,7 +98,7 @@
 
   /* ---------- Freno en el manifiesto ----------
      La primera vez que se baja hasta el manifiesto, la página se acomoda en la sección y se queda quieta mientras corre la animación.
-     Se suelta sola al terminar, con "Seguir ↓", si la persona insiste con el scroll o, como mucho, a los 6 s. Una sola vez por visita. */
+     Se suelta sola al terminar, con "Seguir ↓", si la persona insiste con el scroll o, como mucho, a los 9 s. Una sola vez por visita. */
   var holdUsed = false, holding = false, holdArmed = false, holdTimer = 0, jumpUntil = 0, lastInput = 0, holdBtn = null;
   var push = { start: 0, last: 0, n: 0 };
   var HOLD_EVENTS = ["wheel", "touchmove", "keydown"];
@@ -130,7 +130,7 @@
     function arm() { if (!holding) return; if (lenis) lenis.stop(); holdArmed = true; }
     if (lenis) lenis.scrollTo(y, { duration: 0.8, easing: easeInOut, lock: true, force: true, onComplete: arm });
     else glideTo(y, arm, 0.8);
-    holdTimer = setTimeout(holdEnd, 6000);
+    holdTimer = setTimeout(holdEnd, 9000);
   }
   function holdEnd() {
     if (!holding) return;
@@ -693,8 +693,8 @@
       }
     });
     maniTl = tl;
-    // 3,2 pasos en unos 4 segundos (lo que dura el freno); con movimiento reducido, directo al final
-    tl.timeScale(0.8);
+    // 3,2 pasos en unos 7 segundos (lo que dura el freno); con movimiento reducido, directo al final
+    tl.timeScale(0.45);
     // Se repite sólo si la persona salió de la sección y volvió; un rearmado sin salir la deja en el final
     function play() { if (maniDone && !maniLeft) return false; maniLeft = false; if (RM) tl.progress(1); else tl.restart(); return true; }
     // Bajando hasta acá por primera vez, la página frena mientras corre la animación
