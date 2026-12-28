@@ -1,0 +1,101 @@
+/* /bots-de-whatsapp/: dibujos propios de esta página (el teléfono con el chat y los recortes de "Qué incluye").
+   El molde común está en /assets/css/servicio.css. Todos los datos de los chats son de ejemplo. */
+
+/* ---------- Teléfono: un bot tomando un turno por WhatsApp ---------- */
+.top__dev > .dev { align-self: center; }
+.tel { position: relative; width: 340px; height: 730px; padding: 11px; background: var(--film); border-radius: 48px; box-shadow: 12px 12px 0 rgba(19, 40, 90, .14), inset 0 0 0 1.5px var(--blue); }
+.tel__sc { position: relative; height: 100%; border-radius: 38px; overflow: hidden; font-family: var(--sans); }
+.tel__isl { position: absolute; z-index: 5; top: 10px; left: 50%; width: 86px; height: 24px; margin-left: -43px; border-radius: 14px; background: #000; }
+.wa { display: flex; flex-direction: column; background: #EFE7DC; color: #1C2A25; line-height: 1.35; }
+.wa__bar { display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 6px 28px 0 32px; background: #0F5A4C; color: #fff; font-size: 13px; font-weight: 600; }
+.wa__bar-i { display: flex; gap: 5px; align-items: center; }
+.wa__bar svg { width: 17px; height: 11px; fill: currentColor; }
+.wa__h { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; background: #0F5A4C; color: #fff; }
+.wa__h svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; }
+.wa__ava { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #CFE9DF; color: #0F5A4C; font-size: 12px; font-weight: 700; }
+.wa__who { flex: 1; min-width: 0; line-height: 1.25; }
+.wa__who b { display: block; font-size: 15px; }
+.wa__who small { font-size: 11.5px; color: #BFE3D6; }
+.wa__chat { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow: hidden; }
+.wa__chat, .ch { background-color: #EFE7DC; background-image: radial-gradient(rgba(15, 90, 76, .07) 1.2px, transparent 1.3px); background-size: 14px 14px; }
+.wa__in { display: flex; gap: 8px; align-items: center; padding: 10px 10px 18px; }
+.wa__in span { flex: 1; padding: 9px 14px; border-radius: 20px; background: #fff; font-size: 13px; color: #8A958F; }
+.wa__in i { width: 36px; height: 36px; border-radius: 50%; background: #0F5A4C; display: grid; place-items: center; }
+.wa__in svg { width: 15px; height: 15px; fill: #fff; }
+.wa__sys { align-self: center; padding: 3px 10px; border-radius: 8px; background: #FFF3C9; color: #5B4A12; font-size: 11px; text-align: center; }
+.wa__typing { align-self: flex-start; display: flex; gap: 4px; padding: 10px 12px; border-radius: 10px; background: #fff; }
+.wa__typing i { width: 6px; height: 6px; border-radius: 50%; background: #8FA39B; animation: waDot 1s infinite; }
+.wa__typing i:nth-child(2) { animation-delay: .15s; } .wa__typing i:nth-child(3) { animation-delay: .3s; }
+
+/* Globos y respuestas rápidas (en el teléfono y en las pantallas de "Qué incluye") */
+.bb { max-width: 82%; padding: 7px 9px 5px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .08); font-size: 12.5px; line-height: 1.35; color: #1C2A25; }
+.bb small { display: block; margin-top: 1px; text-align: right; font-size: 9.5px; color: #7C8A84; }
+.bb--yo { align-self: flex-end; background: #D8F5C8; border-top-right-radius: 3px; }
+.bb--bot, .bb--hum { align-self: flex-start; border-top-left-radius: 3px; }
+.bb--hum b { display: block; font-size: 11px; color: #B4501A; }
+.qr { display: flex; flex-wrap: wrap; gap: 6px; align-self: flex-start; }
+.qr span { padding: 4px 10px; border-radius: 14px; background: #fff; border: 1px solid #0F5A4C; color: #0F5A4C; font-size: 11.5px; font-weight: 700; }
+.qr .on { background: #0F5A4C; color: #fff; }
+.tel .bb { font-size: 13.5px; }
+.tel .bb small { font-size: 10px; }
+.tel .qr span { padding: 5px 11px; font-size: 12.5px; }
+
+/* El chat del teléfono avanza solo (14 s): elige "Sacar turno", el bot ofrece horarios, se elige 12:00 y queda anotado */
+.t-s1 { animation: waOn1 14s infinite; } .t-s2 { animation: waIn2 14s infinite; } .t-s3 { animation: waIn3 14s infinite; }
+.t-s4 { animation: waOn4 14s infinite; } .t-s5 { animation: waIn5 14s infinite; } .t-s6 { animation: waTyp 14s infinite; } .t-s7 { animation: waIn7 14s infinite; }
+@keyframes waDot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes waOn1 { 0%, 12% { background: #fff; color: #0F5A4C; } 14%, 92% { background: #0F5A4C; color: #fff; } 97%, 100% { background: #fff; color: #0F5A4C; } }
+@keyframes waIn2 { 0%, 16% { opacity: 0; transform: translateY(6px); } 19%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes waIn3 { 0%, 26% { opacity: 0; transform: translateY(6px); } 29%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes waOn4 { 0%, 40% { background: #fff; color: #0F5A4C; } 43%, 92% { background: #0F5A4C; color: #fff; } 97%, 100% { background: #fff; color: #0F5A4C; } }
+@keyframes waIn5 { 0%, 45% { opacity: 0; transform: translateY(6px); } 48%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes waTyp { 0%, 50% { display: none; opacity: 0; } 51%, 64% { display: flex; opacity: 1; } 65%, 100% { display: none; opacity: 0; } }
+@keyframes waIn7 { 0%, 65% { opacity: 0; transform: translateY(6px); } 68%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+
+/* ---------- Qué incluye: lugar de cada bloque ---------- */
+.f--faq { grid-column: 1 / 8; } .f--tur { grid-column: 8 / 13; }
+.f--ped { grid-column: 1 / 7; } .f--avi { grid-column: 7 / 13; }
+.f--per { grid-column: 1 / 6; } .f--hor { grid-column: 6 / 13; }
+
+/* WhatsApp Web dentro del monitor: el chat solo o el chat con un panel al lado */
+.ch { display: flex; flex-direction: column; gap: 7px; padding: 14px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) 230px; }
+.duo > .ch { border-right: 1.5px solid var(--ink); }
+.kb .row.is-on { background: var(--paper-2); }
+.hor__now { color: var(--mark) !important; font-weight: 600 !important; }
+.hor__q { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; border-top: 1.5px solid var(--ink); background: var(--ink); color: var(--paper-2); font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.hor__q b { font-size: 15px; }
+
+/* Pedido: el detalle dentro del globo del bot */
+.ord { min-width: 220px; }
+.ord__h { font-weight: 700; }
+.ord__r { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; }
+.ord__t { margin-top: 3px; padding-top: 6px; border-top: 1px dashed #B9C3BE; font-weight: 700; }
+.ord__q { margin-top: 4px; }
+
+/* Preguntas frecuentes: escribe y responde (8 s); Turnos: elige un horario y queda anotado */
+.c-typ { animation: cTyp 8s infinite; }
+.f--faq .c-in { animation: cIn 8s infinite; }
+.c-pick { animation: cPick 8s infinite; }
+.f--tur .c-in { animation: cIn2 8s infinite; }
+.f--tur .c-in2 { animation: cIn3 8s infinite; }
+@keyframes cTyp { 0%, 8% { display: none; opacity: 0; } 9%, 30% { display: flex; opacity: 1; } 31%, 100% { display: none; opacity: 0; } }
+@keyframes cIn { 0%, 30% { opacity: 0; transform: translateY(6px); } 34%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes cPick { 0%, 20% { background: #fff; color: #0F5A4C; } 24%, 92% { background: #0F5A4C; color: #fff; } 97%, 100% { background: #fff; color: #0F5A4C; } }
+@keyframes cIn2 { 0%, 28% { opacity: 0; transform: translateY(6px); } 32%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes cIn3 { 0%, 48% { opacity: 0; transform: translateY(6px); } 52%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+
+@media (max-width: 1099px) {
+  .f--faq, .f--hor { grid-column: 1 / -1; }
+  .f--tur, .f--ped, .f--avi, .f--per { grid-column: auto; }
+}
+@media (max-width: 759px) {
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .duo > .ch { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+  .ord { min-width: 0; }
+}
+/* Con movimiento reducido el chat queda quieto y completo (servicio.css apaga las animaciones) */
+@media (prefers-reduced-motion: reduce) {
+  .wa__typing { display: none; }
+  .t-s1, .t-s4, .c-pick { background: #0F5A4C; color: #fff; }
+}
