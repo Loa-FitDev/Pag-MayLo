@@ -408,7 +408,8 @@
     "pie.3": `Terms and Conditions`,
     "pie.4": `Privacy Policy`,
     "pie.5": `Cookie preferences`,
-    "pie.6": `© 2026 LyM Desarrollo Web · San Justo, Santa Fe, Argentina`,
+    "pie.6": `© 2026 LyM Desarrollo Web. All rights reserved.`,
+    "pie.7": `Developed by`,
 
     "cookie.1": `Cookie notice`,
     "cookie.2": `We use cookies from Microsoft Clarity and from the services loaded by Google Tag Manager to understand how the site is used. Clarity may record your browsing (clicks and scrolling). They are only enabled if you accept.`,
@@ -851,7 +852,8 @@
     "pie.3": `Termos e Condições`,
     "pie.4": `Política de Privacidade`,
     "pie.5": `Preferências de cookies`,
-    "pie.6": `© 2026 LyM Desarrollo Web · San Justo, Santa Fe, Argentina`,
+    "pie.6": `© 2026 LyM Desarrollo Web. Todos os direitos reservados.`,
+    "pie.7": `Desenvolvido por`,
 
     "cookie.1": `Aviso de cookies`,
     "cookie.2": `Usamos cookies do Microsoft Clarity e dos serviços carregados pelo Google Tag Manager para entender como o site é usado. O Clarity pode registrar a sua navegação (cliques e rolagem). Só são ativados se você aceitar.`,

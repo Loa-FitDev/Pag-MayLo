@@ -962,7 +962,10 @@ html:not(.fine) .pie__hint { display: none; }
 .pie__col--red a { gap: 11px; }
 .pie__col--red .gl { width: 20px; height: 20px; }
 .pie__col a:hover, .pie__col button:hover { color: var(--mark); translate: 6px 0; }
-.pie__copy { padding-top: 18px; border-top: 1px solid rgba(236, 230, 220, .28); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #B9C0D6; padding-right: 76px; }
+.pie__copy { display: grid; justify-items: center; gap: 6px; padding: 18px 76px 0; border-top: 1px solid rgba(236, 230, 220, .28); font-size: 14px; color: #B9C0D6; text-align: center; }
+.pie__by a { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; color: #ECE6DC; text-decoration: underline; text-decoration-color: rgba(236, 230, 220, .45); text-underline-offset: 4px; }
+.pie__by a:hover { color: var(--mark); text-decoration-color: currentColor; }
+.pie__by img { width: 22px; height: 22px; border-radius: 50%; }
 
 /* ---------- Aviso de cookies y textos legales (mismos ganchos que consent.js) ---------- */
 .cookie-banner {
