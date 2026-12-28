@@ -247,30 +247,36 @@
     });
   }
 
-  /* ---------- Contacto: pedido de presupuesto paso a paso ----------
-     Las respuestas arman un mensaje de WhatsApp en el navegador: no se guardan ni se envían a ningún otro lado.
-     El mensaje va siempre en español, que es como lo leemos nosotros. */
+  /* ---------- Contacto: pedido de presupuesto en una mesa de cartas ----------
+     Una carta por pregunta; cada respuesta se escribe en vivo en la vista previa de WhatsApp.
+     Las respuestas arman el mensaje en el navegador: no se guardan ni se envían a ningún otro lado.
+     El mensaje va siempre en español, que es como lo leemos nosotros; la interfaz sigue el idioma elegido. */
   var WA_NUM = "5493498449229";
   var WHEN = [
-    ["qz.w0", "Lo antes posible (menos de 2 semanas)"], ["qz.w1", "1 mes"], ["qz.w2", "2 meses"],
-    ["qz.w3", "3 meses o más"], ["qz.w4", "Sin apuro"]
+    ["pq.w0", "Lo antes posible (menos de 2 semanas)"], ["pq.w1", "1 mes"], ["pq.w2", "2 meses"],
+    ["pq.w3", "3 meses o más"], ["pq.w4", "Sin apuro"]
   ];
+  // Qué renglones del mensaje responde cada carta (se subrayan mientras se contesta)
+  var HOT = [["need"], ["hola", "email", "phone"], ["site"], ["when"], ["budget"], ["idea"]];
   function money(v) { return "$" + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
-  function initQuiz() {
-    var f = $("[data-qz]");
-    if (!f) return;
-    var steps = $$("[data-qz-step]", f), N = steps.length, i = 0;
-    var back = $("[data-qz-back]", f), next = $("[data-qz-next]", f), go = $("[data-qz-go]", f);
-    var num = $("[data-qz-n]", f), bar = $("[data-qz-prog]", f), live = $("[data-qz-live]", f);
-    var done = $("[data-qz-done]", f), link = $("[data-qz-link]", f);
-    var name = $("#qz-name"), email = $("#qz-email"), phone = $("#qz-phone"), site = $("#qz-url"), siteBox = $("[data-qz-url]", f);
-    var when = $("#qz-when"), budget = $("#qz-budget"), idea = $("#qz-idea");
-    var skip = { when: $("[data-qz-skip=when]", f), budget: $("[data-qz-skip=budget]", f) };
-    var out = { when: $("[data-qz-out=when]", f), budget: $("[data-qz-out=budget]", f) };
-    var needs = $$("[name=need]", f), has = $$("[name=has]", f);
+  function clock() { var d = new Date(); return d.getHours() + ":" + pad(d.getMinutes()); }
+  function initPresupuesto() {
+    var root = $("[data-mesa]");
+    if (!root) return;
+    var form = $("[data-carta]", root), mazo = $("[data-mazo]", root);
+    var steps = $$("[data-step]", form), N = steps.length, i = 0;
+    var slots = $$("[data-jump]", root), num = $("[data-carta-n]", form);
+    var nb = $("[data-next]", form), bb = $("[data-back]", form), gb = $("[data-send]", form);
+    var done = $("[data-done]", form), link = $("[data-link]", form);
+    var needs = $$("[name=need]", form), has = $$("[name=has]", form);
+    var name = $("#pq-name"), email = $("#pq-email"), phone = $("#pq-phone"), site = $("#pq-url"), siteBox = $("[data-url]", form);
+    var when = $("#pq-when"), budget = $("#pq-budget"), idea = $("#pq-idea");
+    var skip = { when: $("#pq-when-skip"), budget: $("#pq-budget-skip") };
+    var out = { when: $("[data-out=when]", form), budget: $("[data-out=budget]", form) };
     var MIN = +budget.min, MAX = +budget.max;
     var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, PHONE = /^[\d\s+\-]+$/, WEB = /^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i;
-    var shown = {};   // errores a la vista: se vuelven a escribir al cambiar el idioma
+    var seen = { when: false, budget: false }, shown = {}, live = $("[data-live]", root), swapT = 0, last = null;
+    var DELAY = RM ? 0 : 330;
 
     function say(s) { if (live) { live.textContent = ""; live.textContent = s; } }
     // Muestra (o borra, sin mensaje) el error de un campo y lo marca para los lectores de pantalla
@@ -283,61 +289,86 @@
       return msg ? els[0] : null;
     }
     function checked(list) { for (var k = 0; k < list.length; k++) if (list[k].checked) return list[k].value; return ""; }
+    function picked() { return needs.filter(function (c) { return c.checked; }); }
     function digits(s) { return s.replace(/\D/g, "").length; }
-    // Cada paso devuelve el primer campo con problemas (o nada si está todo bien)
+    // Cada carta devuelve el primer campo con problemas (o nada si está todo bien)
     var CHECK = [
-      function () { return err("qz-e-need", !checked(needs) && ["qz.eNeed", "Elegí al menos una opción."], needs); },
+      function () { return err("pq-e-need", !picked().length && ["pq.eNeed", "Elegí al menos una opción."], needs); },
       function () {
         var n = name.value.trim(), m = email.value.trim(), w = phone.value.trim();
         var bad = [
-          err("qz-e-name", !n && ["qz.eName", "Escribí tu nombre."], [name]),
-          err("qz-e-email", !m ? ["qz.eEmail", "Escribí tu correo."] : !EMAIL.test(m) && ["qz.eEmail2", "Revisá el correo: tiene que ser como nombre@gmail.com."], [email]),
-          err("qz-e-phone", !w ? ["qz.ePhone", "Escribí tu número de WhatsApp."] : (!PHONE.test(w) || digits(w) < 8) && ["qz.ePhone2", "Revisá el número: sólo números, espacios, + o -, y al menos 8 dígitos."], [phone])
+          err("pq-e-name", !n && ["pq.eName", "Escribí tu nombre."], [name]),
+          err("pq-e-email", !m ? ["pq.eEmail", "Escribí tu correo."] : !EMAIL.test(m) && ["pq.eEmail2", "Revisá el correo: tiene que ser como nombre@gmail.com."], [email]),
+          err("pq-e-phone", !w ? ["pq.ePhone", "Escribí tu número de WhatsApp."] : (!PHONE.test(w) || digits(w) < 8) && ["pq.ePhone2", "Revisá el número: sólo números, espacios, + o -, y al menos 8 dígitos."], [phone])
         ];
         return bad[0] || bad[1] || bad[2];
       },
       function () {
         var v = checked(has), s = site.value.trim();
-        var a = err("qz-e-has", !v && ["qz.eHas", "Elegí Sí o No."], has);
-        var b = err("qz-e-url", v === "si" && s && !WEB.test(s) && ["qz.eUrl", "Revisá el link: tiene que ser como tusitio.com.ar."], [site]);
+        var a = err("pq-e-has", !v && ["pq.eHas", "Elegí Sí o No."], has);
+        var b = err("pq-e-url", v === "si" && s && !WEB.test(s) && ["pq.eUrl", "Revisá el link: tiene que ser como tusitio.com.ar."], [site]);
         return a || b;
       },
       function () { return null; }, function () { return null; }, function () { return null; }
     ];
-    function firstError() { var p = $(".qz__err:not([hidden])", steps[i]); return p ? p.textContent : ""; }
+    // Revisa una carta sin mostrar errores
+    function quiet(k) {
+      if (k === 0) return picked().length > 0;
+      if (k === 1) return !!name.value.trim() && EMAIL.test(email.value.trim()) && PHONE.test(phone.value.trim()) && digits(phone.value) >= 8;
+      if (k === 2) { var v = checked(has), s = site.value.trim(); return !!v && !(v === "si" && s && !WEB.test(s)); }
+      return true;
+    }
+    function complete() { return quiet(0) && quiet(1) && quiet(2); }
+    function firstError(k) { var p = $(".campo__err:not([hidden])", steps[k == null ? i : k]); return p ? p.textContent : ""; }
 
-    function count() {
-      num.textContent = T("qz.step", "Paso {n} de {t}").replace("{n}", i + 1).replace("{t}", N);
-      bar.style.transform = "scaleX(" + (i + 1) / N + ")";
+    // Textos de cada respuesta: "es" para el mensaje (siempre en español), sin "es" para la pantalla
+    function whenText(es) {
+      if (skip.when.checked) return es ? "prefiero no decirlo" : T("pq.48", "Prefiero no decirlo");
+      var w = WHEN[+when.value];
+      return es ? w[1] : T(w[0], w[1]);
     }
-    function show(n, dir, focus) {
-      var s = steps[n], moved = n !== i;
-      i = n;
-      steps.forEach(function (el) { el.hidden = el !== s; el.classList.remove("is-in", "is-back"); });
-      if (moved) { void s.offsetWidth; s.classList.add(dir < 0 ? "is-back" : "is-in"); }
-      back.hidden = n === 0; next.hidden = n === N - 1; go.hidden = n !== N - 1;
-      count();
-      if (moved) say(num.textContent + ". " + $("legend", s).textContent);
-      if (focus) {
-        var t = $$("input, textarea", s).filter(function (el) { return !el.disabled && el.offsetParent; })[0];
-        if (t) t.focus();
-      }
-    }
-    function step(d) {
-      if (d > 0) {
-        var bad = CHECK[i]();
-        if (bad) { bad.focus(); say(firstError()); return; }
-      }
-      show(i + d, d, true);
-    }
-
-    // Barras: la etiqueta de arriba y la que leen los lectores de pantalla dicen lo mismo
-    function whenText() { return skip.when.checked ? T("qz.30", "Prefiero no decirlo") : T(WHEN[+when.value][0], WHEN[+when.value][1]); }
-    function budgetText() {
-      if (skip.budget.checked) return T("qz.30", "Prefiero no decirlo");
+    function budgetText(es) {
+      if (skip.budget.checked) return es ? "prefiero no decirlo" : T("pq.48", "Prefiero no decirlo");
       var v = Math.max(MIN, +budget.value);
-      return v >= MAX ? T("qz.max", "{v} o más").replace("{v}", money(v)) : money(v);
+      if (v < MAX) return money(v);
+      return es ? money(MAX) + " o más" : T("pq.max", "{v} o más").replace("{v}", money(MAX));
     }
+    function siteText(es) {
+      var v = checked(has), s = site.value.trim();
+      if (!v) return "";
+      var yes = es ? "Sí" : T("pq.35", "Sí");
+      return v === "si" ? (s ? yes + ", " + s : yes) : (es ? "No" : T("pq.37", "No"));
+    }
+    // Renglones del mensaje: v = null mientras la pregunta no tiene respuesta
+    function lines() {
+      var n = name.value.trim(), d = idea.value.trim();
+      return [
+        { k: "hola", pre: "Hola, soy ", v: n || null, post: ". Quiero pedir un presupuesto.", w: 70 },
+        { k: "need", pre: "• Necesito: ", v: picked().map(function (c) { return c.value; }).join(", ") || null, w: 110 },
+        { k: "email", pre: "• Correo: ", v: email.value.trim() || null, w: 130 },
+        { k: "phone", pre: "• WhatsApp: ", v: phone.value.trim() || null, w: 100 },
+        { k: "site", pre: "• Sitio web actual: ", v: siteText(true) || null, w: 40 },
+        { k: "when", pre: "• Plazo: ", v: seen.when ? whenText(true) : null, w: 70 },
+        { k: "budget", pre: "• Presupuesto aproximado: ", v: seen.budget ? budgetText(true) : null, w: 70 },
+        { k: "idea", pre: "• Idea: ", v: d || null, w: 120 }
+      ];
+    }
+    function message() {
+      var d = idea.value.trim();
+      var m = [
+        "Hola, soy " + name.value.trim() + ". Quiero pedir un presupuesto.",
+        "• Necesito: " + picked().map(function (c) { return c.value; }).join(", "),
+        "• Correo: " + email.value.trim(),
+        "• WhatsApp: " + phone.value.trim(),
+        "• Sitio web actual: " + siteText(true),
+        "• Plazo: " + whenText(true),
+        "• Presupuesto aproximado: " + budgetText(true)
+      ];
+      if (d) m.push("• Idea: " + d);
+      return m.join("\n");
+    }
+
+    // Barras: la etiqueta grande y la que leen los lectores de pantalla dicen lo mismo
     function sliders() {
       [[when, "when", whenText()], [budget, "budget", budgetText()]].forEach(function (r) {
         var el = r[0], off = skip[r[1]].checked;
@@ -346,82 +377,256 @@
         el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
         out[r[1]].textContent = r[2];
         out[r[1]].classList.toggle("is-off", off);
-        el.closest("[data-qz-step]").classList.toggle("is-skip", off);
+        $$("[data-ticks=" + r[1] + "] button", form).forEach(function (b) {
+          b.disabled = off;
+          b.setAttribute("aria-pressed", String(!off && +b.getAttribute("data-v") === +el.value));
+        });
       });
     }
     // La caja de texto crece con lo que se escribe hasta su alto máximo; recién ahí aparece la barra
     function grow() {
-      var edge = idea.offsetHeight - idea.clientHeight, max = parseFloat(getComputedStyle(idea).maxHeight) || 320;
+      var edge = idea.offsetHeight - idea.clientHeight, max = parseFloat(getComputedStyle(idea).maxHeight) || 300;
       idea.style.height = "auto";
       var h = idea.scrollHeight + edge;
       idea.style.height = Math.min(h, max) + "px";
       idea.style.overflowY = h > max ? "auto" : "hidden";
     }
 
-    function message() {
-      var v = checked(has), s = site.value.trim(), d = idea.value.trim(), b = Math.max(MIN, +budget.value);
-      var lines = [
-        "Hola, soy " + name.value.trim() + ". Quiero pedir un presupuesto.",
-        "• Necesito: " + needs.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }).join(", "),
-        "• Correo: " + email.value.trim(),
-        "• WhatsApp: " + phone.value.trim(),
-        "• Sitio web actual: " + (v === "si" ? (s ? "Sí, " + s : "Sí") : "No"),
-        "• Plazo: " + (skip.when.checked ? "prefiero no decirlo" : WHEN[+when.value][1]),
-        "• Presupuesto aproximado: " + (skip.budget.checked ? "prefiero no decirlo" : b >= MAX ? money(MAX) + " o más" : money(b))
-      ];
-      if (d) lines.push("• Idea: " + d);
-      return lines.join("\n");
+    /* Vista previa de WhatsApp: un renglón por respuesta, en vivo */
+    var wa = $("[data-wa]", root), box = $("[data-wa-lns]", wa), bd = $("[data-wa-bd]", wa);
+    var tickWait = $("[data-tick=wait]", wa), tickOk = $("[data-tick=ok]", wa);
+    var lv = $("[data-live-msg]", root), lt = 0, els = {}, prev = {}, timers = {};
+    $$("[data-wa-time], [data-clock]", root).forEach(function (t) { t.textContent = clock(); });
+    // Las elecciones (no lo que se tipea) se anuncian una vez, ya asentadas
+    function tell(s) { clearTimeout(lt); lt = setTimeout(function () { lv.textContent = T("pq.tell", "En el mensaje: {s}").replace("{s}", s); }, 800); }
+    function row(L) {
+      if (els[L.k]) return els[L.k];
+      var p = document.createElement("p");
+      p.className = "wa__ln";
+      ["wa__pre", "wa__v", "wa__post"].forEach(function (c) { var s = document.createElement("span"); s.className = c; p.appendChild(s); });
+      box.appendChild(p);
+      return (els[L.k] = p);
+    }
+    function typeIn(k, span, s) {
+      clearInterval(timers[k]);
+      var n = 0, by = Math.max(1, Math.ceil(s.length / 14));
+      span.textContent = "";
+      timers[k] = setInterval(function () {
+        n = Math.min(s.length, n + by);
+        span.textContent = s.slice(0, n);
+        if (n >= s.length) clearInterval(timers[k]);
+      }, 26);
+    }
+    function render(st) {
+      var grew = false;
+      st.lines.forEach(function (L) {
+        var p = row(L), was = prev[L.k], v = $(".wa__v", p);
+        $(".wa__pre", p).textContent = L.pre; $(".wa__post", p).textContent = L.post || "";
+        p.classList.toggle("is-hot", HOT[i].indexOf(L.k) > -1 && L.v !== null);
+        if (L.v === was && was !== undefined) return;
+        prev[L.k] = L.v;
+        if (L.v === null) {
+          clearInterval(timers[L.k]);
+          p.classList.add("is-ph"); p.classList.remove("is-typing");
+          v.textContent = ""; v.style.setProperty("--w", L.w + "px");
+          p.setAttribute("aria-hidden", "true");
+          return;
+        }
+        p.removeAttribute("aria-hidden");
+        p.classList.remove("is-ph");
+        if (was == null) { grew = true; p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); }
+        if (st.src === "pick" && was !== undefined) tell((L.pre + L.v + (L.post || "")).replace("• ", ""));
+        if (st.src === "pick" && !RM && was !== undefined) typeIn(L.k, v, L.v);
+        else { clearInterval(timers[L.k]); v.textContent = L.v; }
+        if (st.src === "type" && L.k === st.key && !RM) {
+          p.classList.add("is-typing");
+          clearTimeout(timers["c" + L.k]);
+          timers["c" + L.k] = setTimeout(function () { p.classList.remove("is-typing"); }, 1100);
+        }
+      });
+      if (st.complete) { tickWait.setAttribute("hidden", ""); tickOk.removeAttribute("hidden"); }
+      else { tickOk.setAttribute("hidden", ""); tickWait.removeAttribute("hidden"); }
+      if (grew || st.src === "type") bd.scrollTo({ top: bd.scrollHeight, behavior: RM ? "auto" : "smooth" });
+    }
+    // Resalta en la burbuja los renglones de una pregunta (al pasar por su fila del mapa)
+    function peek(keys) { Object.keys(els).forEach(function (k) { els[k].classList.toggle("is-peek", !!keys && keys.indexOf(k) > -1); }); }
+
+    /* Mapa y burbuja (celular): qué se respondió y cómo va el mensaje */
+    var dock = $("[data-dock]", root), mini = $("[data-mini]", root), miniN = $("[data-mini-n]", root), miniL = $("[data-mini-l]", root), miniGo = $("[data-mini-go]", root), closeB = $("[data-close]", root);
+    function answers() {
+      var n = name.value.trim(), t = picked().map(function (c) { return $(".ficha__t", c.parentNode).textContent; }).join(", ");
+      return [t, n, siteText(), seen.when ? whenText() : "", seen.budget ? budgetText() : "", idea.value.trim()];
+    }
+    function update(src, key) {
+      var st = { lines: lines(), src: src, key: key, complete: complete() };
+      render(st);
+      var ans = answers();
+      slots.forEach(function (b, k) {
+        $("[data-a]", b).textContent = ans[k] || (k === 5 ? T("pq.opt", "Opcional") : T("pq.none", "Sin responder"));
+        b.classList.toggle("is-done", k < 3 ? quiet(k) : !!ans[k]);
+      });
+      var filled = st.lines.filter(function (L) { return L.v !== null && L.k !== "idea"; }).length;
+      miniN.textContent = T("pq.mini", "Tu mensaje a LyM · {n} de 7").replace("{n}", filled);
+      var L = st.lines.filter(function (x) { return x.k === key; })[0];
+      if (L && L.v) {
+        last = key;
+        miniL.textContent = (L.pre + L.v + (L.post || "")).replace("• ", "");
+        if (src === "pick" && !RM) { mini.classList.remove("is-pop"); void mini.offsetWidth; mini.classList.add("is-pop"); }
+      } else if (!last) miniL.textContent = T("pq.miniStart", "Empezá eligiendo qué necesitás");
+    }
+
+    /* Mazo: la carta jugada sale hacia su fila y se reparte la siguiente */
+    function paint(n) {
+      steps.forEach(function (s, k) { s.hidden = k !== n; });
+      bb.hidden = n === 0; nb.hidden = n === N - 1; gb.hidden = n !== N - 1;
+      num.textContent = T("pq.card", "Carta {n} de {t}").replace("{n}", pad(n + 1)).replace("{t}", pad(N));
+      mazo.setAttribute("data-left", String(N - 1 - n));
+      slots.forEach(function (b, k) { if (k === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+      if (n === N - 1) grow();
+    }
+    function show(n, from) {
+      clearTimeout(swapT);
+      if (RM || n === from) return paint(n);
+      form.classList.remove("is-deal", "is-back", "is-out"); void form.offsetWidth;
+      if (n > from) {
+        form.classList.add("is-out");
+        var s = slots[from]; s.classList.remove("is-drop"); void s.offsetWidth; s.classList.add("is-drop");
+      }
+      swapT = setTimeout(function () {
+        paint(n);
+        form.classList.remove("is-out"); void form.offsetWidth;
+        form.classList.add(n > from ? "is-deal" : "is-back");
+      }, n > from ? 290 : 0);
+    }
+    // Si la carta nueva queda por arriba de la pantalla (celular), se vuelve a su borde superior
+    function inView() {
+      var r = form.getBoundingClientRect(), top = parseFloat(getComputedStyle(html).scrollPaddingTop) || 84;
+      if (r.top >= top - 40) return;
+      if (lenis) lenis.scrollTo(form, { offset: -(top + 40), immediate: RM });
+      else window.scrollTo({ top: window.pageYOffset + r.top - top - 40, behavior: RM ? "auto" : "smooth" });
+    }
+    function go(n, focus) {
+      var from = i; i = n;
+      if (n >= 3) seen.when = true;
+      if (n >= 4) seen.budget = true;
+      show(n, from);
+      if (n !== from) inView();
+      say(T("pq.say", "Carta {n} de {t}. {q}").replace("{n}", n + 1).replace("{t}", N).replace("{q}", $("legend", steps[n]).textContent));
+      update("pick", HOT[n][0]);
+      if (focus) setTimeout(function () {
+        var t = $$("input, textarea", steps[n]).filter(function (el) { return !el.disabled && el.offsetParent; })[0];
+        if (t) t.focus({ preventScroll: true });
+      }, DELAY);
+    }
+    function next() {
+      var bad = CHECK[i]();
+      if (bad) { bad.focus(); say(firstError()); return; }
+      if (i < N - 1) go(i + 1, true);
+    }
+    // Saltar a una carta: hacia atrás siempre; hacia adelante sólo si lo de antes está completo
+    function jump(n) {
+      if (n === i) return;
+      for (var k = 0; k < n; k++) if (!quiet(k)) {
+        if (k !== i) go(k, false);
+        CHECK[k]();
+        var b = $("[aria-invalid=true]", steps[k]);
+        setTimeout(function () { if (b) b.focus(); }, k !== i ? DELAY : 0);
+        say(firstError(k));
+        return;
+      }
+      go(n, true);
     }
     function send() {
       for (var k = 0; k < N; k++) {
         var bad = CHECK[k]();
-        if (bad) { show(k, -1, false); bad.focus(); say(firstError()); return; }
+        if (bad) { if (k !== i) go(k, false); setTimeout(function () { bad.focus(); }, DELAY); say(firstError(k)); return; }
       }
       var url = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(message());
       link.href = url;
       done.hidden = false;
-      say(T("qz.40", "Listo: abrimos WhatsApp con tu mensaje."));
+      say(T("pq.58", "Listo: abrimos WhatsApp con tu mensaje, ahí lo enviás vos."));
       window.open(url, "_blank", "noopener");
     }
 
-    next.addEventListener("click", function () { step(1); });
-    back.addEventListener("click", function () { step(-1); });
-    f.addEventListener("submit", function (e) { e.preventDefault(); if (i < N - 1) step(1); else send(); });
-    // Enter en un campo avanza si el paso está completo (en la caja de texto sigue siendo un salto de línea)
-    f.addEventListener("keydown", function (e) {
+    function srcOf(t) { return t.tagName === "TEXTAREA" || /^(text|email|tel|url)$/.test(t.type) ? "type" : "pick"; }
+    function keyOf(t) {
+      return { "pq-name": "hola", "pq-email": "email", "pq-phone": "phone", "pq-url": "site", "pq-when": "when", "pq-when-skip": "when", "pq-budget": "budget", "pq-budget-skip": "budget", "pq-idea": "idea" }[t.id] || (t.name === "need" ? "need" : t.name === "has" ? "site" : "");
+    }
+    // Con un error a la vista, se vuelve a revisar mientras se corrige
+    function recheck() { if ($(".campo__err:not([hidden])", steps[i])) CHECK[i](); }
+    form.addEventListener("input", function (e) { recheck(); if (e.target.type !== "radio" && e.target.type !== "checkbox") update(srcOf(e.target), keyOf(e.target)); });
+    form.addEventListener("change", function (e) { recheck(); if (e.target.type === "radio" || e.target.type === "checkbox") update("pick", keyOf(e.target)); });
+    // Enter en un campo juega la carta (en la caja de texto sigue siendo un salto de línea)
+    form.addEventListener("keydown", function (e) {
       var t = e.target;
       if (e["key"] !== "Enter" || t.tagName !== "INPUT" || e.isComposing) return;
       e.preventDefault();
-      if (i < N - 1) step(1); else send();
+      if (i < N - 1) next(); else send();
     });
-    // Con un error a la vista, se vuelve a revisar mientras se corrige
-    function recheck() { if ($(".qz__err:not([hidden])", steps[i])) CHECK[i](); }
-    f.addEventListener("input", recheck);
-    f.addEventListener("change", recheck);
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (i < N - 1) next(); else send(); });
+    nb.addEventListener("click", next);
+    bb.addEventListener("click", function () { if (i > 0) go(i - 1, true); });
+    slots.forEach(function (b, k) {
+      b.addEventListener("click", function () { jump(k); });
+      b.addEventListener("mouseenter", function () { peek(HOT[k]); });
+      b.addEventListener("mouseleave", function () { peek(null); });
+      b.addEventListener("focus", function () { peek(HOT[k]); });
+      b.addEventListener("blur", function () { peek(null); });
+    });
     has.forEach(function (r) {
       r.addEventListener("change", function () {
         siteBox.hidden = checked(has) !== "si";
-        if (siteBox.hidden) err("qz-e-url", null, [site]);
+        if (siteBox.hidden) err("pq-e-url", null, [site]);
       });
     });
     when.addEventListener("input", sliders); budget.addEventListener("input", sliders);
     skip.when.addEventListener("change", sliders); skip.budget.addEventListener("change", sliders);
-    $$("[data-qz-tick]", f).forEach(function (t) {
-      t.addEventListener("click", function () {
-        var el = t.parentNode.previousElementSibling;
+    $$("[data-ticks] button", form).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.parentNode.getAttribute("data-ticks"), el = k === "when" ? when : budget;
         if (el.disabled) return;
-        el.value = t.getAttribute("data-qz-tick");
-        sliders();
+        el.value = b.getAttribute("data-v");
+        sliders(); update("pick", k);
       });
     });
     idea.addEventListener("input", grow);
-    window.addEventListener("resize", function () { if (!steps[N - 1].hidden) grow(); });
-    // Al cambiar el idioma: contador, barras y errores a la vista en el idioma nuevo
-    quizLang = function () {
-      count(); sliders();
+    window.addEventListener("resize", function () { if (idea.offsetParent) grow(); });
+
+    /* Celular: la burbuja aparece sólo con el contacto a la vista y se abre como hoja */
+    function open(on) {
+      dock.classList.toggle("is-open", on);
+      html.classList.toggle("pq-open", on);
+      mini.setAttribute("aria-expanded", String(on));
+      miniGo.textContent = on ? T("pq.hide", "Ocultar") : T("pq.see", "Ver");
+      if (on) { bd.scrollTop = bd.scrollHeight; closeB.focus(); }
+    }
+    function shut() { if (dock.classList.contains("is-open")) { open(false); mini.focus(); } }
+    mini.addEventListener("click", function () { if (dock.classList.contains("is-open")) shut(); else open(true); });
+    closeB.addEventListener("click", shut);
+    dock.addEventListener("click", function (e) { if (e.target === dock) shut(); });
+    document.addEventListener("keydown", function (e) {
+      if (!dock.classList.contains("is-open")) return;
+      if (e.key === "Escape") { e.preventDefault(); shut(); }
+      // Con la hoja abierta el foco queda entre "Cerrar" y la burbuja
+      else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === closeB ? mini : closeB).focus(); }
+    });
+    var sec = $("#contacto");
+    if (sec && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      dock.classList.toggle("is-near", es[0].isIntersecting);
+      if (!es[0].isIntersecting) shut();
+    }, { rootMargin: "0px 0px -25% 0px" }).observe(sec);
+    else dock.classList.add("is-near");
+    // Al pasar a escritorio, la hoja se cierra
+    window.addEventListener("resize", function () { if (mq("(min-width: 900px)") && dock.classList.contains("is-open")) { open(false); } });
+
+    // Al cambiar el idioma: carta, barras, mapa, burbuja y errores a la vista en el idioma nuevo
+    presLang = function () {
+      paint(i); sliders(); update("lang", "");
+      miniGo.textContent = dock.classList.contains("is-open") ? T("pq.hide", "Ocultar") : T("pq.see", "Ver");
       for (var id in shown) $("#" + id).textContent = T(shown[id][0], shown[id][1]);
     };
-    count(); sliders();
+    sliders(); paint(0); update("init", "");
+    miniGo.textContent = T("pq.see", "Ver");
   }
 
   /* ---------- Servicios: cinco pantallas de ejemplo ----------
@@ -939,7 +1144,7 @@
     back(m);
   }
   /* ---------- Cambio de idioma: sin recargar y sin perder el lugar ---------- */
-  var quizLang = null, faqLang = null, heroFit = null, langM = null, langLater = false, again = [];
+  var presLang = null, faqLang = null, heroFit = null, langM = null, langLater = false, again = [];
   // Antes de cambiar los textos: los titulares partidos por las animaciones vuelven a ser texto común
   function langBefore() {
     langM = mark();
@@ -972,7 +1177,7 @@
     var lab = $("[data-menu-label]");
     if (lab && menuOpen) lab.textContent = T("js.close", "Cerrar");
     maniLabel();
-    if (quizLang) quizLang();
+    if (presLang) presLang();
     if (faqLang) faqLang();
     if (comLang) comLang();
     again.forEach(function (el) { splitIn(el); });
@@ -1016,7 +1221,7 @@
     if (L3 && pcv) L3.create(pcv, { mode: "pie", dark: true, autostart: true });
     var fit = heroFit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
     fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    initScroll(); initHold(); initNav(); initDialogs(); initPointer(); initQuiz(); initFaq(); initServicios();
+    initScroll(); initHold(); initNav(); initDialogs(); initPointer(); initPresupuesto(); initFaq(); initServicios();
     // Si los comentarios fallan, la sección se oculta y el resto de la página sigue igual
     try { initComentarios(); } catch (e) { if (window.console) console.error("[LyM] comentarios", e); var cs = $("[data-com]"); if (cs) cs.hidden = true; $$("[data-com-nav]").forEach(function (el) { el.hidden = true; }); menuNums(); comLang = null; }
     if (I18N) { I18N.before(langBefore); I18N.on(langAfter); }

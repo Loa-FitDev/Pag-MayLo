@@ -85,7 +85,7 @@
     <link rel="preload" href="assets/img/logo/logo-360.png" as="image">
     <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=20270107">
+    <link rel="stylesheet" href="assets/css/site.css?v=20270108">
     <!-- Consentimiento: GTM y Clarity sólo se cargan después de "Aceptar" -->
     <script src="assets/js/consent.js?v=20261204" defer></script>
     <script src="assets/vendor/gsap.min.js?v=20261212" defer></script>
@@ -93,11 +93,11 @@
     <script src="assets/vendor/SplitText.min.js?v=20261212" defer></script>
     <script src="assets/vendor/lenis.min.js?v=20261212" defer></script>
     <!-- Idiomas: el español está en la página; inglés y portugués se aplican sin recargar -->
-    <script src="assets/js/i18n.js?v=20270107" defer></script>
+    <script src="assets/js/i18n.js?v=20270108" defer></script>
     <script src="assets/js/lym3d.js?v=20261217" defer></script>
     <script src="assets/js/noche.js?v=20261214" defer></script>
     <script src="assets/js/resenas.js?v=20261228" defer></script>
-    <script src="assets/js/site.js?v=20270107" defer></script>
+    <script src="assets/js/site.js?v=20270108" defer></script>
     <noscript><style>.pre { display: none !important; }</style></noscript>
   </head>
   <body>
@@ -857,100 +857,140 @@
             </div>
             <p class="ctc__hs mono" data-rv data-i18n="ctc.7">Lun a Vie 08–21 · Sáb 08–11:30 y 16–21 · Dom cerrado</p>
           </div>
-          <!-- Pedido de presupuesto paso a paso: el mensaje de WhatsApp se arma en el navegador; no se guarda ni se envía nada más -->
-          <form class="qz" data-qz data-rv novalidate aria-labelledby="qz-t">
-            <div class="qz__bar">
-              <p class="qz__t mono" id="qz-t" data-i18n="qz.1">Pedí tu presupuesto</p>
-              <p class="qz__n mono" data-qz-n>Paso 1 de 6</p>
+          <!-- Pedido de presupuesto: una carta por pregunta y, al lado, el mensaje de WhatsApp que se va armando.
+               Todo pasa en el navegador: las respuestas no se guardan ni se envían a ningún otro lado. -->
+          <div class="mesa" data-mesa>
+            <div class="mesa__side" data-rv>
+              <p class="tag mono" data-i18n="pq.1">Presupuesto</p>
+              <h3 class="mesa__h" id="pq-h"><span data-i18n="pq.2">Pedí tu presupuesto</span> <em><span data-i18n="pq.3">charlando.</span><svg class="mk mk--mesa" aria-hidden="true" viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9C50 4 120 3 198 7"></path></svg></em></h3>
+              <p class="mesa__lead" data-i18n="pq.4">Te hacemos seis preguntas en el chat. Cada respuesta se escribe sola en tu mensaje; al final lo mandás vos desde WhatsApp.</p>
+              <nav aria-label="Preguntas del pedido" data-i18n-attr="aria-label:pq.5">
+                <ol class="mapa">
+                  <li><button type="button" class="mapa__b" data-jump="0"><span class="mapa__n">01</span><span class="mapa__t" data-i18n="pq.6">Qué necesitás</span><span class="mapa__a" data-a>Sin responder</span></button></li>
+                  <li><button type="button" class="mapa__b" data-jump="1"><span class="mapa__n">02</span><span class="mapa__t" data-i18n="pq.7">Tus datos</span><span class="mapa__a" data-a>Sin responder</span></button></li>
+                  <li><button type="button" class="mapa__b" data-jump="2"><span class="mapa__n">03</span><span class="mapa__t" data-i18n="pq.8">Sitio web actual</span><span class="mapa__a" data-a>Sin responder</span></button></li>
+                  <li><button type="button" class="mapa__b" data-jump="3"><span class="mapa__n">04</span><span class="mapa__t" data-i18n="pq.9">Plazo de entrega</span><span class="mapa__a" data-a>Sin responder</span></button></li>
+                  <li><button type="button" class="mapa__b" data-jump="4"><span class="mapa__n">05</span><span class="mapa__t" data-i18n="pq.10">Presupuesto</span><span class="mapa__a" data-a>Sin responder</span></button></li>
+                  <li><button type="button" class="mapa__b" data-jump="5"><span class="mapa__n">06</span><span class="mapa__t" data-i18n="pq.11">Tu idea</span><span class="mapa__a" data-a>Opcional</span></button></li>
+                </ol>
+              </nav>
+              <p class="mesa__note mono" data-i18n="pq.12">Tus respuestas no se guardan ni se envían: sólo arman el mensaje de WhatsApp.</p>
             </div>
-            <div class="qz__prog" aria-hidden="true"><i data-qz-prog></i></div>
-            <p class="sr" data-qz-live aria-live="polite"></p>
-            <div class="qz__body">
-              <fieldset class="qz__step" data-qz-step>
-                <legend class="qz__h" data-i18n="qz.2">¿Qué necesitás?</legend>
-                <p class="qz__sub" data-i18n="qz.3">Elegí una o varias opciones.</p>
-                <div class="qz__grid">
-                  <label class="qz__opt"><input class="sr" type="checkbox" name="need" value="Página web" aria-describedby="qz-e-need"><span class="qz__card" data-i18n="qz.4">Página web</span></label>
-                  <label class="qz__opt"><input class="sr" type="checkbox" name="need" value="Tienda online" aria-describedby="qz-e-need"><span class="qz__card" data-i18n="qz.5">Tienda online</span></label>
-                  <label class="qz__opt"><input class="sr" type="checkbox" name="need" value="App" aria-describedby="qz-e-need"><span class="qz__card" data-i18n="qz.6">App</span></label>
-                  <label class="qz__opt"><input class="sr" type="checkbox" name="need" value="Sistema de gestión" aria-describedby="qz-e-need"><span class="qz__card" data-i18n="qz.7">Sistema de gestión</span></label>
-                  <label class="qz__opt"><input class="sr" type="checkbox" name="need" value="Bot de WhatsApp" aria-describedby="qz-e-need"><span class="qz__card" data-i18n="qz.8">Bot de WhatsApp</span></label>
-                  <label class="qz__opt"><input class="sr" type="checkbox" name="need" value="Invitación digital" aria-describedby="qz-e-need"><span class="qz__card" data-i18n="qz.9">Invitación digital</span></label>
-                  <label class="qz__opt"><input class="sr" type="checkbox" name="need" value="Otra cosa" aria-describedby="qz-e-need"><span class="qz__card" data-i18n="qz.10">Otra cosa</span></label>
+
+            <div class="mazo" data-mazo data-left="5" data-rv>
+              <div class="mazo__under" aria-hidden="true"><i></i><i></i></div>
+              <form class="carta" data-carta novalidate aria-labelledby="pq-h">
+                <p class="carta__tab mono" data-carta-n>Carta 01 de 06</p>
+                <div class="carta__body">
+                  <fieldset class="preg" data-step>
+                    <legend class="preg__q" data-i18n="pq.13">¿Qué necesitás?</legend>
+                    <p class="preg__sub" data-i18n="pq.14">Elegí una o varias opciones.</p>
+                    <div class="fichas">
+                      <label class="ficha"><input type="checkbox" name="need" value="Página web" aria-describedby="pq-e-need"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="1.5"/><path d="M4 13h32"/><circle cx="8" cy="10" r=".6" fill="currentColor"/><circle cx="11" cy="10" r=".6" fill="currentColor"/><rect class="a" x="9" y="17" width="11" height="11"/><path d="M24 18h7M24 22h7M24 26h4"/></svg><b class="ficha__t" data-i18n="pq.15">Página web</b><small class="ficha__h" data-i18n="pq.16">Tu negocio en internet</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                      <label class="ficha"><input type="checkbox" name="need" value="Tienda online" aria-describedby="pq-e-need"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l-2 21H10z"/><path d="M15 17v-5a5 5 0 0 1 10 0v5"/><path class="a" d="M16 24.5l3 3 5.5-6"/></svg><b class="ficha__t" data-i18n="pq.17">Tienda online</b><small class="ficha__h" data-i18n="pq.18">Vendé online</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                      <label class="ficha"><input type="checkbox" name="need" value="App" aria-describedby="pq-e-need"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="3"/><path d="M18 31.5h4"/><rect class="a" x="15.5" y="9" width="9" height="8"/><path d="M15.5 21h9M15.5 25h6"/></svg><b class="ficha__t" data-i18n="pq.19">App</b><small class="ficha__h" data-i18n="pq.20">Turnos, pedidos, pagos</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                      <label class="ficha"><input type="checkbox" name="need" value="Sistema de gestión" aria-describedby="pq-e-need"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 5h22v29l-3.7-2.4L23.6 34 20 31.6 16.4 34l-3.7-2.4L9 34z"/><path d="M13 11h14M13 15.5h14M13 20h8"/><rect class="a" x="22" y="21" width="5" height="5"/></svg><b class="ficha__t" data-i18n="pq.21">Sistema de gestión</b><small class="ficha__h" data-i18n="pq.22">Ventas, stock y caja</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                      <label class="ficha"><input type="checkbox" name="need" value="Bot de WhatsApp" aria-describedby="pq-e-need"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 9h28v18H17l-7 6v-6H6z"/><path d="M20 9V5"/><circle cx="20" cy="4" r="1.4"/><circle class="a" cx="14.5" cy="17.5" r="2.2"/><circle class="a" cx="25.5" cy="17.5" r="2.2"/><path d="M16.5 22.5h7"/></svg><b class="ficha__t" data-i18n="pq.23">Bot de WhatsApp</b><small class="ficha__h" data-i18n="pq.24">Responde solo</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                      <label class="ficha"><input type="checkbox" name="need" value="Invitación digital" aria-describedby="pq-e-need"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="11" width="30" height="21" rx="1"/><path d="M5 12l15 11 15-11"/><path class="a" d="M20 9.5c-1.4-2.6-5.4-1.6-4.6 1.3.6 2 4.6 4.7 4.6 4.7s4-2.7 4.6-4.7c.8-2.9-3.2-3.9-4.6-1.3z"/></svg><b class="ficha__t" data-i18n="pq.25">Invitación digital</b><small class="ficha__h" data-i18n="pq.26">Casamientos y cumples</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                      <label class="ficha ficha--wide"><input type="checkbox" name="need" value="Otra cosa" aria-describedby="pq-e-need"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M18 6c.9 6.6 3.4 9.1 10 10-6.6.9-9.1 3.4-10 10-.9-6.6-3.4-9.1-10-10 6.6-.9 9.1-3.4 10-10z"/><path class="a" d="M30 22c.4 3 1.6 4.2 4.6 4.6-3 .4-4.2 1.6-4.6 4.6-.4-3-1.6-4.2-4.6-4.6 3-.4 4.2-1.6 4.6-4.6z"/></svg><b class="ficha__t" data-i18n="pq.27">Otra cosa</b><small class="ficha__h" data-i18n="pq.28">Contanos</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                    </div>
+                    <p class="campo__err" id="pq-e-need" hidden></p>
+                  </fieldset>
+                  <fieldset class="preg" data-step hidden>
+                    <legend class="preg__q" data-i18n="pq.7">Tus datos</legend>
+                    <p class="preg__sub" data-i18n="pq.29">Así te respondemos con el presupuesto.</p>
+                    <div class="campo"><label for="pq-name" data-i18n="pq.30">Nombre</label><input id="pq-name" type="text" autocomplete="name" maxlength="80" required aria-describedby="pq-e-name"><p class="campo__err" id="pq-e-name" hidden></p></div>
+                    <div class="campo"><label for="pq-email" data-i18n="pq.31">Correo</label><input id="pq-email" type="email" autocomplete="email" maxlength="120" required placeholder="nombre@gmail.com" data-i18n-attr="placeholder:pq.32" aria-describedby="pq-e-email"><p class="campo__err" id="pq-e-email" hidden></p></div>
+                    <div class="campo"><label for="pq-phone">WhatsApp</label><input id="pq-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="+54 9 3498 44-9229" aria-describedby="pq-e-phone"><p class="campo__err" id="pq-e-phone" hidden></p></div>
+                  </fieldset>
+                  <fieldset class="preg" data-step hidden>
+                    <legend class="preg__q" data-i18n="pq.33">¿Ya tenés sitio web?</legend>
+                    <p class="preg__sub" data-i18n="pq.34">Si ya tenés uno, lo miramos antes de responderte.</p>
+                    <div class="fichas fichas--2">
+                      <label class="ficha"><input type="radio" name="has" value="si" aria-describedby="pq-e-has"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="24" rx="1.5"/><path d="M5 14h30"/><path class="a" d="M14 23l4 4 8-9"/></svg><b class="ficha__t" data-i18n="pq.35">Sí</b><small class="ficha__h" data-i18n="pq.36">Ya tengo uno</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                      <label class="ficha"><input type="radio" name="has" value="no" aria-describedby="pq-e-has"><span class="ficha__in"><svg class="ficha__ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V12l12-6 12 6v20"/><path d="M8 32h24"/><path class="a" d="M20 13v11M14.5 18.5h11"/></svg><b class="ficha__t" data-i18n="pq.37">No</b><small class="ficha__h" data-i18n="pq.38">Arranco de cero</small><i class="ficha__ok" aria-hidden="true"></i></span></label>
+                    </div>
+                    <p class="campo__err" id="pq-e-has" hidden></p>
+                    <div class="campo" data-url hidden><label for="pq-url"><span data-i18n="pq.39">Link de tu sitio</span> <small data-i18n="pq.40">(opcional)</small></label><input id="pq-url" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="tusitio.com.ar" data-i18n-attr="placeholder:pq.41" aria-describedby="pq-e-url"><p class="campo__err" id="pq-e-url" hidden></p></div>
+                  </fieldset>
+                  <fieldset class="preg" data-step hidden>
+                    <legend class="preg__q" data-i18n="pq.9">Plazo de entrega</legend>
+                    <p class="preg__sub" data-i18n="pq.42">¿Para cuándo lo necesitás? Mové la barra.</p>
+                    <p class="barra__val" data-out="when" aria-hidden="true">1 mes</p>
+                    <label class="sr" for="pq-when" data-i18n="pq.9">Plazo de entrega</label>
+                    <input class="barra" id="pq-when" type="range" min="0" max="4" step="1" value="1">
+                    <div class="barra__ticks" data-ticks="when"><button type="button" data-v="0" tabindex="-1" data-i18n="pq.43">Ya</button><button type="button" data-v="1" tabindex="-1" data-i18n="pq.44">1 mes</button><button type="button" data-v="2" tabindex="-1" data-i18n="pq.45">2 meses</button><button type="button" data-v="3" tabindex="-1" data-i18n="pq.46">3+ meses</button><button type="button" data-v="4" tabindex="-1" data-i18n="pq.47">Sin apuro</button></div>
+                    <label class="barra__skip"><input type="checkbox" id="pq-when-skip"><span data-i18n="pq.48">Prefiero no decirlo</span></label>
+                  </fieldset>
+                  <fieldset class="preg" data-step hidden>
+                    <legend class="preg__q" data-i18n="pq.49">Presupuesto aproximado</legend>
+                    <p class="preg__sub" data-i18n="pq.50">¿Cuánto pensás invertir? Es orientativo.</p>
+                    <p class="barra__val" data-out="budget" aria-hidden="true">$250.000</p>
+                    <label class="sr" for="pq-budget" data-i18n="pq.49">Presupuesto aproximado</label>
+                    <input class="barra" id="pq-budget" type="range" min="250000" max="3000000" step="50000" value="250000">
+                    <div class="barra__ticks" data-ticks="budget"><button type="button" data-v="250000" tabindex="-1">$250.000</button><button type="button" data-v="3000000" tabindex="-1" data-i18n="pq.51">$3.000.000 o más</button></div>
+                    <label class="barra__skip"><input type="checkbox" id="pq-budget-skip"><span data-i18n="pq.48">Prefiero no decirlo</span></label>
+                  </fieldset>
+                  <fieldset class="preg" data-step hidden>
+                    <legend class="preg__q" data-i18n="pq.52">Contanos tu idea</legend>
+                    <div class="campo"><label for="pq-idea"><span data-i18n="pq.53">¿Qué te imaginás?</span> <small data-i18n="pq.40">(opcional)</small></label><textarea id="pq-idea" rows="3" maxlength="1500" data-lenis-prevent placeholder="Ej.: una web para mi panadería con el menú y pedidos por WhatsApp." data-i18n-attr="placeholder:pq.54"></textarea></div>
+                  </fieldset>
                 </div>
-                <p class="qz__err" id="qz-e-need" hidden></p>
-              </fieldset>
-              <fieldset class="qz__step" data-qz-step hidden>
-                <legend class="qz__h" data-i18n="qz.11">Tus datos</legend>
-                <p class="qz__sub" data-i18n="qz.12">Así te respondemos con el presupuesto.</p>
-                <div class="qz__f">
-                  <label for="qz-name" data-i18n="qz.13">Nombre</label>
-                  <input id="qz-name" type="text" autocomplete="name" maxlength="80" required aria-describedby="qz-e-name">
-                  <p class="qz__err" id="qz-e-name" hidden></p>
+                <div class="carta__ft">
+                  <button type="button" class="btn btn--sm" data-back hidden><span aria-hidden="true">←</span><span data-i18n="pq.55">Carta anterior</span></button>
+                  <button type="button" class="btn btn--mark carta__go" data-next><span data-i18n="pq.56">Siguiente carta</span><span aria-hidden="true">→</span></button>
+                  <button type="submit" class="btn btn--mark btn--xl carta__go" data-send hidden><span data-i18n="pq.57">Solicitar presupuesto</span><span aria-hidden="true">↗</span></button>
                 </div>
-                <div class="qz__f">
-                  <label for="qz-email" data-i18n="qz.14">Correo</label>
-                  <input id="qz-email" type="email" autocomplete="email" maxlength="120" required placeholder="nombre@gmail.com" aria-describedby="qz-e-email">
-                  <p class="qz__err" id="qz-e-email" hidden></p>
-                </div>
-                <div class="qz__f">
-                  <label for="qz-phone" data-i18n="qz.15">WhatsApp</label>
-                  <input id="qz-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="+54 9 3498 44-9229" aria-describedby="qz-e-phone">
-                  <p class="qz__err" id="qz-e-phone" hidden></p>
-                </div>
-              </fieldset>
-              <fieldset class="qz__step" data-qz-step hidden>
-                <legend class="qz__h" data-i18n="qz.16">¿Ya tenés sitio web?</legend>
-                <p class="qz__sub" data-i18n="qz.17">Si ya tenés uno, lo miramos antes de responderte.</p>
-                <div class="qz__grid qz__grid--2">
-                  <label class="qz__opt"><input class="sr" type="radio" name="has" value="si" aria-describedby="qz-e-has"><span class="qz__card" data-i18n="qz.18">Sí</span></label>
-                  <label class="qz__opt"><input class="sr" type="radio" name="has" value="no" aria-describedby="qz-e-has"><span class="qz__card" data-i18n="qz.19">No</span></label>
-                </div>
-                <p class="qz__err" id="qz-e-has" hidden></p>
-                <div class="qz__f" data-qz-url hidden>
-                  <label for="qz-url"><span data-i18n="qz.20">Link de tu sitio</span> <small data-i18n="qz.21">(opcional)</small></label>
-                  <input id="qz-url" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="tusitio.com.ar" data-i18n-attr="placeholder:qz.22" aria-describedby="qz-e-url">
-                  <p class="qz__err" id="qz-e-url" hidden></p>
-                </div>
-              </fieldset>
-              <fieldset class="qz__step" data-qz-step hidden>
-                <legend class="qz__h" data-i18n="qz.23">Plazo de entrega</legend>
-                <p class="qz__sub" data-i18n="qz.24">¿Para cuándo lo necesitás? Mové la barra.</p>
-                <p class="qz__val" data-qz-out="when" aria-hidden="true">1 mes</p>
-                <label class="sr" for="qz-when" data-i18n="qz.23">Plazo de entrega</label>
-                <input class="qz__range" id="qz-when" type="range" min="0" max="4" step="1" value="1">
-                <div class="qz__ticks" aria-hidden="true">
-                  <span data-qz-tick="0" data-i18n="qz.25">Ya</span><span data-qz-tick="1" data-i18n="qz.26">1 mes</span><span data-qz-tick="2" data-i18n="qz.27">2 meses</span><span data-qz-tick="3" data-i18n="qz.28">3+ meses</span><span data-qz-tick="4" data-i18n="qz.29">Sin apuro</span>
-                </div>
-                <label class="qz__skip"><input type="checkbox" data-qz-skip="when"><span data-i18n="qz.30">Prefiero no decirlo</span></label>
-              </fieldset>
-              <fieldset class="qz__step" data-qz-step hidden>
-                <legend class="qz__h" data-i18n="qz.31">Presupuesto aproximado</legend>
-                <p class="qz__sub" data-i18n="qz.32">¿Cuánto pensás invertir? Es orientativo.</p>
-                <p class="qz__val" data-qz-out="budget" aria-hidden="true">$250.000</p>
-                <label class="sr" for="qz-budget" data-i18n="qz.31">Presupuesto aproximado</label>
-                <input class="qz__range" id="qz-budget" type="range" min="250000" max="3000000" step="50000" value="250000">
-                <div class="qz__ticks qz__ticks--2" aria-hidden="true">
-                  <span data-qz-tick="250000">$250.000</span><span data-qz-tick="3000000" data-i18n="qz.33">$3.000.000 o más</span>
-                </div>
-                <label class="qz__skip"><input type="checkbox" data-qz-skip="budget"><span data-i18n="qz.30">Prefiero no decirlo</span></label>
-              </fieldset>
-              <fieldset class="qz__step" data-qz-step hidden>
-                <legend class="qz__h" data-i18n="qz.34">Contanos tu idea</legend>
-                <div class="qz__f">
-                  <label for="qz-idea"><span data-i18n="qz.35">¿Qué te imaginás?</span> <small data-i18n="qz.21">(opcional)</small></label>
-                  <textarea id="qz-idea" rows="3" maxlength="1500" data-lenis-prevent placeholder="Ej.: una web para mi panadería con el menú y pedidos por WhatsApp." data-i18n-attr="placeholder:qz.36"></textarea>
-                </div>
-              </fieldset>
+                <p class="carta__done" data-done hidden><span data-i18n="pq.58">Listo: abrimos WhatsApp con tu mensaje, ahí lo enviás vos.</span> <a class="lnk mono" data-link target="_blank" rel="noopener" href="https://wa.me/5493498449229" data-i18n="pq.59">¿No se abrió? Tocá acá</a></p>
+              </form>
             </div>
-            <div class="qz__nav">
-              <button type="button" class="btn btn--sm qz__back" data-qz-back hidden><span aria-hidden="true">←</span><span data-i18n="qz.37">Atrás</span></button>
-              <button type="button" class="btn btn--sm btn--mark qz__next" data-qz-next><span data-i18n="qz.38">Siguiente</span><span aria-hidden="true">→</span></button>
-              <button type="submit" class="btn btn--mark qz__go" data-qz-go hidden><span data-i18n="qz.39">Solicitar presupuesto</span><span aria-hidden="true">↗</span></button>
-            </div>
-            <p class="qz__done" data-qz-done hidden><span data-i18n="qz.40">Listo: abrimos WhatsApp con tu mensaje.</span> <a class="lnk mono" data-qz-link target="_blank" rel="noopener" data-i18n="qz.41">¿No se abrió? Tocá acá</a></p>
-            <p class="qz__note mono" data-i18n="qz.42">Tus respuestas no se guardan ni se envían: sólo arman el mensaje de WhatsApp.</p>
-          </form>
+
+            <aside class="dock" data-dock aria-label="Tu mensaje de WhatsApp" data-i18n-attr="aria-label:pq.60">
+              <p class="dock__t"><span class="tag mono" data-i18n="pq.61">Tu mensaje</span><span class="dock__live mono" data-i18n="pq.62">En vivo</span></p>
+              <button type="button" class="dock__x mono" data-close><span data-i18n="pq.63">Cerrar</span> <span aria-hidden="true">✕</span></button>
+              <div class="cel" id="pq-cel">
+                <div class="cel__scr">
+                  <span class="cel__notch" aria-hidden="true"></span>
+                  <div class="cel__bar" aria-hidden="true"><span data-clock>10:32</span><i><svg viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 24 11" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="20" height="10" rx="2.5"/><rect x="2.5" y="2.5" width="14" height="6" rx="1" fill="currentColor" stroke="none"/></svg></i></div>
+                  <div class="wa" data-wa role="region" aria-label="Vista previa: tu mensaje de WhatsApp a LyM Desarrollo Web" data-i18n-attr="aria-label:pq.64">
+                    <div class="wa__hd">
+                      <svg class="wa__back" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                      <img class="wa__av" src="assets/img/logo/logo-96.png?v=20261205" alt="Logo de LyM Desarrollo Web" width="96" height="96" decoding="async" data-wa-logo data-i18n-attr="alt:pq.65">
+                      <div class="wa__who"><p class="wa__nm">LyM Desarrollo Web</p><p class="wa__stt" data-i18n="pq.66">en línea</p></div>
+                      <div class="wa__ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>
+                      </div>
+                    </div>
+                    <div class="wa__bd" data-wa-bd data-lenis-prevent>
+                      <p class="wa__day" data-i18n="pq.67">Hoy</p>
+                      <p class="wa__sys" data-i18n="pq.68">Los mensajes y las llamadas están cifrados de extremo a extremo.</p>
+                      <div class="wa__msg wa__msg--in"><span data-i18n="pq.69">¡Hola! Somos LyM Desarrollo Web. Contanos qué necesitás y te respondemos a la brevedad.</span><span class="wa__mt" data-wa-time>10:02</span></div>
+                      <div class="wa__msg wa__msg--out">
+                        <div class="wa__lns" data-wa-lns></div>
+                        <span class="wa__mt"><time data-wa-time>10:03</time><svg viewBox="0 0 16 11" role="img" aria-label="Borrador" data-tick="wait" data-i18n-attr="aria-label:pq.70"><circle cx="8" cy="5.5" r="4.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 3v2.8l1.8 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><svg class="is-read" viewBox="0 0 16 11" role="img" aria-label="Listo para enviar" data-tick="ok" data-i18n-attr="aria-label:pq.71" hidden><path d="M3.5 5.8l2.6 2.6L12.5 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      </div>
+                    </div>
+                    <div class="wa__ft" aria-hidden="true">
+                      <div class="wa__box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" stroke-linecap="round"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/></svg>
+                        <span data-i18n="pq.72">Mensaje</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>
+                      </div>
+                      <span class="wa__mic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="burbuja" data-mini aria-expanded="false" aria-controls="pq-cel">
+                <img class="wa__av" src="assets/img/logo/logo-96.png?v=20261205" alt="" width="96" height="96" decoding="async">
+                <span class="burbuja__tx"><b data-mini-n>Tu mensaje a LyM · 0 de 7</b><span data-mini-l>Empezá eligiendo qué necesitás</span></span>
+                <span class="burbuja__go mono" data-mini-go>Ver</span>
+              </button>
+            </aside>
+            <p class="sr" data-live aria-live="polite"></p>
+            <p class="sr" data-live-msg aria-live="polite"></p>
+          </div>
         </div>
       </section>
     </main>
