@@ -216,6 +216,16 @@ html.fx .mani__l.is-past { color: rgba(19, 40, 90, .3); }
 .srv-item h3 { margin-top: 4px; font-size: clamp(30px, 2.6vw, 42px); line-height: 1; }
 .srv-item h3 em { font-style: italic; }
 .srv-item__t { margin-top: 8px; max-width: 40ch; font-size: 16px; line-height: 1.45; }
+/* "Ver más": botón píldora hacia la página de cada servicio */
+.vm { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; max-width: 100%; margin-top: 14px; padding: 5px 5px 5px 16px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper-2); color: var(--ink); font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color .25s, border-color .25s; }
+.vm:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; }
+.vm__arr { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); overflow: hidden; transition: background-color .25s; }
+.vm__arr svg { width: 14px; height: 14px; fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vm:hover, .vm:focus-visible { background: var(--mark); border-color: var(--navy); color: var(--navy); }
+.vm:hover .vm__arr, .vm:focus-visible .vm__arr { background: var(--navy); }
+.vm:hover .vm__arr svg, .vm:focus-visible .vm__arr svg { animation: vmArr .5s var(--ease); }
+@keyframes vmArr { 45% { transform: translateX(22px); } 46% { transform: translateX(-22px); } }
+@media (prefers-reduced-motion: reduce) { .vm, .vm__arr { transition: none; } .vm:hover .vm__arr svg, .vm:focus-visible .vm__arr svg { animation: none; } }
 
 /* Escala: el navegador y la compu se achican enteros para entrar en su columna, también en celular (site.js pone el zoom). */
 .srv { overflow-x: clip; }

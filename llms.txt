@@ -6,13 +6,13 @@ Sitio oficial: https://lymdesarrolloweb.com.ar/
 
 ## Qué hace
 
-Todo se hace a medida. Son cinco servicios:
+Todo se hace a medida, para todo el país y el exterior. Son cinco servicios, cada uno con su página:
 
-1. Páginas web: el negocio en internet, con qué hace, dónde está y un botón para escribirle. También tiendas online y catálogos.
-2. Apps instalables (PWA) que los clientes instalan en el celular con un toque: turnos, pedidos, pagos o lo que el negocio necesite.
-3. Bots de WhatsApp que responden las preguntas de siempre y toman turnos o pedidos.
-4. Sistemas de gestión para kioscos, almacenes o cualquier local: ventas con lector de código, caja del día, stock, fiado y medios de pago.
-5. Invitaciones digitales para cumpleaños, casamientos y eventos: ubicación, entrada, precios, menú, fotos de la fiesta y pedido de canciones.
+1. Páginas web: el negocio en internet, con qué hace, dónde está y un botón para escribirle. También tiendas online y catálogos. https://lymdesarrolloweb.com.ar/paginas-web/
+2. Apps instalables (PWA) que los clientes instalan en el celular con un toque: turnos, pedidos, pagos o lo que el negocio necesite. https://lymdesarrolloweb.com.ar/apps/
+3. Bots de WhatsApp que responden las preguntas de siempre y toman turnos o pedidos. https://lymdesarrolloweb.com.ar/bots-de-whatsapp/
+4. Sistemas de gestión para kioscos, almacenes o cualquier local: ventas con lector de código, caja del día, stock y medios de pago. https://lymdesarrolloweb.com.ar/sistemas-de-gestion/
+5. Invitaciones digitales para cumpleaños, casamientos y eventos: ubicación, entrada, precios, menú, fotos de la fiesta y pedido de canciones. https://lymdesarrolloweb.com.ar/invitaciones-digitales/
 
 Además: mantenimiento, mejoras y consultoría sobre sitios existentes.
 
