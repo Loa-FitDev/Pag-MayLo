@@ -182,6 +182,10 @@ html.no-noche .mani__scene { display: none; }
 .mk--mani { left: 0; bottom: -.04em; width: 100%; height: .16em; }
 .mk--mani path { stroke: var(--ink); }
 html.fx .mani__l.is-past { color: rgba(19, 40, 90, .3); }
+/* "Seguir": sólo aparece mientras la página está frenada en el manifiesto, abajo y por encima del aviso de cookies si está abierto */
+.mani__go { position: fixed; left: 50%; bottom: calc(max(var(--bot), env(safe-area-inset-bottom)) + var(--lift, 0px)); z-index: 49; transform: translateX(-50%); animation: mani-go .5s .6s var(--ease) both; }
+.mani__go[hidden] { display: none; }
+@keyframes mani-go { from { opacity: 0; transform: translate(-50%, 10px); } }
 
 /* ---------- Servicios: lo que hacemos, cada cosa con su pantalla de ejemplo ---------- */
 .srv { padding: clamp(76px, 12vh, 130px) var(--pad) clamp(76px, 12vh, 130px); }

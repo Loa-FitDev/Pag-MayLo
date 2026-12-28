@@ -47,20 +47,31 @@
   function glideTime(dist) { return Math.min(1.8, 0.7 + Math.abs(dist) / 5000); }
   var glide = null;
   function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; } }
-  function glideTo(y) {
+  function glideTo(y, done, secs) {
     stopGlide();
-    var from = window.pageYOffset, dist = y - from, ms = glideTime(dist) * 1000, t0 = performance.now();
+    var from = window.pageYOffset, dist = y - from, ms = (secs || glideTime(dist)) * 1000, t0 = performance.now();
     function step(now) {
       var p = Math.min(1, (now - t0) / ms);
       window.scrollTo(0, from + dist * easeInOut(p));
       glide = p < 1 ? requestAnimationFrame(step) : null;
+      if (!glide && done) done();
     }
     glide = requestAnimationFrame(step);
   }
-  // Si la persona toca o mueve la rueda a mitad de camino, manda ella
-  ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stopGlide, { passive: true }); });
+  // Teclas que mueven la página (para el freno del manifiesto)
+  var KEYS = { " ": 1, Spacebar: 1, PageDown: 1, PageUp: 1, ArrowDown: 1, ArrowUp: 1, Home: 1, End: 1 };
+  // Si la persona toca o mueve la rueda a mitad de camino, manda ella (salvo mientras la página está frenada)
+  ["wheel", "touchstart", "touchmove", "keydown"].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      if (e.type !== "keydown" || KEYS[e.key]) lastInput = performance.now();
+      if (!holding) stopGlide();
+    }, { passive: true });
+  });
   function goTo(el) {
     var y = el.id === "inicio" ? 0 : el.getBoundingClientRect().top + window.pageYOffset + 1;
+    // Un salto desde el menú o un enlace pasa de largo por el manifiesto, sin frenar
+    holdEnd();
+    jumpUntil = performance.now() + (RM ? 0 : glideTime(y - window.pageYOffset) * 1000) + 400;
     if (RM) window.scrollTo(0, y);
     else if (lenis) lenis.scrollTo(y, { duration: glideTime(y - window.pageYOffset), easing: easeInOut });
     else glideTo(y);
@@ -82,6 +93,63 @@
       if (menuOpen) closeMenu(true);
       goTo(el);
       if (el.id !== "inicio") { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
+    });
+  }
+
+  /* ---------- Freno en el manifiesto ----------
+     La primera vez que se baja hasta el manifiesto, la página se acomoda en la sección y se queda quieta mientras corre la animación.
+     Se suelta sola al terminar, con "Seguir ↓", si la persona insiste con el scroll o, como mucho, a los 6 s. Una sola vez por visita. */
+  var holdUsed = false, holding = false, holdArmed = false, holdTimer = 0, jumpUntil = 0, lastInput = 0, holdBtn = null;
+  var push = { start: 0, last: 0, n: 0 };
+  var HOLD_EVENTS = ["wheel", "touchmove", "keydown"];
+  // Insistir: tres intentos separados o uno que sigue más de 1 s (la inercia que trae la persona al llegar no cuenta)
+  function insist() {
+    var now = performance.now();
+    if (now - push.last > 220) { push.start = now; if (holdArmed) push.n++; }
+    push.last = now;
+    if (holdArmed && (push.n >= 3 || (push.n && now - push.start > 1000))) holdEnd();
+  }
+  function holdBlock(e) {
+    if (e.type === "keydown" && (!KEYS[e.key] || e.altKey || e.ctrlKey || e.metaKey || (e.target.closest && e.target.closest("input, textarea, select, button, [contenteditable]")))) return;
+    if (e.cancelable) e.preventDefault();
+    insist();
+  }
+  function canHold(sec) {
+    var now = performance.now();
+    return !holdUsed && !holding && !RM && !menuOpen && now > jumpUntil && now - lastInput < 1000 && sec.getBoundingClientRect().top > 0;
+  }
+  function holdStart(sec) {
+    holdUsed = holding = true; holdArmed = false; push.n = 0; push.last = 0;
+    HOLD_EVENTS.forEach(function (t) { window.addEventListener(t, holdBlock, { passive: false }); });
+    if (holdBtn) {
+      var cb = document.getElementById("cookie-banner");
+      holdBtn.style.setProperty("--lift", cb && !cb.hidden && cb.offsetHeight ? Math.max(0, window.innerHeight - cb.getBoundingClientRect().top + 12) + "px" : "0px");
+      holdBtn.hidden = false;
+    }
+    var y = Math.round(sec.getBoundingClientRect().top + window.pageYOffset);
+    function arm() { if (!holding) return; if (lenis) lenis.stop(); holdArmed = true; }
+    if (lenis) lenis.scrollTo(y, { duration: 0.8, easing: easeInOut, lock: true, force: true, onComplete: arm });
+    else glideTo(y, arm, 0.8);
+    holdTimer = setTimeout(holdEnd, 6000);
+  }
+  function holdEnd() {
+    if (!holding) return;
+    holding = holdArmed = false;
+    clearTimeout(holdTimer);
+    HOLD_EVENTS.forEach(function (t) { window.removeEventListener(t, holdBlock, { passive: false }); });
+    if (holdBtn) holdBtn.hidden = true;
+    if (lenis && !menuOpen && !document.querySelector("dialog[open]")) lenis.start();
+  }
+  function initHold() {
+    holdBtn = $("[data-mani-go]");
+    if (!holdBtn) return;
+    // "Seguir" suelta la página y la lleva a la sección siguiente
+    holdBtn.addEventListener("click", function () {
+      var next = $(".mani") && $(".mani").nextElementSibling;
+      holdEnd();
+      if (!next) return;
+      goTo(next);
+      next.setAttribute("tabindex", "-1"); next.focus({ preventScroll: true });
     });
   }
 
@@ -127,6 +195,7 @@
     if (!menuBtn || !menuEl) return;
     menuBtn.addEventListener("click", function () {
       if (menuOpen) { closeMenu(); return; }
+      holdEnd();
       menuOpen = true;
       menuEl.hidden = false;
       menuBtn.setAttribute("aria-expanded", "true");
@@ -598,10 +667,12 @@
 
   /* ---------- Manifiesto: tres frases, de a una ----------
      Se reproduce sola al entrar en pantalla (sin fijar la página), termina en "Tu web, no." y se repite al volver. */
-  var maniOpen = false, maniDone = false, maniLeft = false;
+  var maniOpen = false, maniDone = false, maniLeft = false, maniTl = null;
   function maniLabel() { var stx = $("[data-mani-st]"); if (stx) stx.textContent = maniOpen ? T("js.webOpen", "Web abierta") : T("mani.2", "Local cerrado"); }
   function mani() {
-    var ls = $$(".mani__l"), dot = $(".mani__dot"), cur = -1;
+    var sec = $(".mani"), ls = $$(".mani__l"), dot = $(".mani__dot"), cur = -1;
+    // Si la escena se rearma con la página frenada (cambio de idioma o de tamaño), se suelta
+    holdEnd();
     // Al rearmar la escena arranca otra vez en "local cerrado" (salvo que ya se haya visto entera: ver abajo)
     maniOpen = false; maniLabel();
     if (dot) dot.classList.remove("is-on");
@@ -609,7 +680,7 @@
     gsap.set(".mk--mani path", { strokeDashoffset: 1 });
     var tl = gsap.timeline({
       paused: true, defaults: { ease: "power3.out" },
-      onComplete: function () { maniDone = true; },
+      onComplete: function () { maniDone = true; if (maniTl === tl) holdEnd(); },
       onUpdate: function () {
         var t = tl.time(), i = t < 1 ? 0 : t < 2 ? 1 : 2;
         if (noche) noche.set(t);
@@ -621,10 +692,13 @@
         }
       }
     });
-    // 3,2 pasos en unos 7 segundos; con movimiento reducido, directo al final
-    tl.timeScale(0.45);
+    maniTl = tl;
+    // 3,2 pasos en unos 4 segundos (lo que dura el freno); con movimiento reducido, directo al final
+    tl.timeScale(0.8);
     // Se repite sólo si la persona salió de la sección y volvió; un rearmado sin salir la deja en el final
-    function play() { if (maniDone && !maniLeft) return; maniLeft = false; if (RM) tl.progress(1); else tl.restart(); }
+    function play() { if (maniDone && !maniLeft) return false; maniLeft = false; if (RM) tl.progress(1); else tl.restart(); return true; }
+    // Bajando hasta acá por primera vez, la página frena mientras corre la animación
+    function enter() { var hold = canHold(sec); if (play() && hold) holdStart(sec); }
     function left() { maniLeft = true; }
     // La primera frase entra antes de que la escena quede fija: nunca hay una pantalla vacía
     gsap.to(ls[0], { opacity: 1, y: 0, duration: RM ? 0.3 : 0.9, ease: "power3.out", scrollTrigger: { trigger: ".mani", start: "top 62%", once: true } });
@@ -633,7 +707,7 @@
       .to(ls[2], { opacity: 1, y: 0, duration: 0.6 }, 2)
       .to(".mk--mani path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 2.35)
       .set({}, {}, 3.2);
-    ST.create({ trigger: ".mani", start: "top 55%", end: "bottom 45%", onEnter: play, onEnterBack: play });
+    ST.create({ trigger: ".mani", start: "top 55%", end: "bottom 45%", onEnter: enter, onEnterBack: play });
     // "Salió" sólo cuando la sección deja la pantalla entera: un reacomodo de unos píxeles al rearmar no cuenta
     ST.create({ trigger: ".mani", start: "top bottom", end: "bottom top", onLeave: left, onLeaveBack: left });
     // Si ya se vio entera y la escena se rearma (cambio de idioma o de tamaño), vuelve directo al final
@@ -842,7 +916,7 @@
     if (L3 && pcv) L3.create(pcv, { mode: "pie", dark: true, autostart: true });
     var fit = heroFit = function () { var c = $(".hero__copy"); if (c && cv && hero3d) hero3d.limit(c.offsetTop - cv.offsetTop); };
     fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    initScroll(); initNav(); initDialogs(); initPointer(); initPad(); initFaq(); initServicios();
+    initScroll(); initHold(); initNav(); initDialogs(); initPointer(); initPad(); initFaq(); initServicios();
     // Si los comentarios fallan, la sección se oculta y el resto de la página sigue igual
     try { initComentarios(); } catch (e) { if (window.console) console.error("[LyM] comentarios", e); var cs = $("[data-com]"); if (cs) cs.hidden = true; $$("[data-com-nav]").forEach(function (el) { el.hidden = true; }); menuNums(); comLang = null; }
     if (I18N) { I18N.before(langBefore); I18N.on(langAfter); }

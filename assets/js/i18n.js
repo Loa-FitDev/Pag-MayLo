@@ -66,6 +66,7 @@
     "mani.3": `At three in the morning, someone is searching for what you sell.`,
     "mani.4": `Your shop is closed.`,
     "mani.5": `Your website isn't.`,
+    "mani.6": `Continue ↓`,
 
     "srv.1": `Services`,
     "srv.2": `This is what we can build. <em>All made to measure.</em>`,
@@ -424,6 +425,7 @@
     "mani.3": `Às três da manhã, alguém procura o que você vende.`,
     "mani.4": `Sua loja está fechada.`,
     "mani.5": `Seu site, não.`,
+    "mani.6": `Continuar ↓`,
 
     "srv.1": `Serviços`,
     "srv.2": `Isto é o que podemos fazer. <em>Tudo sob medida.</em>`,
