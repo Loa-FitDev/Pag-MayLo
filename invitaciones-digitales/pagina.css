@@ -1,0 +1,127 @@
+/* /invitaciones-digitales/: dibujos propios de esta página (los celulares con la invitación y las pantallas de "Qué incluye").
+   El molde común está en /assets/css/servicio.css. Es la misma invitación de la principal (#servicios), con clases propias "iv-".
+   Todos los datos de las pantallas son de ejemplo. */
+
+/* ---------- Celular (el mismo de la principal) ---------- */
+.iv-phone { position: relative; flex: none; width: 236px; height: 484px; padding: 9px; background: var(--film); border-radius: 38px; box-shadow: 10px 10px 0 rgba(19, 40, 90, .14), inset 0 0 0 1.5px var(--blue); }
+.iv-phone__sc { position: relative; height: 100%; border-radius: 30px; overflow: hidden; font-family: var(--sans); }
+.iv-phone__isl { position: absolute; z-index: 5; top: 8px; left: 50%; width: 66px; height: 19px; margin-left: -33px; border-radius: 12px; background: #000; }
+.iv-sbar { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 4px 20px 0 24px; font-size: 11px; font-weight: 600; }
+.iv-sbar__i { display: flex; gap: 4px; align-items: center; }
+.iv-sbar svg { width: 15px; height: 10px; fill: currentColor; }
+
+/* Pantalla grande: dos celulares, la invitación y la galería de fotos. Se agrandan con zoom y servicio.js los achica si no entran */
+.iv-duo { display: flex; align-items: flex-start; zoom: 1.25; }
+.iv-duo > .iv-phone:last-child { z-index: 1; }
+.iv-phone--b { width: 210px; height: 430px; margin-top: 54px; margin-right: -26px; }
+
+/* ---------- La invitación ---------- */
+.iv-inv { background: #F6EFE4; color: #23402F; }
+.iv-inv .iv-sbar { position: absolute; left: 0; right: 0; top: 0; background: linear-gradient(#F6EFE4 70%, rgba(246, 239, 228, 0)); }
+.iv-inv__feed { padding: 40px 14px 18px; animation: iv-feed 22s ease-in-out infinite; }
+.iv-inv__hero { text-align: center; padding: 6px 0 14px; }
+.iv-inv__hero svg { width: 120px; height: 26px; margin: 0 auto; }
+.iv-inv__k { font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #B8873B; }
+.iv-inv__n { font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1; margin: 4px 0; }
+.iv-inv__d { font-size: 11px; }
+.iv-inv__cd { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.iv-inv__cd span { width: 44px; padding: 5px 0; border-radius: 8px; background: #23402F; color: #F6EFE4; font-size: 8px; text-transform: uppercase; letter-spacing: .06em; }
+.iv-inv__cd b { display: block; font-size: 15px; letter-spacing: 0; }
+.iv-ic { margin-top: 10px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 1px 0 rgba(35, 64, 47, .08); font-size: 10.5px; line-height: 1.4; }
+.iv-ic h5 { margin: 0 0 6px; display: flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #B8873B; }
+.iv-ic h5 svg { width: 13px; height: 13px; stroke: #B8873B; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.iv-ic__map { position: relative; height: 82px; border-radius: 10px; overflow: hidden; }
+.iv-ic__map svg { width: 100%; height: 100%; }
+.iv-ic__row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; }
+.iv-pill { padding: 5px 10px; border-radius: 14px; background: #23402F; color: #F6EFE4; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.iv-pill--o { background: transparent; color: #23402F; border: 1px solid #23402F; }
+.iv-ic__qr { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
+.iv-ic__qr + .iv-pill { display: block; margin-top: 8px; text-align: center; }
+.iv-ic__qr svg { width: 64px; height: 64px; }
+.iv-ic__pr { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #E4D9C6; }
+.iv-ic__alias { margin-top: 6px; display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 8px; background: #F6EFE4; font-weight: 700; }
+.iv-ic__alias svg { width: 12px; height: 12px; stroke: #23402F; fill: none; stroke-width: 2; }
+.iv-ic__menu p { padding: 3px 0; }
+.iv-ic__menu b { display: block; font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: #8A7A5E; }
+.iv-ic__ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.iv-ic__ph svg { display: block; width: 100%; height: 52px; border-radius: 6px; }
+.iv-ic__song { display: grid; grid-template-columns: 22px 1fr auto; gap: 7px; align-items: center; padding: 4px 0; }
+.iv-ic__song i { width: 22px; height: 22px; border-radius: 50%; background: #23402F; display: grid; place-items: center; }
+.iv-ic__song i svg { width: 8px; height: 8px; fill: #F6EFE4; }
+.iv-ic__song small { display: block; font-size: 9px; color: #8A7A5E; }
+.iv-ic__song em { font-style: normal; font-size: 9.5px; color: #B8873B; font-weight: 700; }
+.iv-ic__ask { margin-top: 6px; padding: 6px 10px; border-radius: 14px; border: 1px dashed #B8873B; color: #8A7A5E; font-size: 10px; }
+@keyframes iv-feed {
+  0%, 8% { transform: none; }
+  18%, 26% { transform: translateY(calc((466px - 100%) * .26)); }
+  36%, 44% { transform: translateY(calc((466px - 100%) * .5)); }
+  54%, 62% { transform: translateY(calc((466px - 100%) * .74)); }
+  72%, 86% { transform: translateY(calc(466px - 100%)); }
+  96%, 100% { transform: none; }
+}
+
+/* ---------- Galería de fotos de la fiesta (segundo celular) ---------- */
+.iv-gal { display: flex; flex-direction: column; background: #23402F; color: #F6EFE4; }
+.iv-gal .iv-sbar { padding: 4px 18px 0 22px; }
+.iv-gal__h { padding: 6px 12px 10px; }
+.iv-gal__h small { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #E2BE7E; }
+.iv-gal__h b { display: block; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 26px; line-height: 1.05; }
+.iv-gal__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 0 3px; }
+.iv-gal__grid svg { display: block; width: 100%; height: 62px; }
+.iv-gal__grid .is-new { animation: iv-new 7s var(--ease) infinite; }
+.iv-gal__up { margin: 12px 12px 0; padding: 8px; border-radius: 14px; background: #F6EFE4; color: #23402F; text-align: center; font-size: 10.5px; font-weight: 700; }
+.iv-gal__toast { position: absolute; left: 10px; right: 10px; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, .97); color: #23402F; font-size: 10px; box-shadow: 0 8px 22px rgba(12, 24, 56, .3); animation: iv-toast 7s var(--ease) infinite; }
+.iv-gal__toast i { width: 22px; height: 22px; flex: none; border-radius: 7px; background: #23402F; color: #E2BE7E; display: grid; place-items: center; font-style: normal; font-size: 11px; }
+.iv-gal__toast b { display: block; font-size: 10.5px; }
+@keyframes iv-new { 0%, 30% { opacity: 0; transform: scale(.6); } 38%, 100% { opacity: 1; transform: none; } }
+@keyframes iv-toast { 0%, 34% { opacity: 0; transform: translateY(16px); } 42%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(16px); } }
+
+/* ---------- Qué incluye: cada ejemplo dentro de la pantalla de un celular ---------- */
+.inc > .f { grid-column: span 4; }
+.iv-mini { position: relative; align-self: center; width: 248px; max-width: 100%; margin: auto auto 0; padding: 8px; border-radius: 34px; background: var(--film); box-shadow: inset 0 0 0 1.5px var(--blue), 8px 8px 0 rgba(19, 40, 90, .14); }
+.iv-mini__sc { position: relative; overflow: hidden; border-radius: 27px; padding-bottom: 22px; background: #F6EFE4; color: #23402F; font-family: var(--sans); line-height: 1.4; }
+.iv-mini__sc::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 74px; height: 4px; margin-left: -37px; border-radius: 2px; background: rgba(35, 64, 47, .35); }
+.iv-mini .iv-phone__isl { top: 7px; width: 60px; height: 17px; margin-left: -30px; }
+.iv-mini .iv-sbar { height: 30px; }
+.iv-mini__h { padding: 0 14px 2px; font: 600 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8A7A5E; }
+.iv-mini__in { padding: 0 12px; }
+.iv-mini .iv-ic { font-size: 11px; }
+.iv-mini .iv-ic__map { height: 112px; }
+
+/* 01 · Ubicación: el pin cae en el salón */
+.iv-pin { transform-box: fill-box; transform-origin: 50% 100%; animation: iv-pin 4s var(--ease) infinite; }
+@keyframes iv-pin { 0%, 12% { transform: translateY(-14px); opacity: 0; } 22% { transform: none; opacity: 1; } 28% { transform: scaleY(.85); } 34%, 100% { transform: none; opacity: 1; } }
+.iv-ic__row .iv-pill { display: inline-flex; align-items: center; gap: 5px; }
+.iv-ic__row .iv-pill svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.iv-ic__dist { margin-top: 6px; color: #8A7A5E; font-size: 10px; }
+
+/* 02 · Entrada: confirmar asistencia */
+.iv-rsvp { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.iv-rsvp span { padding: 6px 0; border-radius: 12px; border: 1px solid #23402F; text-align: center; font-size: 10.5px; font-weight: 700; }
+.iv-rsvp .on { background: #23402F; color: #F6EFE4; animation: iv-on 6s var(--ease) infinite; }
+.iv-ok { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; color: #2F7A4F; animation: iv-ok 6s var(--ease) infinite; }
+.iv-ok i { width: 16px; height: 16px; border-radius: 50%; background: #2F7A4F; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 9px; }
+@keyframes iv-on { 0%, 30% { background: transparent; color: #23402F; } 36%, 100% { background: #23402F; color: #F6EFE4; } }
+@keyframes iv-ok { 0%, 36% { opacity: 0; transform: translateY(4px); } 44%, 100% { opacity: 1; transform: none; } }
+
+/* 03 · Tarjeta: el alias se copia */
+.iv-ic__alias { animation: iv-copy 5s var(--ease) infinite; }
+.iv-copied { margin-top: 6px; text-align: right; font-size: 9.5px; font-weight: 700; color: #2F7A4F; animation: iv-ok 5s var(--ease) infinite; }
+@keyframes iv-copy { 0%, 30%, 52%, 100% { box-shadow: none; } 36%, 46% { box-shadow: 0 0 0 2px #B8873B; } }
+
+/* 04 · Menú */
+.iv-tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.iv-tags span { padding: 2px 8px; border-radius: 10px; background: #F6EFE4; font-size: 9.5px; font-weight: 700; }
+
+/* 05 · Fotos: llega una foto nueva */
+.iv-ic__ph .iv-gal__new { animation: iv-new 7s var(--ease) infinite; }
+
+/* 06 · Música: entra un pedido nuevo */
+.iv-ic__song.is-new { animation: iv-ok 6s var(--ease) infinite; }
+
+@media (max-width: 1099px) {
+  .inc > .f { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iv-inv__feed { transform: none; }
+}
